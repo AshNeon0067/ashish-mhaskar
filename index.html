@@ -1,0 +1,3065 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="tiramisu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashish Mhaskar — Patisserie &amp; Dessert Code Studio</title>
+  <meta name="description" content="Interactive Dessert + Tech portfolio of Ashish Mhaskar — offline-first PWAs, full-stack web apps, and data science models." />
+  <meta property="og:title" content="Ashish Mhaskar — Dessert + Tech Portfolio" />
+  <meta property="og:description" content="Explore LifeVault, RealEats, MealMate, and 10,000+ Companies ML in an interactive patisserie studio." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140a0e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    /* Theme 1 (Default): Strawberry Chantilly & Buttercream (Dessert Fantasy) */
+    :root {
+      --bg-primary: #fff7f1;
+      --bg-surface: rgba(255, 254, 252, 0.94);
+      --bg-chip: rgba(255, 237, 224, 0.96);
+      --border-subtle: rgba(190, 24, 68, 0.20);
+      --border-strong: rgba(154, 74, 6, 0.50);
+      --text-primary: #261015;
+      --text-secondary: #522e36;
+      --accent: #be1844;
+      --accent-2: #9a4a06;
+      --accent-rgb: 190, 24, 68;
+      --accent2-rgb: 154, 74, 6;
+      --accent-contrast: #ffffff;
+      --header-bg: rgba(255, 247, 241, 0.92);
+      --tint-bg: rgba(190, 24, 68, 0.06);
+      --pill-active-bg: rgba(190, 24, 68, 0.14);
+    }
+
+    /* Dark Berry Ganache */
+    [data-theme="ganache"] {
+      --bg-primary: #140a0e;
+      --bg-surface: rgba(34, 17, 24, 0.78);
+      --bg-chip: rgba(22, 10, 15, 0.88);
+      --border-subtle: rgba(255, 117, 151, 0.22);
+      --border-strong: rgba(255, 227, 179, 0.55);
+      --text-primary: #fff7f9;
+      --text-secondary: #e2bec8;
+      --accent: #ff7597;
+      --accent-2: #ffe3b3;
+      --accent-rgb: 255, 117, 151;
+      --accent2-rgb: 255, 227, 179;
+      --accent-contrast: #1a0b10;
+      --header-bg: rgba(20, 10, 14, 0.72);
+      --tint-bg: rgba(0, 0, 0, 0.25);
+      --pill-active-bg: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Theme 2: Ceremonial Matcha & Yuzu Cream */
+    [data-theme="matcha"] {
+      --bg-primary: #091510;
+      --bg-surface: rgba(16, 36, 27, 0.78);
+      --bg-chip: rgba(9, 22, 16, 0.88);
+      --border-subtle: rgba(158, 228, 147, 0.22);
+      --border-strong: rgba(255, 230, 109, 0.52);
+      --text-primary: #f4fbf6;
+      --text-secondary: #b5d6be;
+      --accent: #9ee493;
+      --accent-2: #ffe66d;
+      --accent-rgb: 158, 228, 147;
+      --accent2-rgb: 255, 230, 109;
+      --accent-contrast: #091510;
+    }
+
+    /* Theme 3: Salted Caramel & Espresso */
+    [data-theme="caramel"] {
+      --bg-primary: #140c07;
+      --bg-surface: rgba(35, 21, 12, 0.8);
+      --bg-chip: rgba(21, 12, 7, 0.9);
+      --border-subtle: rgba(245, 158, 11, 0.24);
+      --border-strong: rgba(253, 230, 138, 0.52);
+      --text-primary: #fff9f0;
+      --text-secondary: #dfc4a6;
+      --accent: #f59e0b;
+      --accent-2: #fde68a;
+      --accent-rgb: 245, 158, 11;
+      --accent2-rgb: 253, 230, 138;
+      --accent-contrast: #140c07;
+    }
+
+    /* Theme 4: Blueberry Tart & Lavender */
+    [data-theme="berry"] {
+      --bg-primary: #0e0a1a;
+      --bg-surface: rgba(25, 18, 46, 0.78);
+      --bg-chip: rgba(14, 10, 26, 0.88);
+      --border-subtle: rgba(167, 139, 250, 0.24);
+      --border-strong: rgba(244, 114, 182, 0.55);
+      --text-primary: #faf6ff;
+      --text-secondary: #c9bce8;
+      --accent: #f472b6;
+      --accent-2: #c4b5fd;
+      --accent-rgb: 244, 114, 182;
+      --accent2-rgb: 196, 181, 253;
+      --accent-contrast: #0e0a1a;
+      --header-bg: rgba(14, 10, 26, 0.72);
+      --tint-bg: rgba(0, 0, 0, 0.25);
+      --pill-active-bg: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Theme 5 (Light): Whipped Vanilla Cream & Strawberry */
+    [data-theme="cream"] {
+      --bg-primary: #fff8f3;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-chip: rgba(255, 239, 229, 0.96);
+      --border-subtle: rgba(190, 18, 60, 0.18);
+      --border-strong: rgba(154, 74, 6, 0.48);
+      --text-primary: #210e13;
+      --text-secondary: #4e2b33;
+      --accent: #be123c;
+      --accent-2: #9a4a06;
+      --accent-rgb: 190, 18, 60;
+      --accent2-rgb: 154, 74, 6;
+      --accent-contrast: #ffffff;
+      --header-bg: rgba(255, 248, 243, 0.92);
+      --tint-bg: rgba(190, 18, 60, 0.05);
+      --pill-active-bg: rgba(190, 18, 60, 0.12);
+    }
+
+    /* Theme 6 (Dark): Tiramisu Espresso & Mascarpone */
+    [data-theme="tiramisu"] {
+      --bg-primary: #140d0a;
+      --bg-surface: rgba(33, 21, 16, 0.82);
+      --bg-chip: rgba(22, 14, 10, 0.9);
+      --border-subtle: rgba(230, 204, 178, 0.22);
+      --border-strong: rgba(212, 138, 92, 0.52);
+      --text-primary: #fdf8f4;
+      --text-secondary: #d7c0b2;
+      --accent: #e6ccb2;
+      --accent-2: #d48a5c;
+      --accent-rgb: 230, 204, 178;
+      --accent2-rgb: 212, 138, 92;
+      --accent-contrast: #140d0a;
+      --header-bg: rgba(20, 13, 10, 0.78);
+      --tint-bg: rgba(0, 0, 0, 0.25);
+      --pill-active-bg: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Theme: Tech Bakery (Dark Cocoa + Emerald Wireframe + Caramel) */
+    [data-theme="tech"] {
+      --bg-primary: #07110d;
+      --bg-surface: rgba(12, 26, 20, 0.84);
+      --bg-chip: rgba(8, 19, 14, 0.92);
+      --border-subtle: rgba(34, 197, 94, 0.24);
+      --border-strong: rgba(253, 230, 138, 0.52);
+      --text-primary: #f2fbf6;
+      --text-secondary: #a7d4bc;
+      --accent: #22c55e;
+      --accent-2: #fde68a;
+      --accent-rgb: 34, 197, 94;
+      --accent2-rgb: 253, 230, 138;
+      --accent-contrast: #05120c;
+      --header-bg: rgba(7, 17, 13, 0.82);
+      --tint-bg: rgba(34, 197, 94, 0.06);
+      --pill-active-bg: rgba(34, 197, 94, 0.16);
+    }
+
+    .kitchen-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(var(--accent-rgb), 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(var(--accent-rgb), 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Theme 7 (Dark): Red Velvet & Cream Cheese */
+    [data-theme="velvet"] {
+      --bg-primary: #18080c;
+      --bg-surface: rgba(40, 13, 20, 0.8);
+      --bg-chip: rgba(26, 8, 13, 0.9);
+      --border-subtle: rgba(251, 113, 133, 0.24);
+      --border-strong: rgba(254, 243, 199, 0.55);
+      --text-primary: #fff7f8;
+      --text-secondary: #e8bec6;
+      --accent: #fb7185;
+      --accent-2: #fef3c7;
+      --accent-rgb: 251, 113, 133;
+      --accent2-rgb: 254, 243, 199;
+      --accent-contrast: #18080c;
+      --header-bg: rgba(24, 8, 12, 0.78);
+      --tint-bg: rgba(0, 0, 0, 0.25);
+      --pill-active-bg: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Theme 8 (Light): Alphonso Mango Sorbet & Mint */
+    [data-theme="mango"] {
+      --bg-primary: #fffbeb;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-chip: rgba(254, 240, 192, 0.85);
+      --border-subtle: rgba(194, 65, 12, 0.20);
+      --border-strong: rgba(4, 120, 87, 0.45);
+      --text-primary: #211306;
+      --text-secondary: #54371a;
+      --accent: #c2410c;
+      --accent-2: #047857;
+      --accent-rgb: 194, 65, 12;
+      --accent2-rgb: 4, 120, 87;
+      --accent-contrast: #ffffff;
+      --header-bg: rgba(255, 251, 235, 0.92);
+      --tint-bg: rgba(194, 65, 12, 0.06);
+      --pill-active-bg: rgba(194, 65, 12, 0.14);
+    }
+
+    /* Theme 9 (Light): Pistachio & Rosewater Milk */
+    [data-theme="pistachio"] {
+      --bg-primary: #f4faf5;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-chip: rgba(220, 252, 231, 0.85);
+      --border-subtle: rgba(21, 128, 61, 0.20);
+      --border-strong: rgba(190, 18, 60, 0.45);
+      --text-primary: #0d2115;
+      --text-secondary: #2a4d37;
+      --accent: #15803d;
+      --accent-2: #be123c;
+      --accent-rgb: 21, 128, 61;
+      --accent2-rgb: 190, 18, 60;
+      --accent-contrast: #ffffff;
+      --header-bg: rgba(244, 250, 245, 0.92);
+      --tint-bg: rgba(21, 128, 61, 0.06);
+      --pill-active-bg: rgba(21, 128, 61, 0.14);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    .font-display {
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono-tech {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    #cursor-glaze {
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 2;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.14) 0%, rgba(var(--accent2-rgb), 0.06) 42%, transparent 72%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .scallop-divider {
+      position: relative;
+    }
+
+    .scallop-divider::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 10px;
+      pointer-events: none;
+      background-image: radial-gradient(circle at 12px 0px, transparent 8px, rgba(var(--accent-rgb), 0.24) 8.5px, rgba(var(--accent-rgb), 0.24) 9.5px, transparent 10px);
+      background-size: 24px 10px;
+      background-repeat: repeat-x;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.08s linear;
+    }
+
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-image:
+        linear-gradient(to right, rgba(var(--accent-rgb), 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(var(--accent-rgb), 0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .aurora-orb-1 {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      top: -150px;
+      left: -130px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.18) 0%, transparent 70%);
+      filter: blur(68px);
+      animation: driftOrb1 16s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-2 {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      bottom: -180px;
+      right: -140px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(var(--accent2-rgb), 0.18) 0%, transparent 72%);
+      filter: blur(75px);
+      animation: driftOrb2 19s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(90px, 70px) scale(1.15); }
+    }
+
+    @keyframes driftOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-80px, -60px) scale(1.12); }
+    }
+
+    #sprinkle-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    .pastry-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 34px -18px rgba(160, 82, 92, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, background-color 0.4s ease;
+    }
+
+    .pastry-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.09) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .pastry-card:hover::before {
+      transform: translateX(120%);
+    }
+
+    .pastry-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 20px 50px -18px rgba(var(--accent-rgb), 0.28), 0 0 28px -12px rgba(var(--accent2-rgb), 0.22);
+    }
+
+    .pastry-chip {
+      background: var(--bg-chip);
+      border: 1px solid rgba(var(--accent-rgb), 0.18);
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .tactile-btn {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tactile-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.95);
+    }
+
+    .glaze-bg {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-contrast);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-2-text {
+      color: var(--accent-2);
+    }
+
+    .frosting-headline {
+      background: linear-gradient(120deg, var(--text-primary) 15%, var(--accent) 55%, var(--accent-2) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .muted-copy {
+      color: var(--text-secondary);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+
+    .float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    @keyframes shakeJar {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-6deg) scale(1.04); }
+      40% { transform: rotate(6deg) scale(1.04); }
+      60% { transform: rotate(-4deg) scale(1.02); }
+      80% { transform: rotate(4deg) scale(1.02); }
+    }
+
+    .shake-active {
+      animation: shakeJar 0.45s ease-in-out;
+    }
+
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .kinetic-char {
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+
+    .kinetic-char:hover {
+      transform: translateY(-7px) scale(1.14) rotate(-3deg);
+      color: var(--accent-2);
+    }
+
+    .wafer-edge {
+      background-image: radial-gradient(circle, rgba(var(--accent2-rgb), 0.35) 2.5px, transparent 3px);
+      background-size: 16px 12px;
+      background-repeat: repeat-x;
+      height: 12px;
+    }
+
+    .eq-bar {
+      transition: height 0.14s ease;
+    }
+
+    .modal-backdrop {
+      background-color: rgba(14, 6, 10, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(var(--accent-rgb), 0.35);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(var(--accent2-rgb), 0.6);
+    }
+
+    [data-mode="light"] .hover\:text-white:hover,
+    [data-mode="light"] .text-white {
+      color: var(--text-primary) !important;
+    }
+    [data-mode="light"] .placeholder-white\/30::placeholder,
+    [data-mode="light"] .placeholder-white\/40::placeholder {
+      color: var(--text-secondary) !important;
+      opacity: 0.65;
+    }
+    [data-mode="light"] .theme-pill {
+      color: var(--text-secondary);
+    }
+    [data-mode="light"] .theme-pill.active-theme {
+      color: var(--text-primary);
+      background: var(--pill-active-bg);
+    }
+    [data-mode="light"] .muted-copy {
+      font-weight: 500;
+    }
+    [data-mode="light"] select option {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .bakery-arch {
+      border-radius: 2.5rem 2.5rem 1.25rem 1.25rem;
+    }
+
+    .ticket-divider {
+      position: relative;
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      z-index: 3;
+    }
+    .ticket-divider::before { left: -10px; }
+    .ticket-divider::after { right: -10px; }
+
+    .glaze-wave-divider {
+      width: 100%;
+      height: 26px;
+      display: block;
+      color: var(--accent);
+      opacity: 0.24;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .seal-spin {
+      animation: slowSpin 22s linear infinite;
+    }
+
+    .tech-green-grid {
+      background-color: rgba(4, 18, 12, 0.88);
+      background-image:
+        linear-gradient(to right, rgba(34, 197, 94, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 197, 94, 0.18) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.12), transparent 70%);
+      background-size: 24px 24px, 24px 24px, 100% 100%;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+    }
+
+    .tech-brackets {
+      background-image:
+        linear-gradient(to right, var(--accent) 2px, transparent 2px),
+        linear-gradient(to bottom, var(--accent) 2px, transparent 2px),
+        linear-gradient(to left, var(--accent-2) 2px, transparent 2px),
+        linear-gradient(to bottom, var(--accent-2) 2px, transparent 2px),
+        linear-gradient(to right, var(--accent-2) 2px, transparent 2px),
+        linear-gradient(to top, var(--accent-2) 2px, transparent 2px),
+        linear-gradient(to left, var(--accent) 2px, transparent 2px),
+        linear-gradient(to top, var(--accent) 2px, transparent 2px);
+      background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+      background-size: 12px 12px;
+      background-repeat: no-repeat;
+    }
+
+    #boot-curtain {
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #boot-curtain.boot-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .dessert-letter {
+      position: relative;
+      display: inline-block;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .dessert-letter.cake-berry {
+      background-image: linear-gradient(180deg, #fff5f7 0%, #ff7597 46%, #7c2d12 48%, #e09f52 100%);
+      filter: drop-shadow(0 4px 0 rgba(88, 28, 38, 0.85)) drop-shadow(0 8px 14px rgba(255, 117, 151, 0.28));
+    }
+    .dessert-letter.cake-choco {
+      background-image: linear-gradient(180deg, #ffe3b3 0%, #92400e 42%, #451a03 70%, #d99b52 100%);
+      filter: drop-shadow(0 4px 0 rgba(38, 16, 8, 0.9)) drop-shadow(0 8px 14px rgba(217, 155, 82, 0.25));
+    }
+    .dessert-letter.cake-caramel {
+      background-image: linear-gradient(180deg, #fffbeb 0%, #f59e0b 48%, #78350f 52%, #f3c68f 100%);
+      filter: drop-shadow(0 4px 0 rgba(69, 26, 3, 0.85)) drop-shadow(0 8px 14px rgba(245, 158, 11, 0.26));
+    }
+    .dessert-letter.cake-mint {
+      background-image: linear-gradient(180deg, #f0fdf4 0%, #86efac 45%, #5c2d16 49%, #d99b52 100%);
+      filter: drop-shadow(0 4px 0 rgba(48, 22, 10, 0.85)) drop-shadow(0 8px 14px rgba(134, 239, 172, 0.22));
+    }
+    .dessert-letter::after {
+      content: "";
+      position: absolute;
+      top: 12%;
+      left: 28%;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #ffe3b3;
+      box-shadow: 10px 4px 0 #ff7597, -6px 7px 0 #86efac;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .dessert-letter:hover {
+      transform: translateY(-8px) scale(1.14) rotate(-4deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Preheating Patisserie Engine Boot Curtain -->
+  <div id="boot-curtain" class="fixed inset-0 z-[70] flex items-center justify-center p-6" style="background: var(--bg-primary);">
+    <div class="max-w-sm w-full pastry-card tech-brackets rounded-2xl p-6 space-y-4 text-center shadow-2xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full pastry-chip text-[11px] font-mono-tech accent-text">
+        <span class="w-2 h-2 rounded-full glaze-bg animate-ping"></span>
+        <span>PREHEATING PATISSERIE ENGINE</span>
+      </div>
+      <div class="text-lg font-bold font-display">Ashish.patisserie <span class="accent-2-text font-mono-tech text-xs">v2.6</span></div>
+      <div class="w-full h-2 rounded-full pastry-chip overflow-hidden">
+        <div id="boot-bar" class="h-full glaze-bg transition-all duration-700" style="width: 18%;"></div>
+      </div>
+      <div id="boot-log" class="text-[11px] font-mono-tech muted-copy">Loading 3D WebGL Donut &amp; 11 Flavors...</div>
+    </div>
+  </div>
+
+  <div id="scroll-progress"></div>
+
+  <!-- Ambient Glaze Orbs + Interactive Treat & Sprinkle Canvas -->
+  <div class="aurora-layer">
+    <div class="aurora-orb-1"></div>
+    <div class="aurora-orb-2"></div>
+  </div>
+  <div id="cursor-glaze"></div>
+  <canvas id="sprinkle-bg"></canvas>
+
+  <!-- Floating Patisserie Header -->
+  <header class="content-layer sticky top-0 z-40 border-b backdrop-blur-xl" style="border-color: var(--border-subtle); background: var(--header-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl glaze-bg flex items-center justify-center font-mono-tech text-sm font-black tracking-tight shadow-lg">
+          🍰
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="text-sm font-bold tracking-tight">Ashish.patisserie</div>
+          <div class="text-[11px] font-semibold tracking-wide muted-copy">Patisserie &amp; Sweet Code</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold tracking-wide muted-copy">
+        <a href="#about" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Bakery</a>
+        <a href="#projects" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Menu</a>
+        <a href="#skills" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Pantry</a>
+        <a href="#education" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors whitespace-nowrap">Recipe Log</a>
+        <a href="#playground" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Kitchen</a>
+        <a href="#contact" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Order</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Popped Treats Counter -->
+        <div id="popped-counter-pill" class="pastry-chip px-2.5 py-1.5 rounded-lg text-xs font-mono-tech inline-flex items-center gap-1.5" title="Click floating treats in the background to pop them!">
+          <span>🍪</span>
+          <span id="popped-count" class="accent-text font-bold">0</span>
+        </div>
+
+        <!-- Command Palette Trigger -->
+        <button type="button" id="open-cmd-btn" class="tactile-btn pastry-chip px-2.5 py-1.5 rounded-lg text-xs font-mono-tech muted-copy hover:text-white inline-flex items-center gap-1.5" title="Open Dessert Menu Palette (Ctrl+K)">
+          <i data-lucide="command" class="w-3.5 h-3.5 accent-text"></i>
+          <span class="hidden md:inline">Ctrl+K</span>
+        </button>
+
+        <!-- Dessert Sound Synth Toggle -->
+        <button type="button" id="sound-toggle-btn" class="tactile-btn pastry-chip px-2.5 py-1.5 rounded-lg text-xs font-mono-tech muted-copy hover:text-white inline-flex items-center gap-1.5" title="Toggle patisserie music-box chimes">
+          <i data-lucide="volume-x" id="sound-icon" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline" id="sound-label">SFX Off</span>
+        </button>
+
+        <!-- Dessert Flavor Palette Tray (9 Dark & Light Themes) -->
+        <div class="relative">
+          <button type="button" id="flavor-menu-btn" class="tactile-btn pastry-chip px-2.5 py-1.5 rounded-xl text-xs font-mono-tech inline-flex items-center gap-2 hover:border-white/40" aria-expanded="false" aria-haspopup="true">
+            <span id="active-flavor-dot" class="w-3 h-3 rounded-full inline-block border border-white/20" style="background: linear-gradient(135deg, #e6ccb2 50%, #d48a5c 50%);"></span>
+            <span id="active-flavor-name" class="hidden sm:inline">Tiramisu</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 muted-copy"></i>
+          </button>
+
+          <div id="flavor-dropdown" class="hidden absolute right-0 mt-2 w-72 pastry-card rounded-2xl p-3 shadow-2xl z-50">
+            <div class="text-[10px] font-mono-tech uppercase tracking-wider muted-copy px-1.5 mb-2 flex items-center justify-between">
+              <span>Dessert Flavor Themes</span>
+              <span class="accent-text">11 Flavors</span>
+            </div>
+            <div class="grid grid-cols-1 gap-1">
+              <button type="button" data-theme-btn="fantasy" data-theme-label="Chantilly" data-theme-dot="linear-gradient(135deg, #fff6ef 50%, #e04f6d 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-black/15" style="background: linear-gradient(135deg, #fff6ef 50%, #e04f6d 50%);"></span><span>Strawberry Chantilly</span></span>
+                <span class="text-[10px] accent-text">FANTASY</span>
+              </button>
+              <button type="button" data-theme-btn="ganache" data-theme-label="Berry" data-theme-dot="linear-gradient(135deg, #ff7597 50%, #ffe3b3 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #ff7597 50%, #ffe3b3 50%);"></span><span>Berry Ganache</span></span>
+                <span class="text-[10px] opacity-60">DARK</span>
+              </button>
+              <button type="button" data-theme-btn="matcha" data-theme-label="Matcha" data-theme-dot="linear-gradient(135deg, #9ee493 50%, #ffe66d 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #9ee493 50%, #ffe66d 50%);"></span><span>Matcha Yuzu</span></span>
+                <span class="text-[10px] opacity-60">DARK</span>
+              </button>
+              <button type="button" data-theme-btn="caramel" data-theme-label="Caramel" data-theme-dot="linear-gradient(135deg, #f59e0b 50%, #fde68a 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #f59e0b 50%, #fde68a 50%);"></span><span>Salted Caramel</span></span>
+                <span class="text-[10px] opacity-60">DARK</span>
+              </button>
+              <button type="button" data-theme-btn="berry" data-theme-label="Tart" data-theme-dot="linear-gradient(135deg, #f472b6 50%, #c4b5fd 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #f472b6 50%, #c4b5fd 50%);"></span><span>Blueberry Tart</span></span>
+                <span class="text-[10px] opacity-60">DARK</span>
+              </button>
+              <button type="button" data-theme-btn="tiramisu" data-theme-label="Tiramisu" data-theme-dot="linear-gradient(135deg, #e6ccb2 50%, #d48a5c 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #e6ccb2 50%, #d48a5c 50%);"></span><span>Tiramisu Espresso</span></span>
+                <span class="text-[10px] opacity-60">DARK</span>
+              </button>
+              <button type="button" data-theme-btn="tech" data-theme-label="Tech Bakery" data-theme-dot="linear-gradient(135deg, #22c55e 50%, #fde68a 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #22c55e 50%, #fde68a 50%);"></span><span>Tech Bakery</span></span>
+                <span class="text-[10px] text-emerald-400">TECH</span>
+              </button>
+              <button type="button" data-theme-btn="velvet" data-theme-label="Velvet" data-theme-dot="linear-gradient(135deg, #fb7185 50%, #fef3c7 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #fb7185 50%, #fef3c7 50%);"></span><span>Red Velvet</span></span>
+                <span class="text-[10px] opacity-60">DARK</span>
+              </button>
+              <div class="my-1 border-t" style="border-color: var(--border-subtle);"></div>
+              <button type="button" data-theme-btn="cream" data-theme-label="Cream" data-theme-dot="linear-gradient(135deg, #fff8f3 50%, #e11d48 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-black/15" style="background: linear-gradient(135deg, #fff8f3 50%, #e11d48 50%);"></span><span>Whipped Cream</span></span>
+                <span class="text-[10px] accent-text">LIGHT</span>
+              </button>
+              <button type="button" data-theme-btn="mango" data-theme-label="Mango" data-theme-dot="linear-gradient(135deg, #ea580c 50%, #059669 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #ea580c 50%, #059669 50%);"></span><span>Mango Sorbet</span></span>
+                <span class="text-[10px] accent-text">LIGHT</span>
+              </button>
+              <button type="button" data-theme-btn="pistachio" data-theme-label="Pistachio" data-theme-dot="linear-gradient(135deg, #15803d 50%, #e11d48 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #15803d 50%, #e11d48 50%);"></span><span>Pistachio Rose</span></span>
+                <span class="text-[10px] accent-text">LIGHT</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" class="lg:hidden tactile-btn pastry-chip p-2 rounded-lg text-white/80 hover:text-white" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t px-4 py-3 space-y-1" style="border-color: var(--border-subtle); background: var(--bg-primary);">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Bakery</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Dessert Menu (Projects)</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Pantry (Skills)</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Recipe Log</a>
+      <a href="#playground" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Interactive Kitchen</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Order Note</a>
+    </div>
+  </header>
+
+  <main id="top" class="content-layer flex-1">
+    <!-- Patisserie Hero -->
+    <section id="about" class="relative scallop-divider overflow-hidden" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full pastry-chip text-xs font-mono-tech muted-copy">
+              <span class="w-2 h-2 rounded-full glaze-bg animate-pulse"></span>
+              <span>Dessert + Tech Studio · Pastries, Code &amp; 3D WebGL</span>
+            </div>
+
+            <div>
+              <div class="text-sm font-display italic accent-2-text mb-2">Handcrafted Software &amp; Sweet Interfaces</div>
+              <h1 id="kinetic-name" class="text-4xl sm:text-6xl font-black font-display tracking-tight leading-none select-none">
+                ASHISH MHASKAR
+              </h1>
+            </div>
+
+            <p class="text-base sm:text-lg muted-copy leading-relaxed max-w-2xl">
+              Baking <span class="accent-text font-semibold">offline-first web apps</span>, full-stack platforms, and data science models from scratch. Currently pursuing my MCA at Pillai HOC College of Engineering &amp; Technology—serving clean code with rich, tactile presentation.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#playground" class="tactile-btn glaze-bg px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 shadow-lg">
+                <span>Step Into Kitchen Lab</span>
+                <i data-lucide="cake-slice" class="w-4 h-4"></i>
+              </a>
+              <button type="button" id="burst-sprinkles-btn" class="tactile-btn pastry-chip px-4 py-2.5 rounded-xl text-sm font-medium hover:border-white/40 inline-flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 accent-text"></i>
+                <span>Toss Treats</span>
+              </button>
+              <button type="button" id="gravity-btn" class="tactile-btn pastry-chip px-4 py-2.5 rounded-xl text-sm font-medium hover:border-white/40 inline-flex items-center gap-2" title="Toggle gravity physics on background treats">
+                <i data-lucide="cloud-rain" class="w-4 h-4 accent-2-text"></i>
+                <span id="gravity-label">Sugar Rain</span>
+              </button>
+              <a href="https://github.com/dInGdOnG0001" target="_blank" rel="noopener noreferrer" class="tactile-btn pastry-chip px-4 py-2.5 rounded-xl text-sm font-medium hover:border-white/40 inline-flex items-center gap-2">
+                <i data-lucide="github" class="w-4 h-4 accent-2-text"></i>
+                <span>dInGdOnG0001</span>
+              </a>
+            </div>
+
+            <!-- Draggable Dessert Stickers -->
+            <div class="pt-2 flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono-tech muted-copy mr-1">Drag Stickers:</span>
+              <div class="sticker-drag select-none cursor-grab active:cursor-grabbing pastry-chip px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 shadow-md" title="Drag me anywhere!">🥐 <span>Croissant</span></div>
+              <div class="sticker-drag select-none cursor-grab active:cursor-grabbing pastry-chip px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 shadow-md" title="Drag me anywhere!">🍩 <span>Donut</span></div>
+              <div class="sticker-drag select-none cursor-grab active:cursor-grabbing pastry-chip px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 shadow-md" title="Drag me anywhere!">🧁 <span>Cupcake</span></div>
+              <div class="sticker-drag select-none cursor-grab active:cursor-grabbing pastry-chip px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 shadow-md" title="Drag me anywhere!">🍓 <span>Berry</span></div>
+            </div>
+          </div>
+
+          <!-- Interactive Patisserie Artifacts -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Interactive Cookie & Macaron Jar -->
+            <div id="cookie-jar-card" class="pastry-card tilt-card bakery-arch p-6 float-slow cursor-pointer select-none">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center accent-text text-base">
+                    🍪
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono-tech uppercase tracking-wider accent-text">Midnight Cookie Jar</div>
+                    <div class="text-[11px] muted-copy">Tap or shake to pull a sweet builder note</div>
+                  </div>
+                </div>
+                <button type="button" id="shake-jar-btn" class="tactile-btn px-3 py-1.5 rounded-lg glaze-bg text-xs font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                  <span>Treat</span>
+                </button>
+              </div>
+              <div class="p-3.5 rounded-xl pastry-chip">
+                <div id="treat-title" class="text-xs font-mono-tech accent-2-text mb-1">RASPBERRY MACARON · ZERO-DEPENDENCY</div>
+                <p id="treat-quote" class="text-sm italic font-display">"A great static app is like a crisp macaron—light on the outside, rich localStorage filling inside."</p>
+              </div>
+            </div>
+
+            <!-- Interactive Flip Chef Tasting Card -->
+            <div class="pastry-card tech-brackets tilt-card rounded-2xl p-5">
+              <div class="flex items-center justify-between border-b pb-3 mb-4" style="border-color: var(--border-subtle);">
+                <div class="flex items-center gap-2.5">
+                  <div class="relative w-8 h-8 rounded-full glaze-bg flex items-center justify-center text-xs font-black shadow-md shrink-0" title="Certified Panvel Patisserie">
+                    <span>🍰</span>
+                    <span class="seal-spin absolute inset-[-3px] rounded-full border border-dashed" style="border-color: var(--accent-2);"></span>
+                  </div>
+                  <span class="text-xs font-mono-tech tracking-wider">Pastry Chef · Ashish</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="open-receipt-btn" class="tactile-btn pastry-chip px-2.5 py-1 rounded-md text-xs font-mono-tech hover:text-white inline-flex items-center gap-1.5" title="View printable tasting receipt">
+                    <i data-lucide="receipt" class="w-3 h-3 accent-2-text"></i>
+                    <span>Receipt</span>
+                  </button>
+                  <button type="button" id="flip-card-btn" class="tactile-btn pastry-chip px-2.5 py-1 rounded-md text-xs font-mono-tech hover:text-white inline-flex items-center gap-1.5">
+                    <i data-lucide="refresh-cw" class="w-3 h-3 accent-text"></i>
+                    <span id="flip-card-label">Flip Ingredients</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="id-card-front" class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="p-2.5 rounded-xl pastry-chip">
+                  <div class="muted-copy font-mono-tech text-[10px]">MCA (2025–2027)</div>
+                  <div class="font-semibold mt-0.5">SYMCA · Pillai HOC</div>
+                </div>
+                <div class="p-2.5 rounded-xl pastry-chip">
+                  <div class="muted-copy font-mono-tech text-[10px]">B.SC. CS (22–25)</div>
+                  <div class="font-semibold mt-0.5">PCACS, Panvel</div>
+                </div>
+                <div class="p-2.5 rounded-xl pastry-chip">
+                  <div class="muted-copy font-mono-tech text-[10px]">INTERNSHIP</div>
+                  <div class="font-semibold mt-0.5">Cybersecurity (2024)</div>
+                </div>
+                <div class="p-2.5 rounded-xl pastry-chip">
+                  <div class="muted-copy font-mono-tech text-[10px]">SIGNATURE</div>
+                  <div class="font-semibold mt-0.5 accent-text">Patisserie · Kinetic</div>
+                </div>
+              </div>
+
+              <div id="id-card-back" class="hidden space-y-2 text-xs">
+                <div class="flex justify-between py-1 border-b" style="border-color: var(--border-subtle);"><span class="muted-copy">Base</span><span class="font-mono-tech">Python, Java, SQL, PL/SQL</span></div>
+                <div class="flex justify-between py-1 border-b" style="border-color: var(--border-subtle);"><span class="muted-copy">Glaze</span><span class="font-mono-tech">Next.js, React, MongoDB, MySQL</span></div>
+                <div class="flex justify-between py-1 border-b" style="border-color: var(--border-subtle);"><span class="muted-copy">Filling</span><span class="font-mono-tech">Scikit-Learn, Pandas, Power BI</span></div>
+                <div class="flex justify-between py-1"><span class="muted-copy">Kitchen</span><span class="font-mono-tech">Quantum Learnings Intern</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Moving Dessert Ticker -->
+      <div class="marquee-wrap border-t py-3 overflow-hidden" style="border-color: var(--border-subtle); background: var(--tint-bg);">
+        <div class="marquee-track font-mono-tech text-xs uppercase tracking-[0.22em] muted-copy">
+          <span class="mx-6">🍰 FRESHLY BAKED PWAs</span>
+          <span class="mx-6 accent-text">🍩 PYTHON &amp; SCIKIT-LEARN</span>
+          <span class="mx-6 accent-2-text">🧁 REALEATS &amp; MEALMATE</span>
+          <span class="mx-6 accent-text">🍫 DARK GANACHE UI</span>
+          <span class="mx-6">🍓 BERRIES &amp; JELLY SPRINKLES</span>
+          <span class="mx-6 accent-2-text">🍮 CYBERSECURITY</span>
+          <span class="mx-6">🍪 PANVEL PATISSERIE</span>
+          <span class="mx-6 accent-text">🍬 CANDY SHOP INTERACTIONS</span>
+          <span class="mx-6">🍰 FRESHLY BAKED PWAs</span>
+          <span class="mx-6 accent-text">🍩 PYTHON &amp; SCIKIT-LEARN</span>
+          <span class="mx-6 accent-2-text">🧁 REALEATS &amp; MEALMATE</span>
+          <span class="mx-6 accent-text">🍫 DARK GANACHE UI</span>
+          <span class="mx-6">🍓 BERRIES &amp; JELLY SPRINKLES</span>
+          <span class="mx-6 accent-2-text">🍮 CYBERSECURITY</span>
+          <span class="mx-6">🍪 PANVEL PATISSERIE</span>
+          <span class="mx-6 accent-text">🍬 CANDY SHOP INTERACTIONS</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
+      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Projects as Signature Dessert Menu -->
+    <section id="projects" class="py-16 sm:py-24 scallop-divider" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-node">
+          <div>
+            <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-2-text mb-2">Signature Tasting Box</div>
+            <h2 class="text-3xl sm:text-4xl font-black font-display">Dessert Menu (Projects)</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 muted-copy absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="project-search" type="text" placeholder="Search menu (/)" class="pastry-chip pl-8 pr-3 py-1.5 rounded-xl text-xs font-mono-tech w-44 focus:outline-none focus:border-white/40 placeholder-white/40" />
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" id="project-filters" role="group" aria-label="Filter projects">
+              <button type="button" data-filter="all" class="filter-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold">All</button>
+              <button type="button" data-filter="web" class="filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Full-Stack Web</button>
+              <button type="button" data-filter="pwa" class="filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Offline PWAs</button>
+              <button type="button" data-filter="data" class="filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">AI/ML &amp; Data</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
+      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Skills as Ingredient Pantry -->
+    <section id="skills" class="py-16 sm:py-24 scallop-divider" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-node">
+          <div>
+            <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-text mb-2">Kitchen Pantry</div>
+            <h2 class="text-3xl sm:text-4xl font-black font-display">Ingredients &amp; Tools</h2>
+            <p class="text-xs muted-copy mt-1">Tap any ingredient stamp to chime &amp; filter matching desserts in the Menu.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="skill-tabs" role="group" aria-label="Filter skills">
+            <button type="button" data-skill-cat="all" class="skill-tab-btn tactile-btn px-3.5 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold">All</button>
+            <button type="button" data-skill-cat="languages" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Languages</button>
+            <button type="button" data-skill-cat="web" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Web &amp; DB</button>
+            <button type="button" data-skill-cat="data" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Data &amp; ML</button>
+            <button type="button" data-skill-cat="tools" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Tools</button>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
+      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Experience, Education & Certifications -->
+    <section id="education" class="py-16 sm:py-24 scallop-divider" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-7 space-y-6 reveal-node">
+            <div>
+              <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-2-text mb-2">Bakery Ledger</div>
+              <h2 class="text-3xl font-black font-display">Experience &amp; Education</h2>
+            </div>
+
+            <div class="relative pl-7 space-y-5 before:content-[''] before:absolute before:left-[9px] before:top-4 before:bottom-4 before:w-0.5 before:border-l-2 before:border-dashed" style="border-color: var(--accent);">
+              <div class="relative pastry-card tilt-card rounded-2xl p-5 flex items-start justify-between gap-4">
+                <span class="absolute -left-[26px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/20 shadow"></span>
+                <div class="space-y-1">
+                  <div class="text-[11px] font-mono-tech accent-text uppercase tracking-wider">Tier 01 · Quantum Learnings</div>
+                  <h3 class="text-lg font-bold font-display">Cybersecurity Intern</h3>
+                  <p class="text-sm muted-copy">Analyzed system vulnerabilities, attack vectors, and prevention strategies; prepared technical security assessment reports.</p>
+                </div>
+                <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip accent-text">Apr–Jun 24</span>
+              </div>
+
+              <div class="relative pastry-card tilt-card rounded-2xl p-5 flex items-start justify-between gap-4">
+                <span class="absolute -left-[26px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/20 shadow"></span>
+                <div class="space-y-1">
+                  <div class="text-[11px] font-mono-tech accent-2-text uppercase tracking-wider">Tier 02</div>
+                  <h3 class="text-lg font-bold font-display">Master of Computer Applications (MCA)</h3>
+                  <p class="text-sm muted-copy">Pillai HOC College of Engineering &amp; Technology, Rasayani</p>
+                </div>
+                <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip">2025–2027</span>
+              </div>
+
+              <div class="relative pastry-card tilt-card rounded-2xl p-5 flex items-start justify-between gap-4">
+                <span class="absolute -left-[26px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/20 shadow"></span>
+                <div class="space-y-1">
+                  <div class="text-[11px] font-mono-tech muted-copy uppercase tracking-wider">Tier 03</div>
+                  <h3 class="text-lg font-bold font-display">Bachelor of Science in Computer Science</h3>
+                  <p class="text-sm muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</p>
+                </div>
+                <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip muted-copy">2022–2025</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="certifications" class="lg:col-span-5 space-y-6 reveal-node">
+            <div>
+              <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-text mb-2">Pastry Ribbons</div>
+              <h2 class="text-3xl font-black font-display">Certifications</h2>
+            </div>
+
+            <div class="space-y-3">
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-semibold">Data Warehousing &amp; Data Mining</div>
+                  <div class="text-xs muted-copy">SWAYAM</div>
+                </div>
+                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2026</span>
+              </div>
+
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-semibold">Machine Learning</div>
+                  <div class="text-xs muted-copy">Udemy</div>
+                </div>
+                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2023</span>
+              </div>
+
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-semibold">C# Programming</div>
+                  <div class="text-xs muted-copy">Udemy</div>
+                </div>
+                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2023</span>
+              </div>
+
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-semibold">App Development (App Inventor)</div>
+                  <div class="text-xs muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</div>
+                </div>
+                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2022</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
+      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Interactive Kitchen Lab (Terminal + Dessert Chime Pad) -->
+    <section id="playground" class="py-16 sm:py-20 scallop-divider kitchen-tech-grid" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="mb-8 reveal-node">
+          <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-text mb-2">Interactive Kitchen</div>
+          <h2 class="text-3xl sm:text-4xl font-black font-display">Patisserie Lab</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-node">
+          <!-- Interactive bakery.sh Terminal -->
+          <div class="lg:col-span-7 pastry-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-4 py-3 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle); background: rgba(0,0,0,0.28);">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent-2);"></span>
+                <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
+                <span class="text-xs font-mono-tech muted-copy ml-1">Recipe Counter · Sweet Notes</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-cmd="menu" class="term-chip tactile-btn pastry-chip px-2 py-0.5 rounded text-[11px] font-mono-tech hover:text-white">menu</button>
+                <button type="button" data-cmd="whoami" class="term-chip tactile-btn pastry-chip px-2 py-0.5 rounded text-[11px] font-mono-tech hover:text-white">whoami</button>
+                <button type="button" data-cmd="treat" class="term-chip tactile-btn pastry-chip px-2 py-0.5 rounded text-[11px] font-mono-tech hover:text-white">treat</button>
+                <button type="button" data-cmd="clear" class="term-chip tactile-btn pastry-chip px-2 py-0.5 rounded text-[11px] font-mono-tech hover:text-white">clear</button>
+              </div>
+            </div>
+
+            <div id="term-output" class="p-4 h-52 overflow-y-auto font-mono-tech text-xs space-y-2 leading-relaxed">
+              <div class="accent-text">Welcome to Ashish.patisserie — type <span class="underline">help</span> or tap a tasting command above.</div>
+            </div>
+
+            <form id="term-form" class="px-4 py-3 border-t flex items-center gap-2" style="border-color: var(--border-subtle); background: rgba(0,0,0,0.22);">
+              <span class="font-mono-tech text-xs accent-2-text shrink-0">baker@patisserie:</span>
+              <input id="term-input" type="text" autocomplete="off" placeholder="try 'menu', 'pantry', 'flavor matcha', 'sprinkle'..." class="w-full bg-transparent text-xs font-mono-tech focus:outline-none placeholder-white/30" />
+              <button type="submit" class="tactile-btn glaze-bg px-3 py-1 rounded-lg text-xs font-mono-tech font-bold shrink-0">Bake</button>
+            </form>
+          </div>
+
+          <!-- 4-Pad Dessert Sound Pad (Cookie Crunch, Jelly Wobble, Berry Bell, Sugar Pop) -->
+          <div class="lg:col-span-5 pastry-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-mono-tech uppercase tracking-wider accent-2-text">Dessert Sound Box</div>
+                <div class="text-xs muted-copy">Tap for candy bells, jelly boings &amp; cookie crunch</div>
+              </div>
+              <div id="eq-bars" class="flex items-end gap-1 h-7">
+                <span class="eq-bar w-1.5 rounded-full glaze-bg h-2"></span>
+                <span class="eq-bar w-1.5 rounded-full glaze-bg h-4"></span>
+                <span class="eq-bar w-1.5 rounded-full glaze-bg h-3"></span>
+                <span class="eq-bar w-1.5 rounded-full glaze-bg h-5"></span>
+                <span class="eq-bar w-1.5 rounded-full glaze-bg h-2"></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" data-synth="cookie" class="synth-pad tactile-btn pastry-chip rounded-xl p-4 text-left hover:border-white/40">
+                <div class="text-[10px] font-mono-tech accent-text">PAD 01 · CRISP</div>
+                <div class="text-sm font-bold mt-1">🍪 Cookie Crunch</div>
+              </button>
+              <button type="button" data-synth="jelly" class="synth-pad tactile-btn pastry-chip rounded-xl p-4 text-left hover:border-white/40">
+                <div class="text-[10px] font-mono-tech accent-2-text">PAD 02 · WOBBLE</div>
+                <div class="text-sm font-bold mt-1">🍮 Jelly Boing</div>
+              </button>
+              <button type="button" data-synth="berry" class="synth-pad tactile-btn pastry-chip rounded-xl p-4 text-left hover:border-white/40">
+                <div class="text-[10px] font-mono-tech accent-text">PAD 03 · CHIME</div>
+                <div class="text-sm font-bold mt-1">🍓 Berry Bell</div>
+              </button>
+              <button type="button" data-synth="candy" class="synth-pad tactile-btn pastry-chip rounded-xl p-4 text-left hover:border-white/40">
+                <div class="text-[10px] font-mono-tech accent-2-text">PAD 04 · BURST</div>
+                <div class="text-sm font-bold mt-1">🍬 Candy Pop</div>
+              </button>
+            </div>
+
+            <div class="text-[11px] font-mono-tech muted-copy flex items-center justify-between pt-2 border-t" style="border-color: var(--border-subtle);">
+              <span>SWEET KITCHEN CHIMES</span>
+              <span id="synth-status" class="accent-text">Kitchen Ready</span>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- 3D Spinning Glazed Donut (Three.js) -->
+        <div class="mt-6 pastry-card tech-brackets rounded-2xl p-5 flex flex-col gap-4 reveal-node">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-mono-tech uppercase tracking-wider accent-text">3D WebGL Donut Studio</div>
+              <div class="text-xs muted-copy">Drag to spin · pick your glaze color &amp; 3D toppings</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="wireframe-donut-btn" class="tactile-btn pastry-chip px-3 py-1.5 rounded-lg text-xs font-mono-tech hover:text-white">Wireframe</button>
+              <button type="button" id="spin-donut-btn" class="tactile-btn pastry-chip px-3 py-1.5 rounded-lg text-xs font-mono-tech hover:text-white">Spin Fast</button>
+            </div>
+          </div>
+
+          <div class="relative h-64 rounded-xl tech-green-grid overflow-hidden flex items-center justify-center">
+            <span class="absolute top-2.5 left-3 text-[10px] font-mono-tech text-emerald-400/80 pointer-events-none select-none">3D TECH FIELD · WIREFRAME GRID</span>
+            <span id="donut-coords" class="absolute top-2.5 right-3 text-[10px] font-mono-tech text-emerald-400/80 pointer-events-none select-none">X: 000 · Y: 000 · MESH: TORUS_28x56</span>
+            <canvas id="donut-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <!-- Glaze Color Swatches with Names -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-mono-tech muted-copy mr-1">Glaze:</span>
+              <button type="button" data-glaze="#ff7597" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#ff7597"></span><span>Strawberry</span>
+              </button>
+              <button type="button" data-glaze="#4a251d" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5 ring-1 ring-white/60">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#4a251d"></span><span>Chocolate</span>
+              </button>
+              <button type="button" data-glaze="#84cc16" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#84cc16"></span><span>Matcha</span>
+              </button>
+              <button type="button" data-glaze="#f59e0b" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#f59e0b"></span><span>Caramel</span>
+              </button>
+              <button type="button" data-glaze="#8b5cf6" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#8b5cf6"></span><span>Blueberry</span>
+              </button>
+              <button type="button" data-glaze="#fef3c7" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/20" style="background:#fef3c7"></span><span>Vanilla</span>
+              </button>
+            </div>
+
+            <!-- 3D Toppings Selector -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-mono-tech muted-copy mr-1">Toppings:</span>
+              <button type="button" data-topping="sprinkles" class="topping-btn tactile-btn glaze-bg px-2.5 py-1 rounded-lg text-[11px] font-mono-tech font-bold">Sprinkles</button>
+              <button type="button" data-topping="chips" class="topping-btn tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white">Choco Chips</button>
+              <button type="button" data-topping="pearls" class="topping-btn tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white">Berry Pearls</button>
+              <button type="button" data-topping="drizzle" class="topping-btn tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white">Drizzle</button>
+              <button type="button" data-topping="mix" class="topping-btn tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white">All Mix</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
+      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Bakery Order / Contact Section -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 reveal-node">
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-2-text mb-2">Bakery Counter</div>
+              <h2 class="text-3xl font-black font-display mb-3">Place a Custom Order.</h2>
+              <p class="text-sm muted-copy leading-relaxed">
+                Looking to collaborate on a web app, data science model, or software role? Reach out directly or leave a bakery slip in the jar.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="pastry-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <i data-lucide="mail" class="w-4 h-4 accent-text shrink-0"></i>
+                  <a href="mailto:ashishmhaskar12@gmail.com" class="text-sm font-medium hover:underline truncate">ashishmhaskar12@gmail.com</a>
+                </div>
+                <button type="button" data-copy="ashishmhaskar12@gmail.com" class="copy-btn tactile-btn pastry-chip p-2 rounded-lg muted-copy hover:text-white" title="Copy Email">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <div class="pastry-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <i data-lucide="phone" class="w-4 h-4 accent-2-text shrink-0"></i>
+                  <a href="tel:+919967764946" class="text-sm font-medium hover:underline truncate">+91 9967764946</a>
+                </div>
+                <button type="button" data-copy="9967764946" class="copy-btn tactile-btn pastry-chip p-2 rounded-lg muted-copy hover:text-white" title="Copy Phone">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <div class="pastry-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <i data-lucide="linkedin" class="w-4 h-4 accent-text shrink-0"></i>
+                  <a href="https://www.linkedin.com/in/ashish-mhaskar-365221265/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium hover:underline truncate">linkedin.com/in/ashish-mhaskar-365221265</a>
+                </div>
+                <button type="button" data-copy="https://www.linkedin.com/in/ashish-mhaskar-365221265/" class="copy-btn tactile-btn pastry-chip p-2 rounded-lg muted-copy hover:text-white" title="Copy LinkedIn">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <div class="pastry-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <i data-lucide="github" class="w-4 h-4 accent-2-text shrink-0"></i>
+                  <a href="https://github.com/dInGdOnG0001" target="_blank" rel="noopener noreferrer" class="text-sm font-medium hover:underline truncate">github.com/dInGdOnG0001</a>
+                </div>
+                <button type="button" data-copy="https://github.com/dInGdOnG0001" class="copy-btn tactile-btn pastry-chip p-2 rounded-lg muted-copy hover:text-white" title="Copy GitHub">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <form id="contact-form" class="pastry-card rounded-2xl p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold">Leave a Bakery Slip</h3>
+                <button type="button" id="toggle-vault-notes-btn" class="tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-xs font-mono-tech accent-text hover:border-white/40">
+                  <span id="saved-notes-count">Slips (0)</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono-tech muted-copy mb-1.5">NAME</label>
+                  <input id="sender-name" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl pastry-chip text-sm placeholder-white/30 focus:outline-none focus:border-white/50" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-mono-tech muted-copy mb-1.5">EMAIL</label>
+                  <input id="sender-email" type="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl pastry-chip text-sm placeholder-white/30 focus:outline-none focus:border-white/50" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-topic" class="block text-xs font-mono-tech muted-copy mb-1.5">FLAVOR / TOPIC</label>
+                <select id="sender-topic" class="w-full px-3.5 py-2.5 rounded-xl pastry-chip text-sm focus:outline-none focus:border-white/50">
+                  <option value="Creative Collaboration" class="bg-zinc-900">Creative Collaboration</option>
+                  <option value="Software Development" class="bg-zinc-900">Software Development Role</option>
+                  <option value="Data Science & ML" class="bg-zinc-900">Data Science &amp; ML</option>
+                  <option value="Just Saying Hi" class="bg-zinc-900">Just Saying Hi</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-mono-tech muted-copy mb-1.5">ORDER NOTE</label>
+                <textarea id="sender-message" rows="3" required placeholder="Tell me what we should bake next..." class="w-full px-3.5 py-2.5 rounded-xl pastry-chip text-sm placeholder-white/30 focus:outline-none focus:border-white/50 resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="submit" class="tactile-btn glaze-bg px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Drop Order Slip</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="vault-notes-drawer" class="hidden pastry-card rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-tech uppercase tracking-wider accent-2-text">Saved Order Slips</span>
+                <button type="button" id="clear-notes-btn" class="tactile-btn text-xs font-mono-tech muted-copy hover:text-white">Clear All</button>
+              </div>
+              <div id="vault-notes-list" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="content-layer border-t py-8 backdrop-blur-md" style="border-color: var(--border-subtle); background: var(--tint-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-tech muted-copy">
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>SYS: ONLINE · PANVEL_NODE · 2026</span></div>
+      <div class="flex items-center gap-4">
+        <a href="https://dingdong0001.github.io/lifevault/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LifeVault PWA</a>
+        <a href="https://www.linkedin.com/in/ashish-mhaskar-365221265/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+        <a href="https://github.com/dInGdOnG0001" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div id="cmd-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-20 p-4" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="pastry-card rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="p-3 border-b flex items-center gap-2.5" style="border-color: var(--border-subtle);">
+        <i data-lucide="command" class="w-4 h-4 accent-text shrink-0"></i>
+        <input id="cmd-search" type="text" placeholder="Type a flavor, section, or dessert project..." class="w-full bg-transparent text-sm focus:outline-none placeholder-white/40" />
+        <button type="button" id="close-cmd-btn" class="text-xs font-mono-tech muted-copy hover:text-white px-2 py-1 rounded pastry-chip">ESC</button>
+      </div>
+      <div id="cmd-list" class="p-2 max-h-72 overflow-y-auto space-y-1 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Project Recipe Details Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="pastry-card rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b pb-4 mb-5" style="border-color: var(--border-subtle);">
+        <div>
+          <div id="modal-category" class="text-xs font-mono-tech uppercase tracking-wider accent-text mb-1"></div>
+          <h3 id="modal-title" class="text-xl font-bold"></h3>
+        </div>
+        <button type="button" id="close-modal-btn" class="tactile-btn pastry-chip p-2 rounded-lg muted-copy hover:text-white" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p id="modal-desc" class="text-sm muted-copy leading-relaxed mb-5"></p>
+
+      <div class="mb-5">
+        <div class="text-xs font-mono-tech uppercase tracking-wider accent-2-text mb-2.5">Tasting Notes</div>
+        <ul id="modal-highlights" class="space-y-2 text-sm muted-copy"></ul>
+      </div>
+
+      <div class="mb-6">
+        <div class="text-xs font-mono-tech uppercase tracking-wider accent-2-text mb-2">Ingredients</div>
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="modal-actions" class="flex flex-wrap items-center gap-3 pt-4 border-t" style="border-color: var(--border-subtle);"></div>
+    </div>
+  </div>
+
+  <!-- Patisserie Tasting Receipt Modal -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Patisserie Tasting Receipt">
+    <div class="max-w-md w-full rounded-2xl shadow-2xl overflow-hidden bg-[#fffaf3] text-[#241612] border border-amber-900/20">
+      <div class="p-6 font-mono-tech text-xs space-y-4 max-h-[84vh] overflow-y-auto">
+        <div class="flex items-start justify-between border-b border-dashed border-amber-900/30 pb-3">
+          <div>
+            <div class="text-sm font-black tracking-tight">ASHISH.PATISSERIE</div>
+            <div class="text-[10px] opacity-70">PANVEL, MAHARASHTRA · TASTING RECEIPT</div>
+          </div>
+          <button type="button" id="close-receipt-btn" class="px-2 py-1 rounded bg-amber-900/10 hover:bg-amber-900/20 text-[11px] font-bold">CLOSE</button>
+        </div>
+
+        <div class="space-y-1 text-[11px] border-b border-dashed border-amber-900/30 pb-3">
+          <div class="flex justify-between"><span>CHEF</span><span class="font-bold">ASHISH MHASKAR</span></div>
+          <div class="flex justify-between"><span>MCA (PILLAI HOC)</span><span>2025–2027</span></div>
+          <div class="flex justify-between"><span>B.SC. CS (PCACS, PANVEL)</span><span>2022–2025</span></div>
+          <div class="flex justify-between"><span>INTERNSHIP</span><span>CYBERSECURITY · QUANTUM LEARNINGS</span></div>
+        </div>
+
+        <div class="space-y-1.5 border-b border-dashed border-amber-900/30 pb-3">
+          <div class="text-[10px] font-bold uppercase tracking-wider opacity-70">SIGNATURE COURSES</div>
+          <div class="flex justify-between"><span>01. LifeVault PWA</span><span>415 KB · OFFLINE</span></div>
+          <div class="flex justify-between"><span>02. RealEats</span><span>NEXT.JS · MONGODB</span></div>
+          <div class="flex justify-between"><span>03. MealMate</span><span>JAVA · JSP · MYSQL</span></div>
+          <div class="flex justify-between"><span>04. Companies ML</span><span>R² = 0.78 · PYTHON</span></div>
+          <div class="flex justify-between"><span>05. Movie Tracker</span><span>85 FILMS · STATIC</span></div>
+        </div>
+
+        <div class="text-[11px] space-y-1 border-b border-dashed border-amber-900/30 pb-3">
+          <div class="flex justify-between"><span>EMAIL</span><span>ashishmhaskar12@gmail.com</span></div>
+          <div class="flex justify-between"><span>GITHUB</span><span>dInGdOnG0001</span></div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" id="print-receipt-btn" class="flex-1 py-2 rounded-lg bg-[#241612] text-[#fffaf3] font-bold hover:opacity-90">PRINT RECEIPT</button>
+          <button type="button" id="copy-receipt-btn" class="px-3 py-2 rounded-lg bg-amber-900/10 hover:bg-amber-900/20 font-bold">COPY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Floating Button -->
+  <button type="button" id="back-to-top-btn" class="hidden fixed bottom-5 left-5 z-40 tactile-btn pastry-card px-3.5 py-2 rounded-full text-xs font-mono-tech inline-flex items-center gap-1.5 shadow-xl hover:border-white/40" aria-label="Back to top">
+    <i data-lucide="arrow-up" class="w-3.5 h-3.5 accent-text"></i>
+    <span>Top</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl pastry-card text-sm shadow-2xl flex items-center gap-2.5">
+    <span class="text-base">🍓</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    const TREATS = [
+      { title: "RASPBERRY MACARON · ZERO-DEPENDENCY", quote: "A great static app is like a crisp macaron—light on the outside, rich localStorage filling inside." },
+      { title: "DARK GANACHE · COMFORT UI", quote: "Dark chocolate tones + warm vanilla highlights keep late-night coding calm and appetizing." },
+      { title: "CRÈME BRÛLÉE · TACTILE CRACK", quote: "Every button, card flip, and jar shake should feel as satisfying as cracking caramelized sugar." },
+      { title: "MATCHA TIRAMISU · LAYERED DATA", quote: "From raw 10,000+ corporate records to R² = 0.78—every layer of feature engineering adds flavor." },
+      { title: "CROISSANT · ALWAYS RISING", quote: "B.Sc. CS, Cybersecurity Intern, and now MCA—each fold builds a stronger craft." }
+    ];
+
+    const PROJECTS = [
+      {
+        id: "lifevault",
+        tastingNote: "Zero-Deps · 415 KB",
+        batchSpec: "PWA · 30 Themes · Android",
+        course: "COURSE 01 · 🍰",
+        title: "LifeVault",
+        categoryLabel: "Offline-First PWA",
+        categories: ["pwa", "web"],
+        summary: "A 100% static, single-file personal dashboard PWA (~415 KB) with a Serving Plate comfort-food shelf, Theme Studio, and tactile modules.",
+        description: "LifeVault is an offline-first personal operating system built as a single-file HTML/CSS/JS Progressive Web App deployed on GitHub Pages and installed on Android. It runs completely on browser localStorage with an auto-updating service worker.",
+        tags: ["HTML5", "CSS3", "Vanilla JS", "PWA", "localStorage"],
+        highlights: [
+          "Includes a Lifestyle Taste Shelf featuring a Rectangular Serving Plate for comfort foods, 35MM Movie Film Roll, and Sheet Music.",
+          "Tactile physical-metaphor views: To-Do Clipboard, Corkboard Notes, Flip-Calendar Countdowns, Gratitude Jar, and Sleep Tracker.",
+          "Money dashboard with a Radial SVG Budget Speedometer and Savings Goal Vaults.",
+          "Theme Studio with 30 dark-mode themes, Font Moods, and an 80-crystal interactive dataset."
+        ],
+        liveUrl: "https://dingdong0001.github.io/lifevault/",
+        repoUrl: "https://github.com/dInGdOnG0001/lifevault"
+      },
+      {
+        id: "realeats",
+        tastingNote: "Full-Stack · Reels",
+        batchSpec: "Next.js · Cloudinary · MongoDB",
+        course: "COURSE 02 · 🍩",
+        title: "RealEats",
+        categoryLabel: "Full-Stack Food & Reels",
+        categories: ["web"],
+        summary: "E-Commerce & Video Streaming web application integrating food-related reel content with seamless product purchases.",
+        description: "Developed RealEats using Next.js, React.js, Cloudinary, and MongoDB to combine short-form food video reels with an integrated e-commerce checkout flow.",
+        tags: ["Next.js", "React.js", "Cloudinary", "MongoDB"],
+        highlights: [
+          "Integrated short-form food reel streaming with direct in-app product discovery and purchasing.",
+          "Media asset delivery and video optimization powered by Cloudinary.",
+          "Backed by MongoDB for product catalog, user, and order data management."
+        ],
+        liveUrl: "",
+        repoUrl: "https://github.com/dInGdOnG0001"
+      },
+      {
+        id: "mealmate",
+        tastingNote: "Server-Side · CRUD",
+        batchSpec: "Java · JSP · MySQL",
+        course: "COURSE 03 · 🧁",
+        title: "MealMate",
+        categoryLabel: "Recipe Management",
+        categories: ["web"],
+        summary: "Recipe Management & Recommendation System built with Java, JSP, and MySQL featuring personalized suggestions and custom categorization.",
+        description: "Designed and built MealMate as a full-stack recipe management platform that helps users organize custom recipe collections and discover personalized meal recommendations.",
+        tags: ["Java", "JSP", "MySQL"],
+        highlights: [
+          "Personalized recipe recommendation engine tailored to user preferences.",
+          "Custom recipe categorization and structured CRUD management backed by MySQL.",
+          "Server-side rendering and session handling using Java and JSP."
+        ],
+        liveUrl: "",
+        repoUrl: "https://github.com/dInGdOnG0001"
+      },
+      {
+        id: "companies-ml",
+        tastingNote: "R² = 0.78 · 10k+ Rows",
+        batchSpec: "DSLC · Random Forest · Seaborn",
+        course: "COURSE 04 · 🍮",
+        title: "Largest Companies Analysis & ML Model",
+        categoryLabel: "Data Science & ML",
+        categories: ["data"],
+        summary: "Executed DSLC on 10,000+ corporate records with feature engineering and predictive modeling reaching R² = 0.78.",
+        description: "End-to-end Data Science Lifecycle (DSLC) project analyzing over 10,000 corporate records, engineering domain features, and benchmarking regression models.",
+        tags: ["Python", "Scikit-Learn", "Pandas", "Seaborn"],
+        highlights: [
+          "Processed and cleaned 10,000+ corporate records with Pandas and visualized distributions using Seaborn.",
+          "Engineered domain-specific features including Profit Margin and Company Age.",
+          "Trained and evaluated Linear Regression, KNN, and Random Forest models achieving R² = 0.78."
+        ],
+        liveUrl: "",
+        repoUrl: "https://github.com/ashishnm25hmca-alt"
+      },
+      {
+        id: "movie-tracker",
+        tastingNote: "85 Films · Safety Grid",
+        batchSpec: "Offline · 14 Themes · CSV",
+        course: "COURSE 05 · 🍓",
+        title: "My Movie Tracker",
+        categoryLabel: "Offline-First PWA",
+        categories: ["pwa", "web"],
+        summary: "An offline single-file personal watchlist manager pre-loaded with 85 films, Safety Grid filtering, 14 dark themes, and JSON/CSV export.",
+        description: "Built as a zero-dependency static HTML/CSS/JS web app backed by localStorage, My Movie Tracker streamlines personal film curation with fast keyboard-driven search and structured review workflows.",
+        tags: ["HTML5", "CSS3", "Vanilla JS", "localStorage", "JSON / CSV"],
+        highlights: [
+          "Separate Watched vs. Want to Watch workflows with Pending Review badges and 1–5 star ratings.",
+          "Safety Grid classification (Safe, Alert, Banned) with collapsible rules and instant filter clearing.",
+          "Live keyboard search ('/' shortcut), sorting (Newest, Top Rated, Title A–Z), and Movie Night Pick spotlight.",
+          "14 dark themes (including Mocha & Copper and Matcha & Espresso) plus JSON/CSV backup."
+        ],
+        liveUrl: "",
+        repoUrl: "https://github.com/dInGdOnG0001"
+      }
+    ];
+
+    const SKILLS = [
+      { name: "Python", matchTerm: "Python", category: "languages", level: "Base · ML, Data & Scripting", icon: "terminal" },
+      { name: "Java & JSP", matchTerm: "Java", category: "languages", level: "OOP & Server-Side Web", icon: "coffee" },
+      { name: "SQL & PL/SQL", matchTerm: "SQL", category: "languages", level: "Database Programming", icon: "database" },
+      { name: "JavaScript (ES6+)", matchTerm: "JS", category: "web", level: "React, Next.js & Static PWAs", icon: "code" },
+      { name: "React & Next.js", matchTerm: "Next.js", category: "web", level: "Full-Stack Frontend", icon: "layers" },
+      { name: "MongoDB & MySQL", matchTerm: "MongoDB", category: "web", level: "NoSQL & Relational DBs", icon: "hard-drive" },
+      { name: "Scikit-Learn & Pandas", matchTerm: "Scikit-Learn", category: "data", level: "ML Modeling & DSLC", icon: "cpu" },
+      { name: "NumPy, Matplotlib & Seaborn", matchTerm: "Seaborn", category: "data", level: "Analysis & Visualization", icon: "bar-chart-2" },
+      { name: "Power BI", matchTerm: "Data", category: "data", level: "Business Intelligence", icon: "pie-chart" },
+      { name: "HTML5, CSS3, XML & JSON", matchTerm: "HTML5", category: "web", level: "Web Standards & Data Formats", icon: "file-code" },
+      { name: "Git, Colab & Jupyter", matchTerm: "Python", category: "tools", level: "Version Control & Notebooks", icon: "git-branch" },
+      { name: "Selenium IDE & Eclipse", matchTerm: "Java", category: "tools", level: "Testing & Java IDE", icon: "wrench" }
+    ];
+
+    let activeFilter = "all";
+    let searchQuery = "";
+    let activeSkillCat = "all";
+    let cardFlipped = false;
+    let toastTimer = null;
+    let treatIdx = 0;
+    let soundEnabled = false;
+    let audioCtx = null;
+    let sprinkleBurstFn = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      return audioCtx;
+    }
+
+    // Patisserie-themed Web Audio synth
+    function playDessertSound(kind = "bell", force = false) {
+      if (!soundEnabled && !force) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (kind === "cookie") {
+          // Crisp sugar-cookie crunch: short filtered noise burst + warm snap
+          const bufSize = ctx.sampleRate * 0.06;
+          const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+          const noise = ctx.createBufferSource();
+          noise.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1900, now);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.16, now);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+        } else if (kind === "jelly") {
+          // Jiggly jelly wobble-boing
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.08);
+          osc.frequency.exponentialRampToValueAtTime(290, now + 0.16);
+          osc.frequency.exponentialRampToValueAtTime(360, now + 0.24);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (kind === "berry") {
+          // Sweet berry music-box arpeggio
+          [587.33, 739.99, 880, 1174.66].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + i * 0.055);
+            gain.gain.setValueAtTime(0.055, now + i * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.055);
+            osc.stop(now + i * 0.055 + 0.18);
+          });
+        } else if (kind === "candy") {
+          // Candy-pop upward sparkle
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(1280, now + 0.09);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } else {
+          // Gentle patisserie glass-jar chime
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(784, now);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      } catch (e) {}
+    }
+
+    function animateEq() {
+      const bars = document.querySelectorAll("#eq-bars .eq-bar");
+      bars.forEach((b) => {
+        b.style.height = `${Math.floor(Math.random() * 20) + 6}px`;
+      });
+      setTimeout(() => {
+        bars.forEach((b, i) => {
+          b.style.height = `${[8, 16, 12, 20, 8][i] || 10}px`;
+        });
+      }, 220);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = message;
+      toast.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+    }
+
+    function getAccentPair() {
+      const cs = getComputedStyle(document.documentElement);
+      return {
+        c1: cs.getPropertyValue("--accent-rgb").trim() || "255, 117, 151",
+        c2: cs.getPropertyValue("--accent2-rgb").trim() || "255, 227, 179"
+      };
+    }
+
+    const LIGHT_THEMES = new Set(["fantasy", "cream", "mango", "pistachio"]);
+
+    function applyTheme(theme) {
+      if (theme === "fantasy") {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", theme);
+      }
+      if (LIGHT_THEMES.has(theme)) {
+        document.documentElement.setAttribute("data-mode", "light");
+      } else {
+        document.documentElement.removeAttribute("data-mode");
+      }
+
+      document.querySelectorAll(".theme-pill").forEach((btn) => {
+        const isSelected = btn.getAttribute("data-theme-btn") === theme;
+        btn.classList.toggle("active-theme", isSelected);
+        btn.classList.toggle("bg-white/10", isSelected);
+        if (isSelected) {
+          const dotEl = document.getElementById("active-flavor-dot");
+          const nameEl = document.getElementById("active-flavor-name");
+          if (dotEl && btn.dataset.themeDot) dotEl.style.background = btn.dataset.themeDot;
+          if (nameEl && btn.dataset.themeLabel) nameEl.textContent = btn.dataset.themeLabel;
+        }
+      });
+      try {
+        localStorage.setItem("ashish_dessert_v3_theme", theme);
+      } catch (e) {}
+    }
+
+    function attachTiltListeners() {
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = "1";
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-2px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    function initKineticHeadline() {
+      const el = document.getElementById("kinetic-name");
+      const text = el.textContent.trim();
+      const flavors = ["cake-berry", "cake-choco", "cake-caramel", "cake-mint"];
+      let letterIdx = 0;
+      el.innerHTML = text.split("").map((ch) => {
+        if (ch === " ") return `<span class="inline-block w-3 sm:w-4">&nbsp;</span>`;
+        const cls = flavors[letterIdx % flavors.length];
+        letterIdx += 1;
+        return `<span class="kinetic-char dessert-letter ${cls}">${ch}</span>`;
+      }).join("");
+      el.querySelectorAll(".kinetic-char").forEach((span, i) => {
+        span.addEventListener("mouseenter", () => playDessertSound(i % 2 === 0 ? "candy" : "bell"));
+      });
+    }
+
+    function getSweetVotes() {
+      try {
+        return JSON.parse(localStorage.getItem("ashish_dessert_votes") || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function voteProject(id) {
+      const votes = getSweetVotes();
+      votes[id] = (votes[id] || 0) + 1;
+      try {
+        localStorage.setItem("ashish_dessert_votes", JSON.stringify(votes));
+      } catch (e) {}
+      playDessertSound("candy", true);
+      if (window.confetti) {
+        confetti({ particleCount: 16, spread: 45, origin: { y: 0.6 } });
+      }
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const votes = getSweetVotes();
+      const q = searchQuery.toLowerCase();
+
+      const filtered = PROJECTS.filter((p) => {
+        const catOk = activeFilter === "all" || p.categories.includes(activeFilter);
+        const searchOk = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.tags.some((t) => t.toLowerCase().includes(q));
+        return catOk && searchOk;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full pastry-card rounded-2xl p-8 text-center text-sm muted-copy">No desserts matched "<span class="accent-text">${searchQuery}</span>".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((project) => {
+        const voteCount = votes[project.id] || 0;
+        return `
+        <article class="pastry-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between h-full">
+          <div>
+            <div class="h-1.5 w-full glaze-bg"></div>
+            <div class="wafer-edge border-b" style="border-color: var(--border-subtle); background: var(--tint-bg);"></div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-tech accent-text uppercase tracking-widest">${project.course} · ${project.categoryLabel}</span>
+                <button type="button" data-vote-project="${project.id}" class="tactile-btn pastry-chip px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech inline-flex items-center gap-1 hover:border-white/40" title="Give a sweet heart">
+                  <span class="accent-text">♥</span>
+                  <span>${voteCount}</span>
+                </button>
+              </div>
+              <h3 class="text-xl font-bold font-display">${project.title}</h3>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full pastry-chip text-[10px] font-mono-tech accent-2-text">
+                <span>✦</span>
+                <span>${project.tastingNote}</span>
+              </div>
+              <p class="text-sm muted-copy leading-relaxed">${project.summary}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${project.tags.map((t) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-mono-tech pastry-chip">${t}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-divider px-6 pb-5 pt-4 space-y-3 border-t border-dashed" style="border-color: var(--border-subtle);">
+            <div class="text-[10px] font-mono-tech uppercase tracking-wider muted-copy flex items-center justify-between">
+              <span>BATCH SPEC</span>
+              <span class="accent-text">${project.batchSpec}</span>
+            </div>
+            <div class="flex items-center gap-2">
+            <button type="button" data-open-project="${project.id}" class="tactile-btn pastry-chip flex-1 px-3.5 py-2 rounded-xl text-xs font-bold hover:border-white/40 inline-flex items-center justify-center gap-1.5">
+              <span>Inspect Recipe</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 accent-text"></i>
+            </button>
+            ${project.liveUrl ? `
+              <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="tactile-btn glaze-bg px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                <span>Taste Live</span>
+              </a>
+            ` : ""}
+            ${project.repoUrl ? `
+              <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="tactile-btn pastry-chip px-3 py-2 rounded-xl text-xs font-mono-tech hover:border-white/40 inline-flex items-center gap-1.5" title="View GitHub Repo">
+                <i data-lucide="github" class="w-3.5 h-3.5 accent-2-text"></i>
+                <span>Code</span>
+              </a>
+            ` : ""}
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-open-project]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playDessertSound("bell");
+          openProjectModal(btn.getAttribute("data-open-project"));
+        });
+      });
+
+      grid.querySelectorAll("[data-vote-project]").forEach((btn) => {
+        btn.addEventListener("click", () => voteProject(btn.getAttribute("data-vote-project")));
+      });
+
+      attachTiltListeners();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById("skills-grid");
+      const filtered = activeSkillCat === "all"
+        ? SKILLS
+        : SKILLS.filter((s) => s.category === activeSkillCat);
+
+      grid.innerHTML = filtered.map((skill, idx) => `
+        <button type="button" class="skill-stamp pastry-card tactile-btn rounded-xl p-4 flex items-center gap-3.5 text-left w-full">
+          <div class="w-10 h-10 rounded-xl pastry-chip flex items-center justify-center shrink-0">
+            <i data-lucide="${skill.icon}" class="w-4 h-4 ${idx % 2 === 0 ? "accent-text" : "accent-2-text"}"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-semibold truncate">${skill.name}</div>
+            <div class="text-xs muted-copy truncate">${skill.level}</div>
+          </div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".skill-stamp").forEach((stamp, idx) => {
+        stamp.addEventListener("click", () => {
+          playDessertSound("cookie", true);
+          const skill = filtered[idx];
+          if (skill && skill.matchTerm) {
+            searchQuery = skill.matchTerm;
+            activeFilter = "all";
+            document.getElementById("project-search").value = skill.matchTerm;
+            document.querySelectorAll(".filter-btn").forEach((b) => {
+              const active = b.getAttribute("data-filter") === "all";
+              b.className = active
+                ? "filter-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold"
+                : "filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white";
+            });
+            renderProjects();
+            document.getElementById("projects").scrollIntoView({ behavior: "smooth", block: "start" });
+            showToast(`Filtered Dessert Menu for ${skill.name}`);
+          }
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openProjectModal(id) {
+      const project = PROJECTS.find((p) => p.id === id);
+      if (!project) return;
+
+      document.getElementById("modal-category").textContent = `${project.course} · ${project.categoryLabel}`;
+      document.getElementById("modal-title").textContent = project.title;
+      document.getElementById("modal-desc").textContent = project.description;
+      document.getElementById("modal-highlights").innerHTML = project.highlights
+        .map((h) => `<li class="flex items-start gap-2.5"><span class="accent-text mt-1">•</span><span>${h}</span></li>`)
+        .join("");
+      document.getElementById("modal-tags").innerHTML = project.tags
+        .map((t) => `<span class="px-2.5 py-1 rounded-md text-xs font-mono-tech pastry-chip">${t}</span>`)
+        .join("");
+
+      const actions = [];
+      if (project.liveUrl) {
+        actions.push(`<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="tactile-btn glaze-bg px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5"><span>Taste Live App</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`);
+      }
+      if (project.repoUrl) {
+        actions.push(`<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="tactile-btn pastry-chip px-4 py-2 rounded-xl text-xs font-medium hover:border-white/40 inline-flex items-center gap-1.5"><i data-lucide="github" class="w-3.5 h-3.5 accent-2-text"></i><span>View GitHub</span></a>`);
+      }
+      document.getElementById("modal-actions").innerHTML = actions.join("");
+
+      document.getElementById("project-modal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById("project-modal").classList.add("hidden");
+    }
+
+    function renderVaultNotes() {
+      const countEl = document.getElementById("saved-notes-count");
+      const listEl = document.getElementById("vault-notes-list");
+      let notes = [];
+      try {
+        notes = JSON.parse(localStorage.getItem("ashish_dessert_notes") || "[]");
+      } catch (e) {}
+
+      countEl.textContent = `Slips (${notes.length})`;
+      if (notes.length === 0) {
+        listEl.innerHTML = `<div class="muted-copy italic">No order slips yet.</div>`;
+        return;
+      }
+      listEl.innerHTML = notes.slice().reverse().map((n) => `
+        <div class="p-3 rounded-xl pastry-chip space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold accent-text">${n.name}</span>
+            <span class="font-mono-tech text-[10px] accent-2-text">${n.topic}</span>
+          </div>
+          <div class="muted-copy">${n.message}</div>
+        </div>
+      `).join("");
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied to clipboard");
+      } catch (e) {
+        showToast("Unable to copy");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Floating Sprinkles, Cookies, Candies, Jelly Cubes & Berries Canvas
+    function initTreatCanvas() {
+      const canvas = document.getElementById("sprinkle-bg");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let treats = [];
+      let ripples = [];
+      let dust = [];
+      let poppedCount = 0;
+      try { poppedCount = Number(localStorage.getItem("ashish_treats_popped") || "0"); } catch (e) {}
+      const poppedEl = document.getElementById("popped-count");
+      if (poppedEl) poppedEl.textContent = poppedCount;
+      const mouse = { x: -9999, y: -9999, prevX: -9999, prevY: -9999, active: false };
+      let pulseBoost = 0;
+      const KINDS = ["sprinkle", "cookie", "candy", "jelly", "berry", "pastry", "pudding", "croissant", "donut", "cupcake", "macaron", "code", "code"];
+      const CODE_GLYPHS = ["</>", "{ }", "01", "λ"];
+      let gravityMode = false;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(86, Math.max(44, Math.floor((width * height) / 16500)));
+        treats = Array.from({ length: count }, (_, idx) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          size: Math.random() * 4.5 + 6.5,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.022,
+          kind: KINDS[idx % KINDS.length],
+          alt: idx % 2 === 1,
+          glyph: CODE_GLYPHS[idx % CODE_GLYPHS.length]
+        }));
+      }
+
+      function spawnShockwave(x, y) {
+        ripples.push({ x, y, r: 6, alpha: 0.75 });
+        treats.forEach((p) => {
+          const dx = p.x - x;
+          const dy = p.y - y;
+          const d = Math.hypot(dx, dy);
+          if (d < 210 && d > 1) {
+            p.vx += (dx / d) * 3.5;
+            p.vy += (dy / d) * 3.5;
+          }
+        });
+      }
+
+      sprinkleBurstFn = () => {
+        pulseBoost = 1;
+        spawnShockwave(width / 2, height / 2);
+      };
+
+      window.addEventListener("resize", resize);
+      const cursorGlaze = document.getElementById("cursor-glaze");
+      window.addEventListener("mousemove", (e) => {
+        const dx = e.clientX - mouse.prevX;
+        const dy = e.clientY - mouse.prevY;
+        const speed = mouse.active ? Math.hypot(dx, dy) : 0;
+        mouse.prevX = mouse.x = e.clientX;
+        mouse.prevY = mouse.y = e.clientY;
+        mouse.active = true;
+        if (cursorGlaze) {
+          cursorGlaze.style.left = `${e.clientX}px`;
+          cursorGlaze.style.top = `${e.clientY}px`;
+          cursorGlaze.style.opacity = "1";
+        }
+        if (speed > 8 && dust.length < 90) {
+          for (let d = 0; d < 2; d++) {
+            dust.push({
+              x: e.clientX + (Math.random() - 0.5) * 10,
+              y: e.clientY + (Math.random() - 0.5) * 10,
+              vx: (Math.random() - 0.5) * 1.1,
+              vy: (Math.random() - 0.5) * 1.1 + 0.3,
+              r: Math.random() * 2.2 + 1.2,
+              alpha: 0.75,
+              alt: Math.random() > 0.5
+            });
+          }
+        }
+      });
+      window.addEventListener("mouseleave", () => {
+        mouse.active = false;
+        if (cursorGlaze) cursorGlaze.style.opacity = "0";
+      });
+      window.addEventListener("click", (e) => {
+        if (e.target.closest("button, a, input, select, textarea")) return;
+        let hitIdx = -1;
+        for (let i = 0; i < treats.length; i++) {
+          if (Math.hypot(treats[i].x - e.clientX, treats[i].y - e.clientY) < treats[i].size + 22) {
+            hitIdx = i;
+            break;
+          }
+        }
+        if (hitIdx !== -1) {
+          const hit = treats[hitIdx];
+          for (let k = 0; k < 10; k++) {
+            const ang = (Math.PI * 2 * k) / 10;
+            dust.push({
+              x: hit.x,
+              y: hit.y,
+              vx: Math.cos(ang) * (1.8 + Math.random() * 1.8),
+              vy: Math.sin(ang) * (1.8 + Math.random() * 1.8),
+              r: 2.6,
+              alpha: 0.95,
+              alt: k % 2 === 0
+            });
+          }
+          hit.x = Math.random() > 0.5 ? -10 : width + 10;
+          hit.y = Math.random() * height;
+          poppedCount += 1;
+          if (poppedEl) poppedEl.textContent = poppedCount;
+          try { localStorage.setItem("ashish_treats_popped", String(poppedCount)); } catch (err) {}
+          playDessertSound("cookie", true);
+        } else {
+          playDessertSound("candy");
+        }
+        spawnShockwave(e.clientX, e.clientY);
+      });
+
+      document.getElementById("burst-sprinkles-btn").addEventListener("click", () => {
+        playDessertSound("berry", true);
+        sprinkleBurstFn();
+        showToast("Cookies, candies, jelly & berries tossed!");
+      });
+
+      const gravBtn = document.getElementById("gravity-btn");
+      if (gravBtn) {
+        gravBtn.addEventListener("click", () => {
+          gravityMode = !gravityMode;
+          gravBtn.classList.toggle("glaze-bg", gravityMode);
+          document.getElementById("gravity-label").textContent = gravityMode ? "Rain: ON" : "Sugar Rain";
+          playDessertSound(gravityMode ? "jelly" : "candy", true);
+          showToast(gravityMode ? "Gravity Sugar Rain enabled!" : "Weightless patisserie mode restored");
+        });
+      }
+
+      function drawTreat(p, rgb, c1, c2) {
+        const s = p.size + pulseBoost * 1.5;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        const isLight = document.documentElement.getAttribute("data-mode") === "light";
+        ctx.globalAlpha = (isLight ? 0.56 : 0.74) + pulseBoost * 0.22;
+
+        if (p.kind === "sprinkle") {
+          ctx.fillStyle = `rgb(${rgb})`;
+          ctx.beginPath();
+          ctx.roundRect(-s * 0.8, -1.7, s * 1.6, 3.4, 1.7);
+          ctx.fill();
+        } else if (p.kind === "cookie") {
+          // Golden cookie with chocolate chips
+          ctx.fillStyle = "#d99b52";
+          ctx.beginPath();
+          ctx.arc(0, 0, s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#3b1f14";
+          [[-0.35, -0.3], [0.38, -0.15], [-0.1, 0.42], [0.25, 0.35]].forEach(([cx, cy]) => {
+            ctx.beginPath();
+            ctx.arc(cx * s, cy * s, s * 0.17, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else if (p.kind === "candy") {
+          // Wrapped hard candy
+          ctx.fillStyle = `rgb(${c2})`;
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.9, 0);
+          ctx.lineTo(-s * 1.45, -s * 0.45);
+          ctx.lineTo(-s * 1.45, s * 0.45);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(s * 0.9, 0);
+          ctx.lineTo(s * 1.45, -s * 0.45);
+          ctx.lineTo(s * 1.45, s * 0.45);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = `rgb(${c1})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, s * 0.95, s * 0.68, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.65)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.35, -s * 0.45);
+          ctx.lineTo(s * 0.35, s * 0.45);
+          ctx.stroke();
+        } else if (p.kind === "jelly") {
+          // Glossy translucent jelly cube
+          ctx.fillStyle = `rgba(${rgb}, 0.72)`;
+          ctx.beginPath();
+          ctx.roundRect(-s * 0.75, -s * 0.75, s * 1.5, s * 1.5, 3);
+          ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.55)";
+          ctx.beginPath();
+          ctx.roundRect(-s * 0.48, -s * 0.48, s * 0.45, s * 0.22, 1);
+          ctx.fill();
+        } else if (p.kind === "berry") {
+          // Berry cluster + tiny leaf
+          ctx.fillStyle = `rgb(${c1})`;
+          ctx.beginPath();
+          ctx.arc(0, 0.8, s * 0.75, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#4ade80";
+          ctx.beginPath();
+          ctx.ellipse(0, -s * 0.7, s * 0.42, s * 0.18, -0.35, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.5)";
+          ctx.beginPath();
+          ctx.arc(-s * 0.25, -s * 0.1, s * 0.16, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === "pastry") {
+          // Layered pastry cake slice with frosting & berry dot
+          ctx.fillStyle = "#f3c68f";
+          ctx.beginPath();
+          ctx.moveTo(-s, s * 0.65);
+          ctx.lineTo(s, s * 0.65);
+          ctx.lineTo(s, -s * 0.35);
+          ctx.lineTo(-s, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = `rgb(${c1})`;
+          ctx.fillRect(-s, 0.15 * s, s * 2, s * 0.22);
+          ctx.fillStyle = `rgb(${c2})`;
+          ctx.beginPath();
+          ctx.moveTo(-s, 0);
+          ctx.lineTo(s, -s * 0.35);
+          ctx.lineTo(s * 0.8, -s * 0.65);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#ef4444";
+          ctx.beginPath();
+          ctx.arc(s * 0.35, -s * 0.55, s * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === "pudding") {
+          // Caramel flan / pudding dome
+          ctx.fillStyle = "#fde68a";
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.9, s * 0.65);
+          ctx.lineTo(s * 0.9, s * 0.65);
+          ctx.lineTo(s * 0.62, -s * 0.45);
+          ctx.lineTo(-s * 0.62, -s * 0.45);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#92400e";
+          ctx.beginPath();
+          ctx.ellipse(0, -s * 0.45, s * 0.65, s * 0.28, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === "croissant") {
+          // Flaky golden croissant crescent
+          ctx.fillStyle = "#e09f52";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, s * 1.15, s * 0.56, 0, Math.PI * 0.1, Math.PI * 0.9, true);
+          ctx.ellipse(0, s * 0.24, s * 0.72, s * 0.34, 0, Math.PI * 0.9, Math.PI * 0.1, false);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "rgba(120, 53, 15, 0.5)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.35, -s * 0.45);
+          ctx.lineTo(-s * 0.25, 0);
+          ctx.moveTo(s * 0.35, -s * 0.45);
+          ctx.lineTo(s * 0.25, 0);
+          ctx.stroke();
+        } else if (p.kind === "donut") {
+          // Glazed ring donut (hollow via evenodd)
+          ctx.fillStyle = "#d99b52";
+          ctx.beginPath();
+          ctx.arc(0, 0, s * 0.92, 0, Math.PI * 2);
+          ctx.arc(0, 0, s * 0.32, 0, Math.PI * 2, true);
+          ctx.fill("evenodd");
+          ctx.fillStyle = `rgb(${c1})`;
+          ctx.beginPath();
+          ctx.arc(0, 0, s * 0.8, 0, Math.PI * 2);
+          ctx.arc(0, 0, s * 0.34, 0, Math.PI * 2, true);
+          ctx.fill("evenodd");
+        } else if (p.kind === "cupcake") {
+          // Fluted cup + frosting swirl
+          ctx.fillStyle = `rgb(${c2})`;
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.7, s * 0.1);
+          ctx.lineTo(s * 0.7, s * 0.1);
+          ctx.lineTo(s * 0.5, s * 0.8);
+          ctx.lineTo(-s * 0.5, s * 0.8);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = `rgb(${c1})`;
+          ctx.beginPath();
+          ctx.arc(0, -s * 0.15, s * 0.72, Math.PI, 0);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(0, -s * 0.65, s * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === "macaron") {
+          // Layered macaron
+          ctx.fillStyle = `rgb(${c1})`;
+          ctx.beginPath();
+          ctx.roundRect(-s * 0.9, -s * 0.55, s * 1.8, s * 0.42, s * 0.25);
+          ctx.roundRect(-s * 0.9, s * 0.12, s * 1.8, s * 0.42, s * 0.25);
+          ctx.fill();
+          ctx.fillStyle = `rgb(${c2})`;
+          ctx.fillRect(-s * 0.82, -s * 0.14, s * 1.64, s * 0.26);
+        } else if (p.kind === "code") {
+          // Floating tech code glyph
+          ctx.fillStyle = `rgb(${rgb})`;
+          ctx.font = `bold ${Math.round(s * 1.45)}px "JetBrains Mono", monospace`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(p.glyph || "</>", 0, 0);
+        }
+        ctx.restore();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        const { c1, c2 } = getAccentPair();
+        if (pulseBoost > 0) pulseBoost = Math.max(0, pulseBoost - 0.02);
+
+        for (let rIdx = ripples.length - 1; rIdx >= 0; rIdx--) {
+          const rp = ripples[rIdx];
+          rp.r += 5.5;
+          rp.alpha -= 0.022;
+          if (rp.alpha <= 0) {
+            ripples.splice(rIdx, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${c1}, ${rp.alpha})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < treats.length; i++) {
+          const p = treats[i];
+          const rgb = p.alt ? c2 : c1;
+          if (gravityMode) {
+            p.vy += 0.24;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.angle += p.vAngle * 1.6;
+            if (p.y > height - 14) {
+              p.y = height - 14;
+              p.vy *= -0.72;
+              if (Math.abs(p.vy) < 1.2) p.vy = -(Math.random() * 5 + 3);
+            }
+            if (p.x < -15) p.x = width + 15;
+            if (p.x > width + 15) p.x = -15;
+          } else {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.angle += p.vAngle;
+            p.vx *= 0.992;
+            p.vy *= 0.992;
+
+            if (Math.abs(p.vx) < 0.15) p.vx += (Math.random() - 0.5) * 0.04;
+            if (Math.abs(p.vy) < 0.15) p.vy += (Math.random() - 0.5) * 0.04;
+
+            if (p.x < -15) p.x = width + 15;
+            if (p.x > width + 15) p.x = -15;
+            if (p.y < -15) p.y = height + 15;
+            if (p.y > height + 15) p.y = -15;
+          }
+
+          if (mouse.active) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 155 && dist > 1) {
+              p.x -= (dx / dist) * 0.95;
+              p.y -= (dy / dist) * 0.95;
+            }
+          }
+
+          drawTreat(p, rgb, c1, c2);
+        }
+
+        for (let dIdx = dust.length - 1; dIdx >= 0; dIdx--) {
+          const d = dust[dIdx];
+          d.x += d.vx;
+          d.y += d.vy;
+          d.alpha -= 0.025;
+          if (d.alpha <= 0) {
+            dust.splice(dIdx, 1);
+            continue;
+          }
+          ctx.fillStyle = `rgba(${d.alt ? c2 : c1}, ${d.alpha})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      resize();
+      tick();
+    }
+
+    function initScrollReveal() {
+      const nodes = document.querySelectorAll(".reveal-node");
+      if (!("IntersectionObserver" in window)) {
+        nodes.forEach((n) => n.classList.add("revealed"));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      nodes.forEach((n) => obs.observe(n));
+    }
+
+    function initTerminal(pullTreatFn) {
+      const out = document.getElementById("term-output");
+      const input = document.getElementById("term-input");
+
+      function appendLine(cmd, resp) {
+        if (cmd) {
+          out.innerHTML += `<div><span class="accent-2-text">baker@patisserie:</span> <span>${cmd}</span></div>`;
+        }
+        if (resp) {
+          out.innerHTML += `<div class="muted-copy pl-2">${resp}</div>`;
+        }
+        out.scrollTop = out.scrollHeight;
+      }
+
+      function runCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+        playDessertSound("cookie");
+        if (cmd === "clear") {
+          out.innerHTML = `<div class="accent-text">Counter wiped clean. Type <span class="underline">help</span> for commands.</div>`;
+          return;
+        }
+        if (cmd === "help") {
+          appendLine(raw, "Commands: menu · whoami · pantry · treat · sprinkle · flavor [berry|tech|matcha|caramel|tart|tiramisu|velvet|cream|mango|pistachio] · clear");
+        } else if (cmd === "whoami") {
+          appendLine(raw, "Ashish Mhaskar — SYMCA @ Pillai HOC · B.Sc. CS @ Pillai College of Arts, Commerce &amp; Science, Panvel · Ex-Cybersecurity Intern @ Quantum Learnings.");
+        } else if (cmd === "menu") {
+          appendLine(raw, PROJECTS.map((p) => `<span class="accent-text">${p.title}</span> (${p.tags.slice(0, 3).join(", ")})`).join(" · "));
+        } else if (cmd === "pantry") {
+          appendLine(raw, "Python, Java, SQL, PL/SQL, React, Next.js, MongoDB, MySQL, Scikit-Learn, Pandas, Power BI.");
+        } else if (cmd === "treat") {
+          pullTreatFn();
+          appendLine(raw, `Served treat: <span class="accent-text">${TREATS[treatIdx].title}</span>`);
+        } else if (cmd === "sprinkle") {
+          if (sprinkleBurstFn) sprinkleBurstFn();
+          appendLine(raw, "Cookies, candies, jelly & berries tossed!");
+        } else if (cmd === "gold" || cmd === "party") {
+          window.dispatchEvent(new CustomEvent("patisserie:gold"));
+          if (sprinkleBurstFn) sprinkleBurstFn();
+          if (window.confetti) confetti({ particleCount: 55, spread: 80, origin: { y: 0.6 } });
+          playDessertSound("berry", true);
+          appendLine(raw, "24K Gold Glaze unlocked on the 3D Donut + confetti burst!");
+        } else if (cmd.startsWith("flavor ")) {
+          const f = cmd.split(" ")[1];
+          const map = { tech: "tech", fantasy: "fantasy", chantilly: "fantasy", berry: "ganache", ganache: "ganache", matcha: "matcha", caramel: "caramel", tart: "berry", tiramisu: "tiramisu", velvet: "velvet", cream: "cream", mango: "mango", pistachio: "pistachio" };
+          if (map[f]) {
+            applyTheme(map[f]);
+            playDessertSound("berry");
+            appendLine(raw, `Flavor switched to <span class="accent-text">${f}</span>.`);
+          } else {
+            appendLine(raw, "Unknown flavor. Try: berry, matcha, caramel, or tart.");
+          }
+        } else {
+          appendLine(raw, `Order not found: ${cmd}. Type <span class="accent-text">help</span>.`);
+        }
+      }
+
+      document.getElementById("term-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        runCommand(input.value);
+        input.value = "";
+      });
+
+      document.querySelectorAll(".term-chip").forEach((btn) => {
+        btn.addEventListener("click", () => runCommand(btn.getAttribute("data-cmd")));
+      });
+    }
+
+    function initCommandPalette(pullTreatFn) {
+      const modal = document.getElementById("cmd-modal");
+      const input = document.getElementById("cmd-search");
+      const list = document.getElementById("cmd-list");
+
+      const commands = [
+        { label: "Jump: Patisserie Kitchen Lab", action: () => location.hash = "#playground" },
+        { label: "Jump: Dessert Menu (Projects)", action: () => location.hash = "#projects" },
+        { label: "Jump: Ingredient Pantry (Skills)", action: () => location.hash = "#skills" },
+        { label: "Jump: Recipe Log (Experience & Education)", action: () => location.hash = "#education" },
+        { label: "Flavor: Strawberry Chantilly (Fantasy Light)", action: () => applyTheme("fantasy") },
+        { label: "Flavor: Dark Ganache & Raspberry", action: () => applyTheme("ganache") },
+        { label: "Flavor: Matcha & Yuzu Cream", action: () => applyTheme("matcha") },
+        { label: "Flavor: Salted Caramel & Espresso", action: () => applyTheme("caramel") },
+        { label: "Flavor: Blueberry Tart & Lavender", action: () => applyTheme("berry") },
+        { label: "Flavor: Tiramisu Espresso (Dark)", action: () => applyTheme("tiramisu") },
+        { label: "Flavor: Tech Bakery (Cocoa + Emerald Grid)", action: () => applyTheme("tech") },
+        { label: "Flavor: Red Velvet (Dark)", action: () => applyTheme("velvet") },
+        { label: "Flavor: Whipped Cream & Strawberry (Light)", action: () => applyTheme("cream") },
+        { label: "Flavor: Mango Sorbet & Mint (Light)", action: () => applyTheme("mango") },
+        { label: "Flavor: Pistachio & Rosewater (Light)", action: () => applyTheme("pistachio") },
+        { label: "Action: Pull Midnight Cookie Treat", action: () => pullTreatFn() },
+        { label: "Action: Toss Cookies, Candy & Berries", action: () => sprinkleBurstFn && sprinkleBurstFn() },
+        ...PROJECTS.map((p) => ({ label: `Inspect Recipe: ${p.title}`, action: () => openProjectModal(p.id) }))
+      ];
+
+      function renderCmds(filter = "") {
+        const q = filter.toLowerCase();
+        const items = commands.filter((c) => c.label.toLowerCase().includes(q));
+        list.innerHTML = items.map((c, idx) => `
+          <button type="button" data-cmd-idx="${idx}" class="cmd-item w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 flex items-center justify-between text-xs font-mono-tech">
+            <span>${c.label}</span>
+            <span class="accent-text">↵</span>
+          </button>
+        `).join("");
+
+        list.querySelectorAll(".cmd-item").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-cmd-idx"));
+            items[idx].action();
+            modal.classList.add("hidden");
+          });
+        });
+      }
+
+      function openCmd() {
+        modal.classList.remove("hidden");
+        input.value = "";
+        renderCmds();
+        setTimeout(() => input.focus(), 40);
+      }
+
+      document.getElementById("open-cmd-btn").addEventListener("click", openCmd);
+      document.getElementById("close-cmd-btn").addEventListener("click", () => modal.classList.add("hidden"));
+      modal.addEventListener("click", (e) => { if (e.target.id === "cmd-modal") modal.classList.add("hidden"); });
+      input.addEventListener("input", () => renderCmds(input.value));
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openCmd();
+        } else if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          const searchEl = document.getElementById("project-search");
+          searchEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          searchEl.focus();
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Preheating Engine Boot Curtain
+      const bootCurtain = document.getElementById("boot-curtain");
+      const bootBar = document.getElementById("boot-bar");
+      const bootLog = document.getElementById("boot-log");
+      if (bootCurtain && bootBar) {
+        setTimeout(() => { bootBar.style.width = "68%"; if (bootLog) bootLog.textContent = "[OK] WebGL Donut Mesh · Blueprint Grid"; }, 180);
+        setTimeout(() => { bootBar.style.width = "100%"; if (bootLog) bootLog.textContent = "[READY] Dessert + Tech Studio Online"; }, 480);
+        setTimeout(() => { bootCurtain.classList.add("boot-done"); }, 820);
+      }
+      try {
+        const savedTheme = localStorage.getItem("ashish_dessert_v3_theme") || "tiramisu";
+        applyTheme(savedTheme);
+      } catch (e) {
+        applyTheme("tiramisu");
+      }
+
+      const pullTreat = () => {
+        playDessertSound("berry");
+        treatIdx = (treatIdx + 1) % TREATS.length;
+        const jar = document.getElementById("cookie-jar-card");
+        jar.classList.remove("shake-active");
+        void jar.offsetWidth;
+        jar.classList.add("shake-active");
+        document.getElementById("treat-title").textContent = TREATS[treatIdx].title;
+        document.getElementById("treat-quote").textContent = `"${TREATS[treatIdx].quote}"`;
+        if (window.confetti) {
+          confetti({ particleCount: 28, spread: 55, origin: { y: 0.45 } });
+        }
+      };
+
+      initKineticHeadline();
+      initTreatCanvas();
+      renderProjects();
+      renderSkills();
+      renderVaultNotes();
+      attachTiltListeners();
+      initScrollReveal();
+      initTerminal(pullTreat);
+      initCommandPalette(pullTreat);
+
+      const navLinks = Array.from(document.querySelectorAll("header nav a[href^='#']"));
+      const spySections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const backToTopBtn = document.getElementById("back-to-top-btn");
+
+      function updateScrollUI() {
+        const doc = document.documentElement;
+        const top = doc.scrollTop || window.scrollY;
+        const pct = (top / (doc.scrollHeight - doc.clientHeight || 1)) * 100;
+        document.getElementById("scroll-progress").style.width = `${pct}%`;
+
+        if (backToTopBtn) {
+          backToTopBtn.classList.toggle("hidden", top < 420);
+        }
+
+        let currentId = "about";
+        spySections.forEach((sec) => {
+          if (sec.getBoundingClientRect().top <= 140) currentId = sec.id;
+        });
+        navLinks.forEach((link) => {
+          const isActive = link.getAttribute("href") === `#${currentId}`;
+          link.classList.toggle("accent-text", isActive);
+          link.classList.toggle("bg-white/10", isActive);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener("click", () => {
+          playDessertSound("candy");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      document.getElementById("sound-toggle-btn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById("sound-label").textContent = soundEnabled ? "SFX On" : "SFX Off";
+        const icon = document.getElementById("sound-icon");
+        icon.setAttribute("data-lucide", soundEnabled ? "volume-2" : "volume-x");
+        if (window.lucide) lucide.createIcons();
+        if (soundEnabled) playDessertSound("berry", true);
+      });
+
+      document.querySelectorAll(".synth-pad").forEach((pad) => {
+        pad.addEventListener("click", () => {
+          const mode = pad.getAttribute("data-synth");
+          const status = document.getElementById("synth-status");
+          animateEq();
+          playDessertSound(mode, true);
+          if (mode === "cookie") status.textContent = "COOKIE CRUNCH";
+          else if (mode === "jelly") status.textContent = "JELLY BOING";
+          else if (mode === "berry") status.textContent = "BERRY BELL";
+          else if (mode === "candy") {
+            if (sprinkleBurstFn) sprinkleBurstFn();
+            status.textContent = "CANDY POP";
+          }
+        });
+      });
+
+      const flavorBtn = document.getElementById("flavor-menu-btn");
+      const flavorDrop = document.getElementById("flavor-dropdown");
+      if (flavorBtn && flavorDrop) {
+        flavorBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = !flavorDrop.classList.contains("hidden");
+          flavorDrop.classList.toggle("hidden", open);
+          flavorBtn.setAttribute("aria-expanded", String(!open));
+        });
+        document.addEventListener("click", (e) => {
+          if (!flavorDrop.contains(e.target) && !flavorBtn.contains(e.target)) {
+            flavorDrop.classList.add("hidden");
+            flavorBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      document.querySelectorAll(".theme-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playDessertSound("berry");
+          applyTheme(btn.getAttribute("data-theme-btn"));
+          if (flavorDrop) flavorDrop.classList.add("hidden");
+          if (flavorBtn) flavorBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.add("hidden");
+        });
+      });
+
+      document.getElementById("shake-jar-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        pullTreat();
+      });
+      document.getElementById("cookie-jar-card").addEventListener("click", pullTreat);
+
+      document.getElementById("flip-card-btn").addEventListener("click", () => {
+        playDessertSound("jelly");
+        cardFlipped = !cardFlipped;
+        document.getElementById("id-card-front").classList.toggle("hidden", cardFlipped);
+        document.getElementById("id-card-back").classList.toggle("hidden", !cardFlipped);
+        document.getElementById("flip-card-label").textContent = cardFlipped ? "Flip Menu" : "Flip Ingredients";
+      });
+
+      document.getElementById("project-search").addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        renderProjects();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playDessertSound("cookie");
+          activeFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            const active = b.getAttribute("data-filter") === activeFilter;
+            b.className = active
+              ? "filter-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold"
+              : "filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white";
+          });
+          renderProjects();
+        });
+      });
+
+      document.querySelectorAll(".skill-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playDessertSound("cookie");
+          activeSkillCat = btn.getAttribute("data-skill-cat");
+          document.querySelectorAll(".skill-tab-btn").forEach((b) => {
+            const active = b.getAttribute("data-skill-cat") === activeSkillCat;
+            b.className = active
+              ? "skill-tab-btn tactile-btn px-3.5 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold"
+              : "skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white";
+          });
+          renderSkills();
+        });
+      });
+
+      document.getElementById("close-modal-btn").addEventListener("click", closeProjectModal);
+      document.getElementById("project-modal").addEventListener("click", (e) => {
+        if (e.target.id === "project-modal") closeProjectModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeProjectModal();
+          document.getElementById("cmd-modal").classList.add("hidden");
+        }
+      });
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playDessertSound("candy");
+          copyText(btn.getAttribute("data-copy"));
+        });
+      });
+
+      document.getElementById("toggle-vault-notes-btn").addEventListener("click", () => {
+        document.getElementById("vault-notes-drawer").classList.toggle("hidden");
+      });
+
+      document.getElementById("clear-notes-btn").addEventListener("click", () => {
+        try { localStorage.removeItem("ashish_dessert_notes"); } catch (e) {}
+        renderVaultNotes();
+        showToast("Order slips cleared");
+      });
+
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        playDessertSound("berry", true);
+        const name = document.getElementById("sender-name").value.trim();
+        const email = document.getElementById("sender-email").value.trim();
+        const topic = document.getElementById("sender-topic").value;
+        const message = document.getElementById("sender-message").value.trim();
+        if (!name || !email || !message) return;
+
+        try {
+          const notes = JSON.parse(localStorage.getItem("ashish_dessert_notes") || "[]");
+          notes.push({ name, email, topic, message, createdAt: new Date().toISOString() });
+          localStorage.setItem("ashish_dessert_notes", JSON.stringify(notes));
+        } catch (err) {}
+
+        e.target.reset();
+        renderVaultNotes();
+        showToast(`Order slip saved for ${topic}`);
+        if (window.confetti) {
+          confetti({ particleCount: 24, spread: 50, origin: { y: 0.7 } });
+        }
+      });
+
+      // Patisserie Tasting Receipt Modal
+      const receiptModal = document.getElementById("receipt-modal");
+      document.getElementById("open-receipt-btn").addEventListener("click", () => {
+        playDessertSound("berry", true);
+        receiptModal.classList.remove("hidden");
+      });
+      document.getElementById("close-receipt-btn").addEventListener("click", () => receiptModal.classList.add("hidden"));
+      receiptModal.addEventListener("click", (e) => { if (e.target.id === "receipt-modal") receiptModal.classList.add("hidden"); });
+      document.getElementById("print-receipt-btn").addEventListener("click", () => window.print());
+      document.getElementById("copy-receipt-btn").addEventListener("click", () => {
+        copyText("ASHISH MHASKAR | MCA @ Pillai HOC | B.Sc. CS @ Pillai College of Arts, Commerce & Science, Panvel | Cybersecurity Intern @ Quantum Learnings | LifeVault, RealEats, MealMate, Companies ML (R2=0.78), Movie Tracker | ashishmhaskar12@gmail.com");
+      });
+
+      // Draggable Dessert Stickers
+      document.querySelectorAll(".sticker-drag").forEach((el) => {
+        let dragging = false, startX = 0, startY = 0, curX = 0, curY = 0;
+        el.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          startX = e.clientX - curX;
+          startY = e.clientY - curY;
+          el.setPointerCapture(e.pointerId);
+          el.style.zIndex = "30";
+          playDessertSound("candy");
+        });
+        el.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          curX = e.clientX - startX;
+          curY = e.clientY - startY;
+          el.style.transform = `translate(${curX}px, ${curY}px) rotate(${(curX * 0.04).toFixed(1)}deg)`;
+        });
+        el.addEventListener("pointerup", () => {
+          dragging = false;
+          el.style.zIndex = "";
+        });
+      });
+
+      // 3D Spinning Glazed Donut (Three.js)
+      const donutCanvas = document.getElementById("donut-3d-canvas");
+      if (window.THREE && donutCanvas) {
+        const renderer = new THREE.WebGLRenderer({ canvas: donutCanvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, 1.8, 0.1, 100);
+        camera.position.z = 4.1;
+
+        const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+        const dirLight = new THREE.DirectionalLight(0xfff5e6, 1.25);
+        dirLight.position.set(3, 4, 5);
+        const rimLight = new THREE.DirectionalLight(0xffd6e0, 0.45);
+        rimLight.position.set(-4, -3, 2);
+        scene.add(ambient, dirLight, rimLight);
+
+        const gridHelper = new THREE.GridHelper(12, 22, 0x22c55e, 0x14532d);
+        gridHelper.position.y = -1.65;
+        gridHelper.material.opacity = 0.55;
+        gridHelper.material.transparent = true;
+        scene.add(gridHelper);
+
+        const group = new THREE.Group();
+        const doughMat = new THREE.MeshStandardMaterial({ color: 0xd99b52, roughness: 0.68 });
+        const dough = new THREE.Mesh(new THREE.TorusGeometry(1, 0.42, 28, 56), doughMat);
+        group.add(dough);
+
+        // Full front-cap glaze geometry (no dough poking through!)
+        const glazeGeo = new THREE.TorusGeometry(1, 0.445, 28, 56);
+        const pos = glazeGeo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+          const ang = Math.atan2(y, x);
+          const drip = 0.045 * Math.sin(ang * 7);
+          if (z < -0.02 + drip) {
+            pos.setZ(i, -0.02 + drip);
+          } else {
+            pos.setZ(i, z + 0.02);
+          }
+        }
+        glazeGeo.computeVertexNormals();
+        const glazeMat = new THREE.MeshStandardMaterial({ color: 0x4a251d, roughness: 0.2, metalness: 0.06, side: THREE.DoubleSide });
+        const glaze = new THREE.Mesh(glazeGeo, glazeMat);
+        group.add(glaze);
+
+        // Dynamic 3D Toppings Group
+        const toppingsGroup = new THREE.Group();
+        group.add(toppingsGroup);
+
+        function buildToppings(kind) {
+          while (toppingsGroup.children.length > 0) {
+            toppingsGroup.remove(toppingsGroup.children[0]);
+          }
+          const addSprinkles = (count = 28) => {
+            const spGeo = new THREE.CapsuleGeometry(0.032, 0.11, 4, 6);
+            const spColors = [0xffe3b3, 0xffffff, 0x9ee493, 0xf472b6, 0xfde68a];
+            for (let i = 0; i < count; i++) {
+              const u = (i / count) * Math.PI * 2 + (i % 3) * 0.12;
+              const v = 0.35 + ((i * 37) % 100) / 100 * 2.4;
+              const r = 1 + 0.455 * Math.cos(v);
+              const z = 0.455 * Math.sin(v) + 0.02;
+              const sp = new THREE.Mesh(spGeo, new THREE.MeshStandardMaterial({ color: spColors[i % spColors.length], roughness: 0.3 }));
+              sp.position.set(r * Math.cos(u), r * Math.sin(u), z);
+              sp.rotation.set(Math.sin(u) * 0.6, Math.cos(u) * 0.6, u + i);
+              toppingsGroup.add(sp);
+            }
+          };
+          const addChips = (count = 20) => {
+            const chipGeo = new THREE.ConeGeometry(0.065, 0.11, 6);
+            const chipMat = new THREE.MeshStandardMaterial({ color: 0x3b1b12, roughness: 0.4 });
+            for (let i = 0; i < count; i++) {
+              const u = (i / count) * Math.PI * 2;
+              const v = 0.5 + ((i * 53) % 100) / 100 * 2.1;
+              const r = 1 + 0.45 * Math.cos(v);
+              const z = 0.45 * Math.sin(v) + 0.03;
+              const chip = new THREE.Mesh(chipGeo, chipMat);
+              chip.position.set(r * Math.cos(u), r * Math.sin(u), z);
+              chip.rotation.x = Math.PI / 2;
+              toppingsGroup.add(chip);
+            }
+          };
+          const addPearls = (count = 24) => {
+            const pGeo = new THREE.SphereGeometry(0.055, 12, 12);
+            const pColors = [0xfff1f2, 0xf43f5e, 0xfbbf24, 0xc084fc];
+            for (let i = 0; i < count; i++) {
+              const u = (i / count) * Math.PI * 2;
+              const v = 0.45 + ((i * 41) % 100) / 100 * 2.2;
+              const r = 1 + 0.455 * Math.cos(v);
+              const z = 0.455 * Math.sin(v) + 0.025;
+              const pearl = new THREE.Mesh(pGeo, new THREE.MeshStandardMaterial({ color: pColors[i % pColors.length], roughness: 0.15, metalness: 0.25 }));
+              pearl.position.set(r * Math.cos(u), r * Math.sin(u), z);
+              toppingsGroup.add(pearl);
+            }
+          };
+          const addDrizzle = () => {
+            const pts = [];
+            for (let i = 0; i <= 120; i++) {
+              const u = (i / 120) * Math.PI * 2;
+              const v = Math.PI / 2 + Math.sin(u * 12) * 0.9;
+              const r = 1 + 0.46 * Math.cos(v);
+              const z = 0.46 * Math.sin(v) + 0.02;
+              pts.push(new THREE.Vector3(r * Math.cos(u), r * Math.sin(u), z));
+            }
+            const curve = new THREE.CatmullRomCurve3(pts, true);
+            const tubeGeo = new THREE.TubeGeometry(curve, 140, 0.028, 8, true);
+            const drizzleMat = new THREE.MeshStandardMaterial({ color: 0xfff8e7, roughness: 0.2 });
+            toppingsGroup.add(new THREE.Mesh(tubeGeo, drizzleMat));
+          };
+
+          if (kind === "sprinkles") addSprinkles();
+          else if (kind === "chips") addChips();
+          else if (kind === "pearls") addPearls();
+          else if (kind === "drizzle") addDrizzle();
+          else if (kind === "mix") { addSprinkles(18); addPearls(12); addChips(10); }
+        }
+        buildToppings("sprinkles");
+
+        group.rotation.x = 0.45;
+        scene.add(group);
+
+        let spinBoost = 0, dragDonut = false, prevDX = 0, prevDY = 0;
+        donutCanvas.addEventListener("pointerdown", (e) => { dragDonut = true; prevDX = e.clientX; prevDY = e.clientY; });
+        const coordsEl = document.getElementById("donut-coords");
+        donutCanvas.addEventListener("pointermove", (e) => {
+          if (!coordsEl) return;
+          const r = donutCanvas.getBoundingClientRect();
+          const cx = String(Math.max(0, Math.round(e.clientX - r.left))).padStart(3, "0");
+          const cy = String(Math.max(0, Math.round(e.clientY - r.top))).padStart(3, "0");
+          coordsEl.textContent = `X: ${cx} · Y: ${cy} · MESH: TORUS_28x56`;
+        });
+        window.addEventListener("patisserie:gold", () => {
+          customGlaze = true;
+          glazeMat.color.set("#fbbf24");
+          glazeMat.metalness = 0.65;
+          glazeMat.roughness = 0.15;
+          spinBoost = 0.24;
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!dragDonut) return;
+          group.rotation.y += (e.clientX - prevDX) * 0.012;
+          group.rotation.x += (e.clientY - prevDY) * 0.012;
+          prevDX = e.clientX; prevDY = e.clientY;
+        });
+        window.addEventListener("pointerup", () => { dragDonut = false; });
+        document.getElementById("spin-donut-btn").addEventListener("click", () => {
+          spinBoost = 0.18;
+          playDessertSound("jelly", true);
+        });
+
+        let isWireframe = false;
+        let savedGlazeHex = "#4a251d";
+        const wireBtn = document.getElementById("wireframe-donut-btn");
+        wireBtn.addEventListener("click", () => {
+          isWireframe = !isWireframe;
+          doughMat.wireframe = isWireframe;
+          glazeMat.wireframe = isWireframe;
+          if (isWireframe) {
+            savedGlazeHex = "#" + glazeMat.color.getHexString();
+            glazeMat.color.set("#22c55e");
+            wireBtn.classList.add("glaze-bg", "font-bold");
+          } else {
+            glazeMat.color.set(savedGlazeHex);
+            wireBtn.classList.remove("glaze-bg", "font-bold");
+          }
+          playDessertSound("cookie", true);
+        });
+
+        let customGlaze = true;
+        document.querySelectorAll(".glaze-swatch").forEach((sw) => {
+          sw.addEventListener("click", () => {
+            customGlaze = true;
+            glazeMat.color.set(sw.getAttribute("data-glaze"));
+            document.querySelectorAll(".glaze-swatch").forEach((s) => s.classList.remove("ring-1", "ring-white/60"));
+            sw.classList.add("ring-1", "ring-white/60");
+            playDessertSound("candy", true);
+          });
+        });
+
+        document.querySelectorAll(".topping-btn").forEach((tb) => {
+          tb.addEventListener("click", () => {
+            const topKind = tb.getAttribute("data-topping");
+            buildToppings(topKind);
+            document.querySelectorAll(".topping-btn").forEach((b) => {
+              const active = b === tb;
+              b.className = active
+                ? "topping-btn tactile-btn glaze-bg px-2.5 py-1 rounded-lg text-[11px] font-mono-tech font-bold"
+                : "topping-btn tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white";
+            });
+            playDessertSound("cookie", true);
+          });
+        });
+
+        function syncDonutGlaze() {
+          if (customGlaze) return;
+          const rgb = getAccentPair().c1.split(",").map((n) => Number(n.trim()));
+          if (rgb.length === 3) glazeMat.color.setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
+        }
+        document.querySelectorAll(".theme-pill").forEach((b) => b.addEventListener("click", () => { customGlaze = false; setTimeout(syncDonutGlaze, 30); }));
+        syncDonutGlaze();
+
+        function animateDonut() {
+          const w = donutCanvas.clientWidth || 280;
+          const h = donutCanvas.clientHeight || 176;
+          if (donutCanvas.width !== w || donutCanvas.height !== h) {
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+          }
+          if (!dragDonut) {
+            group.rotation.y += 0.012 + spinBoost;
+            spinBoost *= 0.96;
+          }
+          renderer.render(scene, camera);
+          requestAnimationFrame(animateDonut);
+        }
+        animateDonut();
+      }
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
