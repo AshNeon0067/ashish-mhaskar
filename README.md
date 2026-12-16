@@ -8,3 +8,10 @@ Personal developer portfolio showcasing AI/ML pipelines, cybersecurity work, off
 - **Interactive Experience:** Tiramisu default theming, poppable treats with a treat counter, sugar-dust trail, dessert audio, tasting receipt, draggable stickers, and a 3D glazed donut.
 - **Pantry-to-Menu Filtering:** Filter featured projects by stack and category.
 - **Zero-Backend Static Hosting:** Deployed directly via GitHub Pages with automated HTML and link checks via GitHub Actions.
+
+## Repository Structure
+```text
+ashish-mhaskar/
+├── index.html                  # Portfolio site & interactive UI
+├── .github/workflows/          # Automated HTML & 404 link checks
+└── README.md
