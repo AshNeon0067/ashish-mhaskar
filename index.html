@@ -1190,14 +1190,18 @@
         </div>
 
 
-        <!-- 3D Spinning Glazed Donut (Three.js) -->
+        <!-- 3D Spinning Donut & Layered Pastry Studio (Three.js) -->
         <div class="mt-6 pastry-card tech-brackets rounded-2xl p-5 flex flex-col gap-4 reveal-node">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-xs font-mono-tech uppercase tracking-wider accent-text">3D WebGL Donut Studio</div>
-              <div class="text-xs muted-copy">Drag to spin · pick your glaze color &amp; 3D toppings</div>
+              <div class="text-xs font-mono-tech uppercase tracking-wider accent-text">3D WebGL Dessert Studio</div>
+              <div class="text-xs muted-copy">Drag to spin · switch between Donut &amp; full-flavor Layered Pastry</div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center pastry-chip rounded-lg p-0.5 gap-0.5" role="group" aria-label="3D Dessert Model">
+                <button type="button" data-model="pastry" class="model-switch-btn tactile-btn glaze-bg px-2.5 py-1 rounded-md text-[11px] font-mono-tech font-bold">🍰 Pastry</button>
+                <button type="button" data-model="donut" class="model-switch-btn tactile-btn px-2.5 py-1 rounded-md text-[11px] font-mono-tech muted-copy hover:text-white">🍩 Donut</button>
+              </div>
               <button type="button" id="wireframe-donut-btn" class="tactile-btn pastry-chip px-3 py-1.5 rounded-lg text-xs font-mono-tech hover:text-white">Wireframe</button>
               <button type="button" id="spin-donut-btn" class="tactile-btn pastry-chip px-3 py-1.5 rounded-lg text-xs font-mono-tech hover:text-white">Spin Fast</button>
             </div>
@@ -1205,36 +1209,43 @@
 
           <div class="relative h-64 rounded-xl tech-green-grid overflow-hidden flex items-center justify-center">
             <span class="absolute top-2.5 left-3 text-[10px] font-mono-tech text-emerald-400/80 pointer-events-none select-none">3D TECH FIELD · WIREFRAME GRID</span>
-            <span id="donut-coords" class="absolute top-2.5 right-3 text-[10px] font-mono-tech text-emerald-400/80 pointer-events-none select-none">X: 000 · Y: 000 · MESH: TORUS_28x56</span>
+            <span id="donut-coords" class="absolute top-2.5 right-3 text-[10px] font-mono-tech text-emerald-400/80 pointer-events-none select-none">X: 000 · Y: 000 · MESH: PASTRY_WEDGE</span>
+            <span id="pastry-layer-readout" class="absolute bottom-2.5 left-3 text-[10px] font-mono-tech text-emerald-300/90 bg-black/50 px-2 py-0.5 rounded pointer-events-none select-none">Chocolate Sponge · Dark Ganache Filling · Glaze</span>
             <canvas id="donut-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-            <!-- Glaze Color Swatches with Names -->
+            <!-- 7 Flavor / Glaze Buttons -->
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-mono-tech muted-copy mr-1">Glaze:</span>
-              <button type="button" data-glaze="#ff7597" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#ff7597"></span><span>Strawberry</span>
-              </button>
-              <button type="button" data-glaze="#4a251d" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5 ring-1 ring-white/60">
+              <span class="text-[11px] font-mono-tech muted-copy mr-1">Flavor:</span>
+              <button type="button" data-flavor="chocolate" data-glaze="#4a251d" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5 ring-1 ring-white/60">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#4a251d"></span><span>Chocolate</span>
               </button>
-              <button type="button" data-glaze="#84cc16" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+              <button type="button" data-flavor="redvelvet" data-glaze="#991b22" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#991b22"></span><span>Red Velvet</span>
+              </button>
+              <button type="button" data-flavor="carrot" data-glaze="#c26a27" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#c26a27"></span><span>Carrot</span>
+              </button>
+              <button type="button" data-flavor="strawberry" data-glaze="#ff7597" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#ff7597"></span><span>Strawberry</span>
+              </button>
+              <button type="button" data-flavor="matcha" data-glaze="#84cc16" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#84cc16"></span><span>Matcha</span>
               </button>
-              <button type="button" data-glaze="#f59e0b" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+              <button type="button" data-flavor="caramel" data-glaze="#f59e0b" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#f59e0b"></span><span>Caramel</span>
               </button>
-              <button type="button" data-glaze="#8b5cf6" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#8b5cf6"></span><span>Blueberry</span>
+              <button type="button" data-flavor="tiramisu" data-glaze="#3e2723" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#3e2723"></span><span>Tiramisu</span>
               </button>
-              <button type="button" data-glaze="#fef3c7" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+              <button type="button" data-flavor="vanilla" data-glaze="#fef3c7" class="glaze-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/20" style="background:#fef3c7"></span><span>Vanilla</span>
               </button>
             </div>
 
-            <!-- 3D Toppings Selector -->
-            <div class="flex flex-wrap items-center gap-1.5">
+            <!-- 3D Toppings Selector (Donut) -->
+            <div id="donut-toppings-row" class="hidden flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] font-mono-tech muted-copy mr-1">Toppings:</span>
               <button type="button" data-topping="sprinkles" class="topping-btn tactile-btn glaze-bg px-2.5 py-1 rounded-lg text-[11px] font-mono-tech font-bold">Sprinkles</button>
               <button type="button" data-topping="chips" class="topping-btn tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white">Choco Chips</button>
@@ -2486,12 +2497,12 @@
         } else if (cmd === "sprinkle") {
           if (sprinkleBurstFn) sprinkleBurstFn();
           appendLine(raw, "Cookies, candies, jelly & berries tossed!");
-        } else if (cmd === "gold" || cmd === "party") {
-          window.dispatchEvent(new CustomEvent("patisserie:gold"));
+        } else if (cmd === "rainbow" || cmd === "ash" || cmd === "ashish" || cmd === "ashish mhaskar") {
+          window.dispatchEvent(new CustomEvent("patisserie:rainbow"));
           if (sprinkleBurstFn) sprinkleBurstFn();
-          if (window.confetti) confetti({ particleCount: 55, spread: 80, origin: { y: 0.6 } });
+          if (window.confetti) confetti({ particleCount: 70, spread: 90, origin: { y: 0.6 } });
           playDessertSound("berry", true);
-          appendLine(raw, "24K Gold Glaze unlocked on the 3D Donut + confetti burst!");
+          appendLine(raw, "Secret unlocked! 5-Layer Rainbow Cake revealed in the 3D Dessert Studio!");
         } else if (cmd.startsWith("flavor ")) {
           const f = cmd.split(" ")[1];
           const map = { tech: "tech", fantasy: "fantasy", chantilly: "fantasy", berry: "ganache", ganache: "ganache", matcha: "matcha", caramel: "caramel", tart: "berry", tiramisu: "tiramisu", velvet: "velvet", cream: "cream", mango: "mango", pistachio: "pistachio" };
@@ -2979,27 +2990,461 @@
         group.rotation.x = 0.45;
         scene.add(group);
 
+        // 3D Layered Pastry Slice (Full Flavor Sync!)
+        const PASTRY_FLAVORS = {
+          chocolate: {
+            label: "Chocolate Sponge · Dark Ganache · Chocolate Slab",
+            donutGlaze: "#4a251d",
+            sponge: "#6b3e26",
+            filling: "#2b120a",
+            glaze: "#4a251d",
+            rosette: "#d6a374",
+            berry: "#9f1239"
+          },
+          redvelvet: {
+            label: "Red Velvet Sponge · Cream Cheese · Velvet Crumbs",
+            donutGlaze: "#991b22",
+            sponge: "#991b22",
+            filling: "#fff7ed",
+            glaze: "#fef3c7",
+            rosette: "#ffffff",
+            berry: "#e11d48"
+          },
+          carrot: {
+            label: "Carrot Sponge · Cream Cheese · Mini Carrot & Walnuts",
+            donutGlaze: "#c26a27",
+            sponge: "#c26a27",
+            filling: "#fff8ec",
+            glaze: "#fde68a",
+            rosette: "#fffbeb",
+            berry: "#ea580c"
+          },
+          strawberry: {
+            label: "Strawberry Sponge · Whipped Cream · Fresh Strawberry",
+            donutGlaze: "#ff7597",
+            sponge: "#f5b7c2",
+            filling: "#fff0f3",
+            glaze: "#ff7597",
+            rosette: "#ffe4ea",
+            berry: "#e11d48"
+          },
+          matcha: {
+            label: "Matcha Sponge · Vanilla Cream · Matcha Dusting",
+            donutGlaze: "#84cc16",
+            sponge: "#6f9940",
+            filling: "#f4fae8",
+            glaze: "#84cc16",
+            rosette: "#f7fee7",
+            berry: "#ef4444"
+          },
+          caramel: {
+            label: "Butter Sponge · Salted Caramel · Caramel Cubes & Pearls",
+            donutGlaze: "#f59e0b",
+            sponge: "#d99b52",
+            filling: "#b45309",
+            glaze: "#f59e0b",
+            rosette: "#fef3c7",
+            berry: "#9a3412"
+          },
+          tiramisu: {
+            label: "Espresso Sponge · Mascarpone Cream · Coffee Bean & Cocoa",
+            donutGlaze: "#3e2723",
+            sponge: "#5c3a21",
+            filling: "#f6efe4",
+            glaze: "#3e2723",
+            rosette: "#f6efe4",
+            berry: "#2d1810"
+          },
+          vanilla: {
+            label: "Vanilla Sponge · Whipped Cream · Classic Cherry",
+            donutGlaze: "#fef3c7",
+            sponge: "#f3d59b",
+            filling: "#fffdf7",
+            glaze: "#fef3c7",
+            rosette: "#ffffff",
+            berry: "#e11d48"
+          }
+        };
+
+        const pastryGroup = new THREE.Group();
+        const wedgeShape = new THREE.Shape();
+        wedgeShape.moveTo(0, -1.05);
+        wedgeShape.lineTo(-0.85, 0.95);
+        wedgeShape.quadraticCurveTo(0, 1.28, 0.85, 0.95);
+        wedgeShape.closePath();
+
+        function makePastryLayer(depth, yOffset, mat, bevel = 0.025) {
+          const geo = new THREE.ExtrudeGeometry(wedgeShape, {
+            depth,
+            bevelEnabled: true,
+            bevelThickness: bevel,
+            bevelSize: bevel,
+            bevelSegments: 2
+          });
+          geo.rotateX(-Math.PI / 2);
+          geo.translate(0, yOffset, 0);
+          return new THREE.Mesh(geo, mat);
+        }
+
+        const spongeMat = new THREE.MeshStandardMaterial({ color: 0x6b3e26, roughness: 0.78 });
+        const fillingMat = new THREE.MeshStandardMaterial({ color: 0x2b120a, roughness: 0.42 });
+        const pastryGlazeMat = new THREE.MeshStandardMaterial({ color: 0x4a251d, roughness: 0.18, metalness: 0.08 });
+        const rosetteMat = new THREE.MeshStandardMaterial({ color: 0xd6a374, roughness: 0.48 });
+        const berryMat = new THREE.MeshStandardMaterial({ color: 0x9f1239, roughness: 0.2, metalness: 0.08 });
+        const stemMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.55 });
+
+        // Classic sandwich stack (top -> bottom): outer icing -> sponge -> cream -> sponge
+        pastryGroup.add(makePastryLayer(0.36, -0.56, spongeMat, 0.02));     // Bottom sponge
+        pastryGroup.add(makePastryLayer(0.20, -0.17, fillingMat, 0.015));   // Center cream filling
+        pastryGroup.add(makePastryLayer(0.36, 0.06, spongeMat, 0.02));      // Top sponge
+        pastryGroup.add(makePastryLayer(0.14, 0.45, pastryGlazeMat, 0.03)); // Outer icing top cap
+
+        // Exact curved back-edge icing wall covering 100% of the outer crust edge
+        const backCurve = new THREE.QuadraticBezierCurve(
+          new THREE.Vector2(-0.885, 0.94),
+          new THREE.Vector2(0, 1.32),
+          new THREE.Vector2(0.885, 0.94)
+        );
+        const backOuter = backCurve.getPoints(28);
+        const backWallShape = new THREE.Shape();
+        backWallShape.moveTo(backOuter[0].x, backOuter[0].y);
+        for (let i = 1; i < backOuter.length; i++) {
+          backWallShape.lineTo(backOuter[i].x, backOuter[i].y);
+        }
+        // Inner edge slightly recessed so it hugs the cake layers with zero gap
+        for (let i = backOuter.length - 1; i >= 0; i--) {
+          backWallShape.lineTo(backOuter[i].x * 0.94, backOuter[i].y - 0.11);
+        }
+        backWallShape.closePath();
+        const backWallGeo = new THREE.ExtrudeGeometry(backWallShape, {
+          depth: 1.20,
+          bevelEnabled: true,
+          bevelThickness: 0.02,
+          bevelSize: 0.02,
+          bevelSegments: 2
+        });
+        backWallGeo.rotateX(-Math.PI / 2);
+        backWallGeo.translate(0, -0.58, 0);
+        const frostingWall = new THREE.Mesh(backWallGeo, pastryGlazeMat);
+        pastryGroup.add(frostingWall);
+
+        // Dynamic flavor-specific 3D topping group
+        const pastryToppingGroup = new THREE.Group();
+        pastryGroup.add(pastryToppingGroup);
+        const toppingMats = [];
+
+        function trackToppingMat(mat) {
+          mat.wireframe = isWireframe;
+          toppingMats.push(mat);
+          return mat;
+        }
+
+        function clearPastryTopping() {
+          while (pastryToppingGroup.children.length > 0) {
+            pastryToppingGroup.remove(pastryToppingGroup.children[0]);
+          }
+          toppingMats.length = 0;
+        }
+
+        function addCreamNest(y = 0.64, z = -0.58) {
+          const nest = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.068, 12, 24), rosetteMat);
+          nest.rotation.x = Math.PI / 2;
+          nest.position.set(0, y, z);
+          pastryToppingGroup.add(nest);
+        }
+
+        function buildPastryTopping(key) {
+          clearPastryTopping();
+
+          if (key === "chocolate") {
+            // Glossy dark chocolate slab tucked into cream nest + cocoa dust
+            addCreamNest();
+            const chocoMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0x2b120a, roughness: 0.28, metalness: 0.12 }));
+            const slab = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.34, 0.075), chocoMat);
+            slab.position.set(0, 0.80, -0.56);
+            slab.rotation.set(-0.22, 0.24, -0.14);
+            pastryToppingGroup.add(slab);
+            const dustMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0x3b1f14, roughness: 0.9 }));
+            const dGeo = new THREE.SphereGeometry(0.025, 6, 6);
+            [[-0.28, 0.62, -0.25], [0.22, 0.62, -0.3], [0.05, 0.62, 0.2], [-0.15, 0.62, 0.05], [0.3, 0.62, -0.62]].forEach(([x, y, z]) => {
+              const d = new THREE.Mesh(dGeo, dustMat);
+              d.position.set(x, y, z);
+              pastryToppingGroup.add(d);
+            });
+          } else if (key === "strawberry") {
+            // Fresh 3D strawberry nestled in cream nest with green leaf crown
+            addCreamNest(0.635, -0.56);
+            const sbGroup = new THREE.Group();
+            const sbMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.28, metalness: 0.06 }));
+            const sbBody = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.34, 16), sbMat);
+            sbGroup.add(sbBody);
+            const sbCap = new THREE.Mesh(new THREE.SphereGeometry(0.168, 16, 12), sbMat);
+            sbCap.scale.set(1, 0.55, 1);
+            sbCap.position.y = -0.15;
+            sbGroup.add(sbCap);
+            // Tiny golden seeds hugging the cone surface
+            const seedMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.5 }));
+            const seedGeo = new THREE.SphereGeometry(0.015, 6, 6);
+            for (let i = 0; i < 8; i++) {
+              const ang = (i / 8) * Math.PI * 2;
+              const yPos = i % 2 === 0 ? -0.05 : 0.04;
+              const r = i % 2 === 0 ? 0.128 : 0.088;
+              const sd = new THREE.Mesh(seedGeo, seedMat);
+              sd.position.set(Math.cos(ang) * r, yPos, Math.sin(ang) * r);
+              sbGroup.add(sd);
+            }
+            // Green leaf crown nestled at the wide base against the cream
+            const leafMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.4, side: THREE.DoubleSide }));
+            const leafGeo = new THREE.ConeGeometry(0.055, 0.16, 6);
+            for (let i = 0; i < 5; i++) {
+              const ang = (i / 5) * Math.PI * 2;
+              const lf = new THREE.Mesh(leafGeo, leafMat);
+              lf.position.set(Math.cos(ang) * 0.135, -0.18, Math.sin(ang) * 0.135);
+              lf.rotation.z = -Math.cos(ang) * 1.15;
+              lf.rotation.x = Math.sin(ang) * 1.15;
+              sbGroup.add(lf);
+            }
+            sbGroup.position.set(0, 0.85, -0.56);
+            sbGroup.rotation.z = -0.12;
+            pastryToppingGroup.add(sbGroup);
+          } else if (key === "carrot") {
+            // Mini sculpted orange carrot with green tuft + chopped walnut bits
+            const carrotMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.52 }));
+            const tuftMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.55 }));
+            const walnutMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 }));
+            const cGroup = new THREE.Group();
+            const carrot = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.44, 14), carrotMat);
+            // Cone wide flat base is at y = -0.22, pointy tip is at y = +0.22
+            cGroup.add(carrot);
+            for (let i = 0; i < 3; i++) {
+              const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.16, 6), tuftMat);
+              tuft.position.set((i - 1) * 0.045, -0.27, (i % 2 === 0 ? 0.02 : -0.02));
+              tuft.rotation.z = Math.PI + (i - 1) * 0.38;
+              cGroup.add(tuft);
+            }
+            cGroup.position.set(0.02, 0.71, -0.54);
+            cGroup.rotation.set(0, 0.2, Math.PI / 2 - 0.12);
+            pastryToppingGroup.add(cGroup);
+            const wGeo = new THREE.DodecahedronGeometry(0.055, 0);
+            [[-0.32, 0.64, -0.28], [0.28, 0.64, -0.32], [0.06, 0.64, 0.15]].forEach(([x, y, z]) => {
+              const w = new THREE.Mesh(wGeo, walnutMat);
+              w.position.set(x, y, z);
+              w.scale.set(1.2, 0.65, 1);
+              pastryToppingGroup.add(w);
+            });
+          } else if (key === "matcha") {
+            // Matcha tea powder dusting gently scattered across the top
+            const mDustMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0x3f6212, roughness: 0.95 }));
+            const mGeo = new THREE.SphereGeometry(0.026, 6, 6);
+            for (let i = 0; i < 24; i++) {
+              const t = (i * 37) % 100 / 100;
+              const z = -0.82 + t * 1.15;
+              const maxX = Math.max(0.08, (0.95 - z) * 0.36);
+              const x = (((i * 53) % 100) / 100 - 0.5) * 2 * maxX;
+              const speck = new THREE.Mesh(mGeo, mDustMat);
+              speck.position.set(x, 0.625, z);
+              speck.scale.set(1.2, 0.35, 1.2);
+              pastryToppingGroup.add(speck);
+            }
+          } else if (key === "redvelvet") {
+            // Crimson red velvet crumb dusting only
+            const crumbMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.9 }));
+            const cGeo = new THREE.DodecahedronGeometry(0.032, 0);
+            for (let i = 0; i < 16; i++) {
+              const z = -0.82 + ((i * 29) % 100) / 100 * 1.15;
+              const maxX = Math.max(0.06, (0.95 - z) * 0.36);
+              const x = (((i * 61) % 100) / 100 - 0.5) * 2 * maxX;
+              const c = new THREE.Mesh(cGeo, crumbMat);
+              c.position.set(x, 0.63, z);
+              c.scale.set(1, 0.5, 1);
+              pastryToppingGroup.add(c);
+            }
+          } else if (key === "caramel") {
+            // Glossy diced caramel cubes + golden sugar pearls
+            const tofMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.18, metalness: 0.16 }));
+            const cubeGeo = new THREE.BoxGeometry(0.17, 0.17, 0.17);
+            [[0, 0.71, -0.56, 0.35], [-0.21, 0.71, -0.49, -0.22], [0.20, 0.71, -0.48, 0.65]].forEach(([x, y, z, ry]) => {
+              const cube = new THREE.Mesh(cubeGeo, tofMat);
+              cube.position.set(x, y, z);
+              cube.rotation.y = ry;
+              pastryToppingGroup.add(cube);
+            });
+            const pearlMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.2, metalness: 0.35 }));
+            const pGeo = new THREE.SphereGeometry(0.045, 10, 10);
+            [[-0.25, 0.64, -0.38], [0.24, 0.64, -0.45], [0.0, 0.64, -0.1], [-0.12, 0.64, 0.12]].forEach(([x, y, z]) => {
+              const p = new THREE.Mesh(pGeo, pearlMat);
+              p.position.set(x, y, z);
+              pastryToppingGroup.add(p);
+            });
+          } else if (key === "tiramisu") {
+            // Roasted espresso coffee bean + cocoa dusting
+            addCreamNest(0.64, -0.56);
+            const beanMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0x2c1608, roughness: 0.35 }));
+            const bean = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), beanMat);
+            bean.scale.set(1.25, 0.75, 0.9);
+            bean.position.set(0, 0.72, -0.56);
+            bean.rotation.y = 0.45;
+            pastryToppingGroup.add(bean);
+            const cocoaMat = trackToppingMat(new THREE.MeshStandardMaterial({ color: 0x4e342e, roughness: 0.95 }));
+            const dGeo = new THREE.SphereGeometry(0.025, 6, 6);
+            for (let i = 0; i < 18; i++) {
+              const z = -0.8 + ((i * 43) % 100) / 100 * 1.1;
+              const maxX = Math.max(0.08, (0.95 - z) * 0.36);
+              const x = (((i * 67) % 100) / 100 - 0.5) * 2 * maxX;
+              const sp = new THREE.Mesh(dGeo, cocoaMat);
+              sp.position.set(x, 0.625, z);
+              sp.scale.set(1.1, 0.35, 1.1);
+              pastryToppingGroup.add(sp);
+            }
+          } else {
+            // Vanilla: Classic glossy cherry + stem nestled in cream ring
+            addCreamNest();
+            const cherry = new THREE.Mesh(new THREE.SphereGeometry(0.155, 18, 18), berryMat);
+            cherry.position.set(0, 0.77, -0.58);
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.25, 6), stemMat);
+            stem.position.set(0.05, 0.96, -0.58);
+            stem.rotation.z = -0.35;
+            pastryToppingGroup.add(cherry, stem);
+          }
+        }
+
+        // Hidden 5-Layer Rainbow Cake Slice (unlocked via bakery.sh: rainbow / ashish / ash)
+        const rainbowGroup = new THREE.Group();
+        const rainbowMats = [];
+        const rainbowColors = [0x3b82f6, 0x22c55e, 0xfacc15, 0xf97316, 0xef4444]; // bottom -> top
+        const whiteCreamMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.38 });
+        const whiteFrostMat = new THREE.MeshStandardMaterial({ color: 0xfffdfd, roughness: 0.22, metalness: 0.05 });
+        rainbowMats.push(whiteCreamMat, whiteFrostMat);
+
+        let ry = -0.68;
+        rainbowColors.forEach((hex, idx) => {
+          const rMat = new THREE.MeshStandardMaterial({ color: hex, roughness: 0.72 });
+          rainbowMats.push(rMat);
+          rainbowGroup.add(makePastryLayer(0.18, ry, rMat, 0.012));
+          ry += 0.19;
+          if (idx < rainbowColors.length - 1) {
+            rainbowGroup.add(makePastryLayer(0.055, ry, whiteCreamMat, 0.008));
+            ry += 0.068;
+          }
+        });
+        rainbowGroup.add(makePastryLayer(0.12, ry + 0.01, whiteFrostMat, 0.025));
+
+        const rbWallGeo = new THREE.ExtrudeGeometry(backWallShape, {
+          depth: 1.40,
+          bevelEnabled: true,
+          bevelThickness: 0.02,
+          bevelSize: 0.02,
+          bevelSegments: 2
+        });
+        rbWallGeo.rotateX(-Math.PI / 2);
+        rbWallGeo.translate(0, -0.70, 0);
+        rainbowGroup.add(new THREE.Mesh(rbWallGeo, whiteFrostMat));
+
+        // Rainbow sprinkles on top of the hidden cake
+        const rbSpGeo = new THREE.CapsuleGeometry(0.024, 0.09, 4, 6);
+        for (let i = 0; i < 20; i++) {
+          const sMat = new THREE.MeshStandardMaterial({ color: rainbowColors[i % rainbowColors.length], roughness: 0.3 });
+          rainbowMats.push(sMat);
+          const z = -0.82 + ((i * 37) % 100) / 100 * 1.15;
+          const maxX = Math.max(0.08, (0.95 - z) * 0.35);
+          const x = (((i * 59) % 100) / 100 - 0.5) * 2 * maxX;
+          const sp = new THREE.Mesh(rbSpGeo, sMat);
+          sp.position.set(x, ry + 0.155, z);
+          sp.rotation.set(Math.PI / 2, 0, i * 0.8);
+          rainbowGroup.add(sp);
+        }
+
+        rainbowGroup.rotation.set(0.38, -0.55, 0);
+        rainbowGroup.visible = false;
+        scene.add(rainbowGroup);
+
+        pastryGroup.rotation.set(0.38, -0.55, 0);
+        pastryGroup.visible = false;
+        scene.add(pastryGroup);
+
+        let activeModel = "pastry";
+        let activeFlavorKey = "chocolate";
+        let isRainbowUnlocked = false;
+        let isWireframe = false;
+        const readoutEl = document.getElementById("pastry-layer-readout");
+        const toppingsRow = document.getElementById("donut-toppings-row");
+        const coordsEl = document.getElementById("donut-coords");
+
+        function applyPastryFlavor(key) {
+          const f = PASTRY_FLAVORS[key] || PASTRY_FLAVORS.chocolate;
+          activeFlavorKey = key;
+          isRainbowUnlocked = false;
+          glazeMat.color.set(f.donutGlaze);
+          glazeMat.metalness = 0.06;
+          glazeMat.roughness = 0.2;
+          spongeMat.color.set(f.sponge);
+          fillingMat.color.set(f.filling);
+          pastryGlazeMat.color.set(f.glaze);
+          rosetteMat.color.set(f.rosette);
+          berryMat.color.set(f.berry);
+          buildPastryTopping(key);
+          if (activeModel === "pastry") {
+            pastryGroup.visible = true;
+            rainbowGroup.visible = false;
+          }
+          if (readoutEl) readoutEl.textContent = f.label;
+        }
+        applyPastryFlavor("chocolate");
+        setModelView("pastry");
+
+        function getActiveGroup() {
+          if (activeModel === "pastry") return isRainbowUnlocked ? rainbowGroup : pastryGroup;
+          return group;
+        }
+
+        function setModelView(model) {
+          activeModel = model;
+          const isPastry = activeModel === "pastry";
+          group.visible = !isPastry;
+          pastryGroup.visible = isPastry && !isRainbowUnlocked;
+          rainbowGroup.visible = isPastry && isRainbowUnlocked;
+          if (readoutEl) readoutEl.classList.toggle("hidden", !isPastry);
+          if (toppingsRow) toppingsRow.classList.toggle("hidden", isPastry);
+          const meshName = !isPastry ? "TORUS_28x56" : (isRainbowUnlocked ? "RAINBOW_5L" : "PASTRY_WEDGE");
+          if (coordsEl) coordsEl.textContent = `X: 000 · Y: 000 · MESH: ${meshName}`;
+          document.querySelectorAll(".model-switch-btn").forEach((b) => {
+            const active = b.getAttribute("data-model") === activeModel;
+            b.className = active
+              ? "model-switch-btn tactile-btn glaze-bg px-2.5 py-1 rounded-md text-[11px] font-mono-tech font-bold"
+              : "model-switch-btn tactile-btn px-2.5 py-1 rounded-md text-[11px] font-mono-tech muted-copy hover:text-white";
+          });
+        }
+
+        document.querySelectorAll(".model-switch-btn").forEach((mb) => {
+          mb.addEventListener("click", () => {
+            setModelView(mb.getAttribute("data-model"));
+            playDessertSound("jelly", true);
+          });
+        });
+
         let spinBoost = 0, dragDonut = false, prevDX = 0, prevDY = 0;
         donutCanvas.addEventListener("pointerdown", (e) => { dragDonut = true; prevDX = e.clientX; prevDY = e.clientY; });
-        const coordsEl = document.getElementById("donut-coords");
         donutCanvas.addEventListener("pointermove", (e) => {
           if (!coordsEl) return;
           const r = donutCanvas.getBoundingClientRect();
           const cx = String(Math.max(0, Math.round(e.clientX - r.left))).padStart(3, "0");
           const cy = String(Math.max(0, Math.round(e.clientY - r.top))).padStart(3, "0");
-          coordsEl.textContent = `X: ${cx} · Y: ${cy} · MESH: TORUS_28x56`;
+          const meshName = activeModel !== "pastry" ? "TORUS_28x56" : (isRainbowUnlocked ? "RAINBOW_5L" : "PASTRY_WEDGE");
+          coordsEl.textContent = `X: ${cx} · Y: ${cy} · MESH: ${meshName}`;
         });
-        window.addEventListener("patisserie:gold", () => {
-          customGlaze = true;
-          glazeMat.color.set("#fbbf24");
-          glazeMat.metalness = 0.65;
-          glazeMat.roughness = 0.15;
+        window.addEventListener("patisserie:rainbow", () => {
+          isRainbowUnlocked = true;
+          setModelView("pastry");
+          if (readoutEl) readoutEl.textContent = "🌈 Hidden 5-Layer Rainbow Cake · Unlocked!";
           spinBoost = 0.24;
+          const card = donutCanvas.closest(".pastry-card");
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
         });
         window.addEventListener("pointermove", (e) => {
           if (!dragDonut) return;
-          group.rotation.y += (e.clientX - prevDX) * 0.012;
-          group.rotation.x += (e.clientY - prevDY) * 0.012;
+          const target = getActiveGroup();
+          target.rotation.y += (e.clientX - prevDX) * 0.012;
+          target.rotation.x += (e.clientY - prevDY) * 0.012;
           prevDX = e.clientX; prevDY = e.clientY;
         });
         window.addEventListener("pointerup", () => { dragDonut = false; });
@@ -3008,19 +3453,23 @@
           playDessertSound("jelly", true);
         });
 
-        let isWireframe = false;
         let savedGlazeHex = "#4a251d";
+        let savedPastryGlazeHex = "#4a251d";
         const wireBtn = document.getElementById("wireframe-donut-btn");
         wireBtn.addEventListener("click", () => {
           isWireframe = !isWireframe;
-          doughMat.wireframe = isWireframe;
-          glazeMat.wireframe = isWireframe;
+          [doughMat, glazeMat, spongeMat, fillingMat, pastryGlazeMat, rosetteMat, berryMat, stemMat, ...toppingMats, ...rainbowMats].forEach((m) => {
+            m.wireframe = isWireframe;
+          });
           if (isWireframe) {
             savedGlazeHex = "#" + glazeMat.color.getHexString();
+            savedPastryGlazeHex = "#" + pastryGlazeMat.color.getHexString();
             glazeMat.color.set("#22c55e");
+            pastryGlazeMat.color.set("#22c55e");
             wireBtn.classList.add("glaze-bg", "font-bold");
           } else {
             glazeMat.color.set(savedGlazeHex);
+            pastryGlazeMat.color.set(savedPastryGlazeHex);
             wireBtn.classList.remove("glaze-bg", "font-bold");
           }
           playDessertSound("cookie", true);
@@ -3030,7 +3479,18 @@
         document.querySelectorAll(".glaze-swatch").forEach((sw) => {
           sw.addEventListener("click", () => {
             customGlaze = true;
-            glazeMat.color.set(sw.getAttribute("data-glaze"));
+            const flavorKey = sw.getAttribute("data-flavor");
+            if (flavorKey && PASTRY_FLAVORS[flavorKey]) {
+              applyPastryFlavor(flavorKey);
+            } else {
+              glazeMat.color.set(sw.getAttribute("data-glaze"));
+            }
+            if (isWireframe) {
+              savedGlazeHex = "#" + glazeMat.color.getHexString();
+              savedPastryGlazeHex = "#" + pastryGlazeMat.color.getHexString();
+              glazeMat.color.set("#22c55e");
+              pastryGlazeMat.color.set("#22c55e");
+            }
             document.querySelectorAll(".glaze-swatch").forEach((s) => s.classList.remove("ring-1", "ring-white/60"));
             sw.classList.add("ring-1", "ring-white/60");
             playDessertSound("candy", true);
@@ -3068,7 +3528,8 @@
             camera.updateProjectionMatrix();
           }
           if (!dragDonut) {
-            group.rotation.y += 0.012 + spinBoost;
+            const target = getActiveGroup();
+            target.rotation.y += 0.012 + spinBoost;
             spinBoost *= 0.96;
           }
           renderer.render(scene, camera);
