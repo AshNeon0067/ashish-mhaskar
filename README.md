@@ -2,7 +2,7 @@
 
 Personal developer portfolio showcasing AI/ML pipelines, cybersecurity work, offline-first PWAs, and full-stack projects—styled with a **Tiramisu patisserie** aesthetic (`Ashish.patisserie`) and hosted on GitHub Pages.
 
-🔗 **Live Site:** https://dingdong0001.github.io/ashish-mhaskar/
+🔗 **Live Site:** https://AshNeon0067.github.io/ashish-mhaskar/
 
 ## Highlights
 - **Interactive Experience:** Tiramisu default theming, poppable treats with a treat counter, sugar-dust trail, dessert audio, tasting receipt, draggable stickers, and a 3D glazed donut.
