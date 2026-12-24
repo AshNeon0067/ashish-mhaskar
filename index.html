@@ -15,26 +15,25 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
-    /* Theme 1 (Default): Strawberry Chantilly & Buttercream (Dessert Fantasy) */
+    /* Default Fallback Root: Tiramisu Espresso & Mascarpone (Dark) */
     :root {
-      --bg-primary: #fff7f1;
-      --bg-surface: rgba(255, 254, 252, 0.94);
-      --bg-chip: rgba(255, 237, 224, 0.96);
-      --border-subtle: rgba(190, 24, 68, 0.20);
-      --border-strong: rgba(154, 74, 6, 0.50);
-      --text-primary: #261015;
-      --text-secondary: #522e36;
-      --accent: #be1844;
-      --accent-2: #9a4a06;
-      --accent-rgb: 190, 24, 68;
-      --accent2-rgb: 154, 74, 6;
-      --accent-contrast: #ffffff;
-      --header-bg: rgba(255, 247, 241, 0.92);
-      --tint-bg: rgba(190, 24, 68, 0.06);
-      --pill-active-bg: rgba(190, 24, 68, 0.14);
+      --bg-primary: #140d0a;
+      --bg-surface: rgba(33, 21, 16, 0.82);
+      --bg-chip: rgba(22, 14, 10, 0.9);
+      --border-subtle: rgba(230, 204, 178, 0.22);
+      --border-strong: rgba(212, 138, 92, 0.52);
+      --text-primary: #fdf8f4;
+      --text-secondary: #d7c0b2;
+      --accent: #e6ccb2;
+      --accent-2: #d48a5c;
+      --accent-rgb: 230, 204, 178;
+      --accent2-rgb: 212, 138, 92;
+      --accent-contrast: #140d0a;
+      --header-bg: rgba(20, 13, 10, 0.82);
+      --tint-bg: rgba(0, 0, 0, 0.25);
+      --pill-active-bg: rgba(255, 255, 255, 0.12);
     }
 
-    /* Dark Berry Ganache */
     [data-theme="ganache"] {
       --bg-primary: #140a0e;
       --bg-surface: rgba(34, 17, 24, 0.78);
@@ -56,8 +55,8 @@
     /* Theme 2: Ceremonial Matcha & Yuzu Cream */
     [data-theme="matcha"] {
       --bg-primary: #091510;
-      --bg-surface: rgba(16, 36, 27, 0.78);
-      --bg-chip: rgba(9, 22, 16, 0.88);
+      --bg-surface: rgba(16, 36, 27, 0.82);
+      --bg-chip: rgba(9, 22, 16, 0.9);
       --border-subtle: rgba(158, 228, 147, 0.22);
       --border-strong: rgba(255, 230, 109, 0.52);
       --text-primary: #f4fbf6;
@@ -67,12 +66,15 @@
       --accent-rgb: 158, 228, 147;
       --accent2-rgb: 255, 230, 109;
       --accent-contrast: #091510;
+      --header-bg: rgba(9, 21, 16, 0.84);
+      --tint-bg: rgba(158, 228, 147, 0.06);
+      --pill-active-bg: rgba(158, 228, 147, 0.14);
     }
 
     /* Theme 3: Salted Caramel & Espresso */
     [data-theme="caramel"] {
       --bg-primary: #140c07;
-      --bg-surface: rgba(35, 21, 12, 0.8);
+      --bg-surface: rgba(35, 21, 12, 0.82);
       --bg-chip: rgba(21, 12, 7, 0.9);
       --border-subtle: rgba(245, 158, 11, 0.24);
       --border-strong: rgba(253, 230, 138, 0.52);
@@ -83,6 +85,9 @@
       --accent-rgb: 245, 158, 11;
       --accent2-rgb: 253, 230, 138;
       --accent-contrast: #140c07;
+      --header-bg: rgba(20, 12, 7, 0.84);
+      --tint-bg: rgba(245, 158, 11, 0.06);
+      --pill-active-bg: rgba(245, 158, 11, 0.14);
     }
 
     /* Theme 4: Blueberry Tart & Lavender */
@@ -102,25 +107,6 @@
       --header-bg: rgba(14, 10, 26, 0.72);
       --tint-bg: rgba(0, 0, 0, 0.25);
       --pill-active-bg: rgba(255, 255, 255, 0.12);
-    }
-
-    /* Theme 5 (Light): Whipped Vanilla Cream & Strawberry */
-    [data-theme="cream"] {
-      --bg-primary: #fff8f3;
-      --bg-surface: rgba(255, 255, 255, 0.94);
-      --bg-chip: rgba(255, 239, 229, 0.96);
-      --border-subtle: rgba(190, 18, 60, 0.18);
-      --border-strong: rgba(154, 74, 6, 0.48);
-      --text-primary: #210e13;
-      --text-secondary: #4e2b33;
-      --accent: #be123c;
-      --accent-2: #9a4a06;
-      --accent-rgb: 190, 18, 60;
-      --accent2-rgb: 154, 74, 6;
-      --accent-contrast: #ffffff;
-      --header-bg: rgba(255, 248, 243, 0.92);
-      --tint-bg: rgba(190, 18, 60, 0.05);
-      --pill-active-bg: rgba(190, 18, 60, 0.12);
     }
 
     /* Theme 6 (Dark): Tiramisu Espresso & Mascarpone */
@@ -187,44 +173,6 @@
       --pill-active-bg: rgba(255, 255, 255, 0.12);
     }
 
-    /* Theme 8 (Light): Alphonso Mango Sorbet & Mint */
-    [data-theme="mango"] {
-      --bg-primary: #fffbeb;
-      --bg-surface: rgba(255, 255, 255, 0.94);
-      --bg-chip: rgba(254, 240, 192, 0.85);
-      --border-subtle: rgba(194, 65, 12, 0.20);
-      --border-strong: rgba(4, 120, 87, 0.45);
-      --text-primary: #211306;
-      --text-secondary: #54371a;
-      --accent: #c2410c;
-      --accent-2: #047857;
-      --accent-rgb: 194, 65, 12;
-      --accent2-rgb: 4, 120, 87;
-      --accent-contrast: #ffffff;
-      --header-bg: rgba(255, 251, 235, 0.92);
-      --tint-bg: rgba(194, 65, 12, 0.06);
-      --pill-active-bg: rgba(194, 65, 12, 0.14);
-    }
-
-    /* Theme 9 (Light): Pistachio & Rosewater Milk */
-    [data-theme="pistachio"] {
-      --bg-primary: #f4faf5;
-      --bg-surface: rgba(255, 255, 255, 0.94);
-      --bg-chip: rgba(220, 252, 231, 0.85);
-      --border-subtle: rgba(21, 128, 61, 0.20);
-      --border-strong: rgba(190, 18, 60, 0.45);
-      --text-primary: #0d2115;
-      --text-secondary: #2a4d37;
-      --accent: #15803d;
-      --accent-2: #be123c;
-      --accent-rgb: 21, 128, 61;
-      --accent2-rgb: 190, 18, 60;
-      --accent-contrast: #ffffff;
-      --header-bg: rgba(244, 250, 245, 0.92);
-      --tint-bg: rgba(21, 128, 61, 0.06);
-      --pill-active-bg: rgba(21, 128, 61, 0.14);
-    }
-
     body {
       background-color: var(--bg-primary);
       color: var(--text-primary);
@@ -241,19 +189,6 @@
 
     .font-mono-tech {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    #cursor-glaze {
-      position: fixed;
-      width: 360px;
-      height: 360px;
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 2;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.14) 0%, rgba(var(--accent2-rgb), 0.06) 42%, transparent 72%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
     }
 
     .scallop-divider {
@@ -645,6 +580,124 @@
     .dessert-letter:hover {
       transform: translateY(-8px) scale(1.14) rotate(-4deg);
     }
+
+    /* Theme-blended 3D Iced Lettering + Curated Toppings + Sprinkle Burst */
+    .hero-frosted-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 2px;
+      padding-top: 12px;
+    }
+    .hero-frosted-name .frosted-ltr {
+      display: inline-block;
+      position: relative;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      color: var(--fl-top);
+      text-shadow:
+        0 1px 0 var(--fl-mid),
+        0 2px 0 var(--fl-mid),
+        0 3px 0 var(--fl-bot),
+        0 4px 0 var(--fl-bot),
+        0 5px 0 color-mix(in srgb, var(--bg-primary) 72%, #000 28%),
+        0 6px 0 color-mix(in srgb, var(--bg-primary) 72%, #000 28%),
+        0 7px 0 color-mix(in srgb, var(--bg-primary) 80%, #000 20%),
+        0 12px 22px rgba(0, 0, 0, 0.54);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, text-shadow 0.22s ease;
+    }
+    /* Rich, slightly darker theme-matched frosting shades — zero pale white wash! */
+    .hero-frosted-name .fl-a {
+      --fl-top: color-mix(in srgb, var(--accent) 88%, var(--bg-primary) 12%);
+      --fl-mid: color-mix(in srgb, var(--accent) 68%, var(--bg-primary) 32%);
+      --fl-bot: color-mix(in srgb, var(--accent) 42%, #000 58%);
+    }
+    .hero-frosted-name .fl-b {
+      --fl-top: color-mix(in srgb, var(--accent-2) 88%, var(--bg-primary) 12%);
+      --fl-mid: color-mix(in srgb, var(--accent-2) 66%, var(--bg-primary) 34%);
+      --fl-bot: color-mix(in srgb, var(--accent-2) 40%, #000 60%);
+    }
+    .hero-frosted-name .fl-c {
+      --fl-top: color-mix(in srgb, var(--accent) 48%, var(--accent-2) 52%);
+      --fl-mid: color-mix(in srgb, var(--accent) 34%, color-mix(in srgb, var(--accent-2) 34%, var(--bg-primary) 32%) 66%);
+      --fl-bot: color-mix(in srgb, var(--accent-2) 30%, #000 70%);
+    }
+    /* Dedicated rich chocolate frosting palette for Tiramisu (default) */
+    [data-theme="tiramisu"] .hero-frosted-name .fl-a,
+    :root:not([data-theme]) .hero-frosted-name .fl-a {
+      --fl-top: #b07146;
+      --fl-mid: #6b3c1f;
+      --fl-bot: #381d0d;
+    }
+    [data-theme="tiramisu"] .hero-frosted-name .fl-b,
+    :root:not([data-theme]) .hero-frosted-name .fl-b {
+      --fl-top: #8c5230;
+      --fl-mid: #542d17;
+      --fl-bot: #2b1509;
+    }
+    [data-theme="tiramisu"] .hero-frosted-name .fl-c,
+    :root:not([data-theme]) .hero-frosted-name .fl-c {
+      --fl-top: #c98e5b;
+      --fl-mid: #7d4726;
+      --fl-bot: #3d2010;
+    }
+    .hero-frosted-name .frosted-ltr:hover {
+      transform: translateY(-10px) rotate(-3deg) scale(1.09);
+      filter: brightness(1.12);
+      text-shadow:
+        0 1px 0 #ffffff,
+        0 2px 0 var(--fl-mid),
+        0 4px 0 var(--fl-bot),
+        0 6px 0 color-mix(in srgb, var(--bg-primary) 72%, #000 28%),
+        0 16px 26px rgba(var(--accent2-rgb), 0.38);
+    }
+    .hero-frosted-name .deco-sprinkle {
+      position: absolute;
+      width: 11px; height: 4px; border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+    .hero-frosted-name .deco-pearl {
+      position: absolute;
+      width: 7px; height: 7px; border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fffdf5, #f5c542 60%, #a16207 100%);
+      pointer-events: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+    .hero-frosted-name .deco-cherry {
+      position: absolute;
+      width: 12px; height: 12px; border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #ff758f, #e11d48 60%, #881337 100%);
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+    .hero-frosted-name .deco-cherry::after {
+      content: "";
+      position: absolute;
+      width: 2px; height: 9px;
+      background: #16a34a;
+      border-radius: 2px;
+      top: -7px; left: 6px;
+      transform: rotate(22deg);
+    }
+    .hero-frosted-name .deco-leaf {
+      position: absolute;
+      width: 11px; height: 6px;
+      border-radius: 999px 0 999px 0;
+      background: linear-gradient(135deg, #86efac, #15803d);
+      pointer-events: none;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    .hero-frosted-name .pop-dot {
+      position: absolute;
+      width: 7px; height: 3.5px; border-radius: 999px;
+      pointer-events: none;
+      animation: heroDotPop 0.58s ease-out forwards;
+    }
+    @keyframes heroDotPop {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -659,7 +712,7 @@
       <div class="w-full h-2 rounded-full pastry-chip overflow-hidden">
         <div id="boot-bar" class="h-full glaze-bg transition-all duration-700" style="width: 18%;"></div>
       </div>
-      <div id="boot-log" class="text-[11px] font-mono-tech muted-copy">Loading 3D WebGL Dessert &amp; 11 Flavors...</div>
+      <div id="boot-log" class="text-[11px] font-mono-tech muted-copy">Loading 3D WebGL Dessert &amp; 7 Dark Flavors...</div>
     </div>
   </div>
 
@@ -670,7 +723,6 @@
     <div class="aurora-orb-1"></div>
     <div class="aurora-orb-2"></div>
   </div>
-  <div id="cursor-glaze"></div>
   <canvas id="sprinkle-bg"></canvas>
 
   <!-- Floating Patisserie Header -->
@@ -696,25 +748,13 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Popped Treats Counter -->
-        <div id="popped-counter-pill" class="pastry-chip px-2.5 py-1.5 rounded-lg text-xs font-mono-tech inline-flex items-center gap-1.5" title="Click floating treats in the background to pop them!">
-          <span>🍪</span>
-          <span id="popped-count" class="accent-text font-bold">0</span>
-        </div>
-
-        <!-- Command Palette Trigger -->
-        <button type="button" id="open-cmd-btn" class="tactile-btn pastry-chip px-2.5 py-1.5 rounded-lg text-xs font-mono-tech muted-copy hover:text-white inline-flex items-center gap-1.5" title="Open Dessert Menu Palette (Ctrl+K)">
-          <i data-lucide="command" class="w-3.5 h-3.5 accent-text"></i>
-          <span class="hidden md:inline">Ctrl+K</span>
-        </button>
-
         <!-- Dessert Sound Synth Toggle -->
         <button type="button" id="sound-toggle-btn" class="tactile-btn pastry-chip px-2.5 py-1.5 rounded-lg text-xs font-mono-tech muted-copy hover:text-white inline-flex items-center gap-1.5" title="Toggle patisserie music-box chimes">
           <i data-lucide="volume-x" id="sound-icon" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline" id="sound-label">SFX Off</span>
         </button>
 
-        <!-- Dessert Flavor Palette Tray (9 Dark & Light Themes) -->
+        <!-- Dessert Flavor Palette Tray (7 Dark Themes) -->
         <div class="relative">
           <button type="button" id="flavor-menu-btn" class="tactile-btn pastry-chip px-2.5 py-1.5 rounded-xl text-xs font-mono-tech inline-flex items-center gap-2 hover:border-white/40" aria-expanded="false" aria-haspopup="true">
             <span id="active-flavor-dot" class="w-3 h-3 rounded-full inline-block border border-white/20" style="background: linear-gradient(135deg, #e6ccb2 50%, #d48a5c 50%);"></span>
@@ -725,13 +765,9 @@
           <div id="flavor-dropdown" class="hidden absolute right-0 mt-2 w-72 pastry-card rounded-2xl p-3 shadow-2xl z-50">
             <div class="text-[10px] font-mono-tech uppercase tracking-wider muted-copy px-1.5 mb-2 flex items-center justify-between">
               <span>Dessert Flavor Themes</span>
-              <span class="accent-text">11 Flavors</span>
+              <span class="accent-text">7 Flavors</span>
             </div>
             <div class="grid grid-cols-1 gap-1">
-              <button type="button" data-theme-btn="fantasy" data-theme-label="Chantilly" data-theme-dot="linear-gradient(135deg, #fff6ef 50%, #e04f6d 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
-                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-black/15" style="background: linear-gradient(135deg, #fff6ef 50%, #e04f6d 50%);"></span><span>Strawberry Chantilly</span></span>
-                <span class="text-[10px] accent-text">FANTASY</span>
-              </button>
               <button type="button" data-theme-btn="ganache" data-theme-label="Berry" data-theme-dot="linear-gradient(135deg, #ff7597 50%, #ffe3b3 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
                 <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #ff7597 50%, #ffe3b3 50%);"></span><span>Berry Ganache</span></span>
                 <span class="text-[10px] opacity-60">DARK</span>
@@ -761,18 +797,6 @@
                 <span class="text-[10px] opacity-60">DARK</span>
               </button>
               <div class="my-1 border-t" style="border-color: var(--border-subtle);"></div>
-              <button type="button" data-theme-btn="cream" data-theme-label="Cream" data-theme-dot="linear-gradient(135deg, #fff8f3 50%, #e11d48 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
-                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-black/15" style="background: linear-gradient(135deg, #fff8f3 50%, #e11d48 50%);"></span><span>Whipped Cream</span></span>
-                <span class="text-[10px] accent-text">LIGHT</span>
-              </button>
-              <button type="button" data-theme-btn="mango" data-theme-label="Mango" data-theme-dot="linear-gradient(135deg, #ea580c 50%, #059669 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
-                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #ea580c 50%, #059669 50%);"></span><span>Mango Sorbet</span></span>
-                <span class="text-[10px] accent-text">LIGHT</span>
-              </button>
-              <button type="button" data-theme-btn="pistachio" data-theme-label="Pistachio" data-theme-dot="linear-gradient(135deg, #15803d 50%, #e11d48 50%)" class="theme-pill tactile-btn w-full px-2.5 py-1.5 rounded-xl text-xs font-mono-tech flex items-center justify-between hover:bg-white/5">
-                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background: linear-gradient(135deg, #15803d 50%, #e11d48 50%);"></span><span>Pistachio Rose</span></span>
-                <span class="text-[10px] accent-text">LIGHT</span>
-              </button>
             </div>
           </div>
         </div>
@@ -807,7 +831,7 @@
 
             <div>
               <div class="text-sm font-display italic accent-2-text mb-2">Handcrafted Software &amp; Sweet Interfaces</div>
-              <h1 id="kinetic-name" class="text-4xl sm:text-6xl font-black font-display tracking-tight leading-none select-none">
+              <h1 id="kinetic-name" class="hero-frosted-name text-4xl sm:text-6xl font-black font-display tracking-tight leading-none select-none">
                 ASHISH MHASKAR
               </h1>
             </div>
@@ -847,29 +871,6 @@
 
           <!-- Interactive Patisserie Artifacts -->
           <div class="lg:col-span-5 space-y-5">
-            <!-- Interactive Cookie & Macaron Jar -->
-            <div id="cookie-jar-card" class="pastry-card tilt-card bakery-arch p-6 float-slow cursor-pointer select-none">
-              <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center accent-text text-base">
-                    🍪
-                  </div>
-                  <div>
-                    <div class="text-xs font-mono-tech uppercase tracking-wider accent-text">Midnight Cookie Jar</div>
-                    <div class="text-[11px] muted-copy">Tap or shake to pull a sweet builder note</div>
-                  </div>
-                </div>
-                <button type="button" id="shake-jar-btn" class="tactile-btn px-3 py-1.5 rounded-lg glaze-bg text-xs font-bold inline-flex items-center gap-1.5">
-                  <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
-                  <span>Treat</span>
-                </button>
-              </div>
-              <div class="p-3.5 rounded-xl pastry-chip">
-                <div id="treat-title" class="text-xs font-mono-tech accent-2-text mb-1">RASPBERRY MACARON · ZERO-DEPENDENCY</div>
-                <p id="treat-quote" class="text-sm italic font-display">"A great static app is like a crisp macaron—light on the outside, rich localStorage filling inside."</p>
-              </div>
-            </div>
-
             <!-- Interactive Flip Chef Tasting Card -->
             <div class="pastry-card tech-brackets tilt-card rounded-2xl p-5">
               <div class="flex items-center justify-between border-b pb-3 mb-4" style="border-color: var(--border-subtle);">
@@ -1797,14 +1798,12 @@
       };
     }
 
-    const LIGHT_THEMES = new Set(["fantasy", "cream", "mango", "pistachio"]);
+    const LIGHT_THEMES = new Set([]);
+    const DARK_THEMES = new Set(["tiramisu", "ganache", "matcha", "caramel", "berry", "tech", "velvet"]);
 
     function applyTheme(theme) {
-      if (theme === "fantasy") {
-        document.documentElement.removeAttribute("data-theme");
-      } else {
-        document.documentElement.setAttribute("data-theme", theme);
-      }
+      if (!DARK_THEMES.has(theme)) theme = "tiramisu";
+      document.documentElement.setAttribute("data-theme", theme);
       if (LIGHT_THEMES.has(theme)) {
         document.documentElement.setAttribute("data-mode", "light");
       } else {
@@ -1846,16 +1845,61 @@
     function initKineticHeadline() {
       const el = document.getElementById("kinetic-name");
       const text = el.textContent.trim();
-      const flavors = ["cake-berry", "cake-choco", "cake-caramel", "cake-mint"];
+      const shadeClasses = ["fl-a", "fl-b", "fl-c"];
+      const TOPPING_MAP = {
+        0: { type: "sprinkle", bg: "var(--accent-2)", top: "2%", left: "14%", rot: "-24deg" },
+        2: { type: "pearl", top: "0%", left: "54%" },
+        3: { type: "cherry", top: "-12%", left: "22%" },
+        4: { type: "sprinkle", bg: "var(--accent)", top: "4%", left: "18%", rot: "18deg" },
+        7: { type: "leaf", top: "0%", left: "10%", rot: "-28deg" },
+        8: { type: "sprinkle", bg: "var(--accent-2)", top: "2%", left: "42%", rot: "32deg" },
+        9: { type: "pearl", top: "-1%", left: "28%" },
+        10: { type: "sprinkle", bg: "var(--accent)", top: "3%", left: "36%", rot: "-16deg" },
+        12: { type: "sprinkle", bg: "var(--accent-2)", top: "2%", left: "24%", rot: "22deg" },
+        13: { type: "pearl", top: "1%", left: "48%" }
+      };
+      el.innerHTML = "";
       let letterIdx = 0;
-      el.innerHTML = text.split("").map((ch) => {
-        if (ch === " ") return `<span class="inline-block w-3 sm:w-4">&nbsp;</span>`;
-        const cls = flavors[letterIdx % flavors.length];
+      [...text].forEach((ch, idx) => {
+        if (ch === " ") {
+          const sp = document.createElement("span");
+          sp.className = "inline-block w-3 sm:w-5";
+          el.appendChild(sp);
+          return;
+        }
+        const span = document.createElement("span");
+        span.className = `frosted-ltr ${shadeClasses[letterIdx % shadeClasses.length]}`;
+        span.textContent = ch;
         letterIdx += 1;
-        return `<span class="kinetic-char dessert-letter ${cls}">${ch}</span>`;
-      }).join("");
-      el.querySelectorAll(".kinetic-char").forEach((span, i) => {
-        span.addEventListener("mouseenter", () => playDessertSound(i % 2 === 0 ? "candy" : "bell"));
+        const deco = TOPPING_MAP[idx];
+        if (deco) {
+          const node = document.createElement("span");
+          node.className = `deco-${deco.type}`;
+          node.style.top = deco.top;
+          node.style.left = deco.left;
+          if (deco.bg) node.style.background = deco.bg;
+          if (deco.rot) node.style.transform = `rotate(${deco.rot})`;
+          span.appendChild(node);
+        }
+        span.addEventListener("mouseenter", () => {
+          playDessertSound(idx % 2 === 0 ? "candy" : "bell");
+          const popColors = ["var(--accent)", "var(--accent-2)", "var(--text-primary)", "#fde68a"];
+          for (let i = 0; i < 6; i++) {
+            const d = document.createElement("span");
+            d.className = "pop-dot";
+            d.style.background = popColors[Math.floor(Math.random() * popColors.length)];
+            d.style.left = "50%";
+            d.style.top = "15%";
+            const ang = (-Math.PI / 2) + (Math.random() - 0.5) * 1.9;
+            const dist = 18 + Math.random() * 26;
+            d.style.setProperty("--dx", `${Math.cos(ang) * dist}px`);
+            d.style.setProperty("--dy", `${Math.sin(ang) * dist}px`);
+            d.style.transform = `rotate(${Math.round(Math.random() * 180)}deg)`;
+            span.appendChild(d);
+            setTimeout(() => d.remove(), 580);
+          }
+        });
+        el.appendChild(span);
       });
     }
 
@@ -2096,8 +2140,7 @@
       let dust = [];
       let poppedCount = 0;
       try { poppedCount = Number(localStorage.getItem("ashish_treats_popped") || "0"); } catch (e) {}
-      const poppedEl = document.getElementById("popped-count");
-      if (poppedEl) poppedEl.textContent = poppedCount;
+      const poppedEl = null;
       const mouse = { x: -9999, y: -9999, prevX: -9999, prevY: -9999, active: false };
       let pulseBoost = 0;
       const KINDS = ["sprinkle", "cookie", "candy", "jelly", "berry", "pastry", "pudding", "croissant", "donut", "cupcake", "macaron", "code", "code"];
@@ -2141,7 +2184,6 @@
       };
 
       window.addEventListener("resize", resize);
-      const cursorGlaze = document.getElementById("cursor-glaze");
       window.addEventListener("mousemove", (e) => {
         const dx = e.clientX - mouse.prevX;
         const dy = e.clientY - mouse.prevY;
@@ -2149,11 +2191,6 @@
         mouse.prevX = mouse.x = e.clientX;
         mouse.prevY = mouse.y = e.clientY;
         mouse.active = true;
-        if (cursorGlaze) {
-          cursorGlaze.style.left = `${e.clientX}px`;
-          cursorGlaze.style.top = `${e.clientY}px`;
-          cursorGlaze.style.opacity = "1";
-        }
         if (speed > 8 && dust.length < 90) {
           for (let d = 0; d < 2; d++) {
             dust.push({
@@ -2170,7 +2207,6 @@
       });
       window.addEventListener("mouseleave", () => {
         mouse.active = false;
-        if (cursorGlaze) cursorGlaze.style.opacity = "0";
       });
       window.addEventListener("click", (e) => {
         if (e.target.closest("button, a, input, select, textarea")) return;
@@ -2525,7 +2561,7 @@
           return;
         }
         if (cmd === "help") {
-          appendLine(raw, "Commands: menu · whoami · pantry · treat · sprinkle · flavor [berry|tech|matcha|caramel|tart|tiramisu|velvet|cream|mango|pistachio] · clear");
+          appendLine(raw, "Commands: menu · whoami · pantry · treat · sprinkle · flavor [tiramisu|berry|matcha|caramel|tart|tech|velvet] · clear");
         } else if (cmd === "whoami") {
           appendLine(raw, "Ashish Mhaskar — SYMCA @ Pillai HOC · B.Sc. CS @ Pillai College of Arts, Commerce &amp; Science, Panvel · Ex-Cybersecurity Intern @ Quantum Learnings.");
         } else if (cmd === "menu") {
@@ -2546,7 +2582,7 @@
           appendLine(raw, "Secret unlocked! 5-Layer Rainbow Cake revealed in the 3D Dessert Studio!");
         } else if (cmd.startsWith("flavor ")) {
           const f = cmd.split(" ")[1];
-          const map = { tech: "tech", fantasy: "fantasy", chantilly: "fantasy", berry: "ganache", ganache: "ganache", matcha: "matcha", caramel: "caramel", tart: "berry", tiramisu: "tiramisu", velvet: "velvet", cream: "cream", mango: "mango", pistachio: "pistachio" };
+          const map = { tech: "tech", berry: "ganache", ganache: "ganache", matcha: "matcha", caramel: "caramel", tart: "berry", tiramisu: "tiramisu", velvet: "velvet" };
           if (map[f]) {
             applyTheme(map[f]);
             playDessertSound("berry");
@@ -2580,7 +2616,6 @@
         { label: "Jump: Dessert Menu (Projects)", action: () => location.hash = "#projects" },
         { label: "Jump: Ingredient Pantry (Skills)", action: () => location.hash = "#skills" },
         { label: "Jump: Recipe Log (Experience & Education)", action: () => location.hash = "#education" },
-        { label: "Flavor: Strawberry Chantilly (Fantasy Light)", action: () => applyTheme("fantasy") },
         { label: "Flavor: Dark Ganache & Raspberry", action: () => applyTheme("ganache") },
         { label: "Flavor: Matcha & Yuzu Cream", action: () => applyTheme("matcha") },
         { label: "Flavor: Salted Caramel & Espresso", action: () => applyTheme("caramel") },
@@ -2588,9 +2623,6 @@
         { label: "Flavor: Tiramisu Espresso (Dark)", action: () => applyTheme("tiramisu") },
         { label: "Flavor: Tech Bakery (Cocoa + Emerald Grid)", action: () => applyTheme("tech") },
         { label: "Flavor: Red Velvet (Dark)", action: () => applyTheme("velvet") },
-        { label: "Flavor: Whipped Cream & Strawberry (Light)", action: () => applyTheme("cream") },
-        { label: "Flavor: Mango Sorbet & Mint (Light)", action: () => applyTheme("mango") },
-        { label: "Flavor: Pistachio & Rosewater (Light)", action: () => applyTheme("pistachio") },
         { label: "Action: Pull Midnight Cookie Treat", action: () => pullTreatFn() },
         { label: "Action: Toss Cookies, Candy & Berries", action: () => sprinkleBurstFn && sprinkleBurstFn() },
         ...PROJECTS.map((p) => ({ label: `Inspect Recipe: ${p.title}`, action: () => openProjectModal(p.id) }))
@@ -2622,7 +2654,6 @@
         setTimeout(() => input.focus(), 40);
       }
 
-      document.getElementById("open-cmd-btn").addEventListener("click", openCmd);
       document.getElementById("close-cmd-btn").addEventListener("click", () => modal.classList.add("hidden"));
       modal.addEventListener("click", (e) => { if (e.target.id === "cmd-modal") modal.classList.add("hidden"); });
       input.addEventListener("input", () => renderCmds(input.value));
@@ -2660,12 +2691,9 @@
       const pullTreat = () => {
         playDessertSound("berry");
         treatIdx = (treatIdx + 1) % TREATS.length;
-        const jar = document.getElementById("cookie-jar-card");
-        jar.classList.remove("shake-active");
-        void jar.offsetWidth;
-        jar.classList.add("shake-active");
-        document.getElementById("treat-title").textContent = TREATS[treatIdx].title;
-        document.getElementById("treat-quote").textContent = `"${TREATS[treatIdx].quote}"`;
+        if (typeof showToast === "function") {
+          showToast(`🍪 ${TREATS[treatIdx].title}: ${TREATS[treatIdx].quote}`);
+        }
         if (window.confetti) {
           confetti({ particleCount: 28, spread: 55, origin: { y: 0.45 } });
         }
@@ -2776,11 +2804,7 @@
         });
       });
 
-      document.getElementById("shake-jar-btn").addEventListener("click", (e) => {
-        e.stopPropagation();
-        pullTreat();
-      });
-      document.getElementById("cookie-jar-card").addEventListener("click", pullTreat);
+
 
       document.getElementById("flip-card-btn").addEventListener("click", () => {
         playDessertSound("jelly");
@@ -3491,27 +3515,15 @@
             return seed / 4294967296;
           };
 
-          // Soft mottled baking variation (lighter & slightly toasted patches)
-          for (let i = 0; i < 90; i++) {
-            const x = rand() * size, y = rand() * size, rad = 10 + rand() * 28;
-            const darker = rand() > 0.45;
-            ctx.fillStyle = darker
-              ? `rgba(${Math.max(0, br - 36)},${Math.max(0, bg - 32)},${Math.max(0, bb - 26)},${0.18 + rand() * 0.22})`
-              : `rgba(${Math.min(255, br + 28)},${Math.min(255, bg + 24)},${Math.min(255, bb + 18)},${0.14 + rand() * 0.18})`;
-            ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
-
-            const gv = darker ? 60 + Math.floor(rand() * 40) : 155 + Math.floor(rand() * 60);
-            btx.fillStyle = `rgba(${gv},${gv},${gv},0.28)`;
-            btx.beginPath(); btx.arc(x, y, rad, 0, Math.PI * 2); btx.fill();
-          }
+          // Gentle even tone (no dark burnt blotches)
 
           // Fine crumbly baked pores & toasted grain speckles
           for (let i = 0; i < 1600; i++) {
             const x = rand() * size, y = rand() * size, r = 0.8 + rand() * 2.2;
             const isDark = rand() > 0.42;
             ctx.fillStyle = isDark
-              ? `rgba(${Math.max(0, br - 55)},${Math.max(0, bg - 48)},${Math.max(0, bb - 40)},${0.28 + rand() * 0.35})`
-              : `rgba(${Math.min(255, br + 42)},${Math.min(255, bg + 36)},${Math.min(255, bb + 28)},${0.22 + rand() * 0.28})`;
+              ? `rgba(${Math.max(0, br - 28)},${Math.max(0, bg - 24)},${Math.max(0, bb - 20)},${0.14 + rand() * 0.18})`
+              : `rgba(${Math.min(255, br + 30)},${Math.min(255, bg + 26)},${Math.min(255, bb + 22)},${0.15 + rand() * 0.18})`;
             ctx.fillRect(x, y, r, r);
 
             const bv = isDark ? 25 + Math.floor(rand() * 55) : 185 + Math.floor(rand() * 65);
@@ -3519,16 +3531,28 @@
             btx.fillRect(x, y, r * 1.1, r * 1.1);
           }
 
+          // Soft powdered-sugar dusting mist for Red Velvet Crinkle
+          if (isCrinkle) {
+            for (let i = 0; i < 650; i++) {
+              const x = rand() * size, y = rand() * size, rad = 2 + rand() * 11;
+              const grad = ctx.createRadialGradient(x, y, 0, x, y, rad);
+              grad.addColorStop(0, `rgba(255,248,248,${0.14 + rand() * 0.22})`);
+              grad.addColorStop(1, "rgba(255,248,248,0)");
+              ctx.fillStyle = grad;
+              ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+
           // Subtle crack lines for authentic crumbly look
-          ctx.lineWidth = isCrinkle ? 2.6 : 1.3;
-          btx.lineWidth = isCrinkle ? 3.2 : 1.8;
-          const crackCount = isCrinkle ? 28 : 16;
+          ctx.lineWidth = isCrinkle ? 1.8 : 1.3;
+          btx.lineWidth = isCrinkle ? 2.4 : 1.8;
+          const crackCount = isCrinkle ? 24 : 16;
           for (let i = 0; i < crackCount; i++) {
             let cx = rand() * size, cy = rand() * size;
             ctx.strokeStyle = isCrinkle
-              ? `rgba(255,252,248,${0.55 + rand() * 0.35})`
-              : `rgba(${Math.max(0, br - 62)},${Math.max(0, bg - 54)},${Math.max(0, bb - 44)},0.42)`;
-            btx.strokeStyle = isCrinkle ? "rgba(235,235,235,0.6)" : "rgba(18,18,18,0.65)";
+              ? `rgba(70,10,24,${0.55 + rand() * 0.25})`
+              : `rgba(${Math.max(0, br - 42)},${Math.max(0, bg - 38)},${Math.max(0, bb - 32)},0.38)`;
+            btx.strokeStyle = "rgba(18,18,18,0.62)";
             ctx.beginPath(); btx.beginPath();
             ctx.moveTo(cx, cy); btx.moveTo(cx, cy);
             const segs = 3 + Math.floor(rand() * 4);
@@ -3690,21 +3714,8 @@
             // Triple chocolate look: dark, milk & white chocolate chips
             addCookieChips([0x1c0d07, 0x7c4a2d, 0xfef3c7], 18, 0.095);
           } else if (key === "redvelvet") {
-            // Powdered sugar crinkle patches + plump white chocolate chips
-            const sugarMat = trackCookieMat(new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.95 }));
-            const sGeo = new THREE.SphereGeometry(0.11, 8, 8);
-            for (let i = 0; i < 16; i++) {
-              const r = Math.sqrt((i + 0.3) / 16) * 0.88;
-              const ang = i * 2.6 + 0.4;
-              const x = Math.cos(ang) * r;
-              const z = Math.sin(ang) * r;
-              const s = new THREE.Mesh(sGeo, sugarMat);
-              s.scale.set(1.45, 0.16, 1.1);
-              s.position.set(x, cookieTopY(r) - 0.005, z);
-              s.rotation.set(z * 0.32, ang, -x * 0.32);
-              cookieToppingGroup.add(s);
-            }
-            addCookieChips([0xfffbeb, 0xfef3c7], 11, 0.095);
+            // Soft powdered-sugar crinkle baked into the dough texture + plump white chocolate chips
+            addCookieChips([0xfffbeb, 0xfef3c7], 12, 0.098);
           } else if (key === "biscoff") {
             // Caramelized biscuit pressed right into the center + caramel drizzle
             const bisMat = trackCookieMat(new THREE.MeshStandardMaterial({ color: 0xa15c1e, roughness: 0.62 }));
