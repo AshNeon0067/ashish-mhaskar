@@ -8,6 +8,11 @@
   <meta property="og:title" content="Ashish Mhaskar — Dessert + Tech Portfolio" />
   <meta property="og:description" content="Explore LifeVault, RealEats, MealMate, and Largest Companies Analysis, ML &amp; BI in an interactive patisserie studio." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ashish Mhaskar — Dessert + Tech Portfolio" />
+  <meta name="twitter:description" content="Explore LifeVault, RealEats, MealMate, and Largest Companies Analysis, ML &amp; BI in an interactive patisserie studio." />
+  <meta name="twitter:image" content="og-preview.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140a0e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -444,30 +449,6 @@
       background: rgba(var(--accent2-rgb), 0.6);
     }
 
-    [data-mode="light"] .hover\:text-white:hover,
-    [data-mode="light"] .text-white {
-      color: var(--text-primary) !important;
-    }
-    [data-mode="light"] .placeholder-white\/30::placeholder,
-    [data-mode="light"] .placeholder-white\/40::placeholder {
-      color: var(--text-secondary) !important;
-      opacity: 0.65;
-    }
-    [data-mode="light"] .theme-pill {
-      color: var(--text-secondary);
-    }
-    [data-mode="light"] .theme-pill.active-theme {
-      color: var(--text-primary);
-      background: var(--pill-active-bg);
-    }
-    [data-mode="light"] .muted-copy {
-      font-weight: 500;
-    }
-    [data-mode="light"] select option {
-      background: var(--bg-primary);
-      color: var(--text-primary);
-    }
-
     .bakery-arch {
       border-radius: 2.5rem 2.5rem 1.25rem 1.25rem;
     }
@@ -698,6 +679,35 @@
       0% { transform: translate(0, 0) scale(1); opacity: 1; }
       100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
     }
+
+    /* Subtle rising cocoa / coffee steam wisps (pure CSS, GPU-light) */
+    .steam-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .steam-wisp {
+      position: absolute;
+      bottom: 8%;
+      width: 18px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(var(--accent-rgb), 0.16) 0%, rgba(var(--accent-rgb), 0) 72%);
+      filter: blur(8px);
+      opacity: 0;
+      animation: steamRise 7.5s ease-in-out infinite;
+    }
+    .steam-wisp.s1 { left: 22%; animation-delay: 0s; height: 120px; }
+    .steam-wisp.s2 { left: 48%; animation-delay: 2.4s; height: 145px; width: 24px; }
+    .steam-wisp.s3 { left: 74%; animation-delay: 4.6s; height: 105px; }
+    @keyframes steamRise {
+      0% { transform: translateY(16px) translateX(0) scaleX(0.9); opacity: 0; }
+      28% { opacity: 0.7; }
+      65% { transform: translateY(-68px) translateX(14px) scaleX(1.35); opacity: 0.35; }
+      100% { transform: translateY(-135px) translateX(-8px) scaleX(1.6); opacity: 0; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -872,7 +882,12 @@
           <!-- Interactive Patisserie Artifacts -->
           <div class="lg:col-span-5 space-y-5">
             <!-- Interactive Flip Chef Tasting Card -->
-            <div class="pastry-card tech-brackets tilt-card rounded-2xl p-5">
+            <div class="pastry-card tech-brackets tilt-card rounded-2xl p-5 relative overflow-hidden">
+              <div class="steam-wrap" aria-hidden="true">
+                <span class="steam-wisp s1"></span>
+                <span class="steam-wisp s2"></span>
+                <span class="steam-wisp s3"></span>
+              </div>
               <div class="flex items-center justify-between border-b pb-3 mb-4" style="border-color: var(--border-subtle);">
                 <div class="flex items-center gap-2.5">
                   <div class="relative w-8 h-8 rounded-full glaze-bg flex items-center justify-center text-xs font-black shadow-md shrink-0" title="Certified Panvel Patisserie">
@@ -909,6 +924,13 @@
                 <div class="p-2.5 rounded-xl pastry-chip">
                   <div class="muted-copy font-mono-tech text-[10px]">SIGNATURE</div>
                   <div class="font-semibold mt-0.5 accent-text">Patisserie · Kinetic</div>
+                </div>
+                <div class="col-span-2 p-2.5 rounded-xl pastry-chip flex items-center justify-between gap-2">
+                  <span class="muted-copy font-mono-tech text-[10px] inline-flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>LIVE GITHUB · AshNeon0067</span>
+                  </span>
+                  <span id="live-gh-stats" class="font-mono-tech text-[11px] font-semibold accent-2-text">Public Repos · Active</span>
                 </div>
               </div>
 
@@ -1196,10 +1218,15 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-stretch">
             <!-- Left: Balanced 3D Viewport Stage -->
             <div class="lg:col-span-8 relative h-64 lg:h-72 rounded-xl tech-green-grid overflow-hidden flex items-center justify-center">
+              <div class="steam-wrap" aria-hidden="true">
+                <span class="steam-wisp s1"></span>
+                <span class="steam-wisp s2"></span>
+                <span class="steam-wisp s3"></span>
+              </div>
               <span class="absolute top-2.5 left-3 text-[10px] font-mono-tech text-emerald-400/80 pointer-events-none select-none">3D TECH FIELD · WIREFRAME GRID</span>
               <span id="donut-coords" class="absolute top-2.5 right-3 text-[10px] font-mono-tech text-emerald-400/80 pointer-events-none select-none">X: 000 · Y: 000 · MESH: PASTRY_WEDGE</span>
               <span id="pastry-layer-readout" class="absolute bottom-2.5 left-3 text-[10px] font-mono-tech text-emerald-300/90 bg-black/50 px-2 py-0.5 rounded pointer-events-none select-none">Chocolate Sponge · Dark Ganache · Gold &amp; Cocoa Pearls</span>
-              <canvas id="donut-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+              <canvas id="donut-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing touch-none" style="touch-action:none;"></canvas>
             </div>
 
             <!-- Right: Compact Studio Control Panel -->
@@ -1207,14 +1234,15 @@
               <div class="space-y-3">
                 <div>
                   <div class="text-xs font-mono-tech uppercase tracking-wider accent-text">3D WebGL Dessert Studio</div>
-                  <div class="text-xs muted-copy mt-0.5">Drag to spin · Layered Pastry, Donut, 6 Cookies &amp; 2 Macarons</div>
+                  <div class="text-xs muted-copy mt-0.5">Drag to spin · Pastry, Donut, Cookies, Macarons &amp; Jiggly Pudding</div>
                 </div>
 
                 <!-- Dessert Model Switcher -->
-                <div class="grid grid-cols-3 pastry-chip rounded-lg p-1 gap-1 w-full" role="group" aria-label="3D Dessert Model">
-                  <button type="button" data-model="pastry" class="model-switch-btn flex-1 tactile-btn glaze-bg px-2.5 py-1.5 rounded-md text-[11px] font-mono-tech font-bold text-center">🍰 Pastry</button>
-                  <button type="button" data-model="donut" class="model-switch-btn flex-1 tactile-btn px-2.5 py-1.5 rounded-md text-[11px] font-mono-tech muted-copy hover:text-white text-center">🍩 Donut</button>
-                  <button type="button" data-model="cookie" class="model-switch-btn flex-1 tactile-btn px-2.5 py-1.5 rounded-md text-[11px] font-mono-tech muted-copy hover:text-white text-center">🍪 Cookie</button>
+                <div class="grid grid-cols-2 pastry-chip rounded-lg p-1 gap-1 w-full" role="group" aria-label="3D Dessert Model">
+                  <button type="button" data-model="pastry" class="model-switch-btn tactile-btn glaze-bg px-2.5 py-1.5 rounded-md text-[11px] font-mono-tech font-bold text-center w-full">🍰 Pastry</button>
+                  <button type="button" data-model="donut" class="model-switch-btn tactile-btn px-2.5 py-1.5 rounded-md text-[11px] font-mono-tech muted-copy hover:text-white text-center w-full">🍩 Donut</button>
+                  <button type="button" data-model="cookie" class="model-switch-btn tactile-btn px-2.5 py-1.5 rounded-md text-[11px] font-mono-tech muted-copy hover:text-white text-center w-full">🍪 Cookie</button>
+                  <button type="button" data-model="pudding" class="model-switch-btn tactile-btn px-2.5 py-1.5 rounded-md text-[11px] font-mono-tech muted-copy hover:text-white text-center w-full">🍮 Pudding</button>
                 </div>
 
                 <!-- 8 Flavor / Glaze Buttons (Pastry & Donut) -->
@@ -1272,6 +1300,23 @@
                   </button>
                   <button type="button" data-cookie="macaron_pistachio" class="cookie-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#86efac"></span><span>Pistachio Macaron</span>
+                  </button>
+                </div>
+
+                <!-- 4 Jiggly Pudding / Flan Flavors (Pudding only) -->
+                <div id="pudding-flavor-row" class="hidden flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <span class="w-full text-[10px] font-mono-tech uppercase tracking-wider muted-copy">Pudding (Click to Jiggle!)</span>
+                  <button type="button" data-pudding="caramel" class="pudding-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5 ring-1 ring-white/60">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#f5d08a"></span><span>Caramel Flan</span>
+                  </button>
+                  <button type="button" data-pudding="matcha" class="pudding-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#86efac"></span><span>Matcha Custard</span>
+                  </button>
+                  <button type="button" data-pudding="choco" class="pudding-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#5c3317"></span><span>Choco Pudding</span>
+                  </button>
+                  <button type="button" data-pudding="berry" class="pudding-swatch tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#fda4af"></span><span>Berry Panna Cotta</span>
                   </button>
                 </div>
 
@@ -1475,6 +1520,7 @@
         </button>
       </div>
 
+      <div id="modal-preview" class="mb-5 rounded-xl overflow-hidden border" style="border-color: var(--border-subtle);"></div>
       <p id="modal-desc" class="text-sm muted-copy leading-relaxed mb-5"></p>
 
       <div class="mb-5">
@@ -1549,7 +1595,7 @@
       { title: "RASPBERRY MACARON · ZERO-DEPENDENCY", quote: "A great static app is like a crisp macaron—light on the outside, rich localStorage filling inside." },
       { title: "DARK GANACHE · COMFORT UI", quote: "Dark chocolate tones + warm vanilla highlights keep late-night coding calm and appetizing." },
       { title: "CRÈME BRÛLÉE · TACTILE CRACK", quote: "Every button, card flip, and jar shake should feel as satisfying as cracking caramelized sugar." },
-      { title: "MATCHA TIRAMISU · LAYERED DATA", quote: "From raw 10,000+ corporate records to R² = 0.78—every layer of feature engineering adds flavor." },
+      { title: "MATCHA TIRAMISU · LAYERED DATA", quote: "From 2,001 global enterprises to R² = 0.78 &amp; Power BI—every layer of feature engineering adds flavor." },
       { title: "CROISSANT · ALWAYS RISING", quote: "B.Sc. CS, Cybersecurity Intern, and now MCA—each fold builds a stronger craft." }
     ];
 
@@ -2056,6 +2102,50 @@
 
       document.getElementById("modal-category").textContent = `${project.course} · ${project.categoryLabel}`;
       document.getElementById("modal-title").textContent = project.title;
+      const previewMap = {
+        realeats: `<div class="p-4 bg-black/30 flex items-center justify-between gap-4">
+          <div class="space-y-1"><div class="text-[10px] font-mono-tech uppercase accent-2-text">Full-Stack Food &amp; Reels</div><div class="text-sm font-bold">Video Feed → Instant Checkout</div><div class="text-[11px] muted-copy">Next.js · Cloudinary CDN · MongoDB</div></div>
+          <div class="flex gap-1.5"><span class="w-8 h-12 rounded-lg glaze-bg opacity-90"></span><span class="w-8 h-12 rounded-lg pastry-chip border border-white/15"></span><span class="w-8 h-12 rounded-lg pastry-chip border border-white/15"></span></div>
+        </div>`,
+        mealmate: `<div class="p-4 bg-black/30 flex items-center justify-between gap-4">
+          <div class="space-y-1"><div class="text-[10px] font-mono-tech uppercase accent-2-text">Recipe CRUD &amp; Engine</div><div class="text-sm font-bold">Smart Meal Suggestions</div><div class="text-[11px] muted-copy">Java · JSP · MySQL Relational Schema</div></div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px] font-mono-tech"><span class="px-2 py-1 rounded pastry-chip">Create</span><span class="px-2 py-1 rounded pastry-chip">Filter</span><span class="px-2 py-1 rounded glaze-bg font-bold">Match</span><span class="px-2 py-1 rounded pastry-chip">Save</span></div>
+        </div>`,
+        "companies-ml": `<div class="p-4 bg-black/30 space-y-2.5">
+          <div class="flex items-center justify-between text-[10px] font-mono-tech"><span class="uppercase accent-2-text">Power BI &amp; Regression Snapshot</span><span class="accent-text font-bold">R² = 0.78 · 2,001 Enterprises</span></div>
+          <div class="flex items-end gap-2 h-14 pt-1">
+            <div class="flex-1 rounded-t" style="height:42%;background:rgba(var(--accent-rgb),0.45)"></div>
+            <div class="flex-1 rounded-t" style="height:68%;background:rgba(var(--accent-rgb),0.65)"></div>
+            <div class="flex-1 rounded-t" style="height:56%;background:rgba(var(--accent2-rgb),0.6)"></div>
+            <div class="flex-1 rounded-t" style="height:88%;background:var(--accent)"></div>
+            <div class="flex-1 rounded-t" style="height:74%;background:var(--accent-2)"></div>
+            <div class="flex-1 rounded-t" style="height:96%;background:var(--accent)"></div>
+          </div>
+          <div class="flex justify-between text-[10px] muted-copy font-mono-tech"><span>Python · Scikit-Learn</span><span>DAX · Custom Light BI Theme</span></div>
+        </div>`,
+        "chroma-analyst": `<div class="p-4 bg-black/30 space-y-2.5">
+          <div class="flex items-center justify-between text-[10px] font-mono-tech"><span class="uppercase accent-2-text">OKLCH Perceptual Spectrum</span><span class="accent-text">CIELAB · WCAG 2.1</span></div>
+          <div class="h-7 rounded-lg overflow-hidden flex shadow-inner">
+            <div class="flex-1" style="background:#381d0d"></div>
+            <div class="flex-1" style="background:#8c5230"></div>
+            <div class="flex-1" style="background:#d48a5c"></div>
+            <div class="flex-1" style="background:#f59e0b"></div>
+            <div class="flex-1" style="background:#fde68a"></div>
+            <div class="flex-1" style="background:#9ee493"></div>
+            <div class="flex-1" style="background:#fb7185"></div>
+          </div>
+          <div class="text-[11px] muted-copy font-mono-tech">K-Means++ Palette Extraction · CVD Split-View · Wardrobe Matcher</div>
+        </div>`,
+        lifevault: `<div class="p-4 bg-black/30 flex items-center justify-between gap-4">
+          <div class="space-y-1"><div class="text-[10px] font-mono-tech uppercase accent-2-text">Single-File Offline OS</div><div class="text-sm font-bold">415 KB · Zero Backend · Android PWA</div><div class="text-[11px] muted-copy">30 Dark Themes · Service Worker · localStorage</div></div>
+          <div class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono-tech text-[10px] font-bold shrink-0">● OFFLINE OK</div>
+        </div>`
+      };
+      const prevEl = document.getElementById("modal-preview");
+      if (prevEl) {
+        prevEl.innerHTML = previewMap[project.id] || "";
+        prevEl.classList.toggle("hidden", !previewMap[project.id]);
+      }
       document.getElementById("modal-desc").textContent = project.description;
       document.getElementById("modal-highlights").innerHTML = project.highlights
         .map((h) => `<li class="flex items-start gap-2.5"><span class="accent-text mt-1">•</span><span>${h}</span></li>`)
@@ -2876,7 +2966,11 @@
         showToast("Order slips cleared");
       });
 
-      document.getElementById("contact-form").addEventListener("submit", (e) => {
+      // Paste your free Web3Forms access key (https://web3forms.com) to send real emails straight to Gmail.
+      // Leave blank to save slips locally + launch a pre-filled email draft via mailto:.
+      const WEB3FORMS_ACCESS_KEY = "";
+
+      document.getElementById("contact-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         playDessertSound("berry", true);
         const name = document.getElementById("sender-name").value.trim();
@@ -2885,19 +2979,68 @@
         const message = document.getElementById("sender-message").value.trim();
         if (!name || !email || !message) return;
 
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const prevBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Sending..."; }
+
+        // Always keep a local vault copy
         try {
           const notes = JSON.parse(localStorage.getItem("ashish_dessert_notes") || "[]");
           notes.push({ name, email, topic, message, createdAt: new Date().toISOString() });
           localStorage.setItem("ashish_dessert_notes", JSON.stringify(notes));
         } catch (err) {}
 
+        let sentLive = false;
+        if (WEB3FORMS_ACCESS_KEY && window.fetch) {
+          try {
+            const res = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({
+                access_key: WEB3FORMS_ACCESS_KEY,
+                subject: `[ASHISH.PATISSERIE] ${topic} — from ${name}`,
+                from_name: name,
+                replyto: email,
+                topic,
+                message
+              })
+            });
+            const data = await res.json();
+            sentLive = Boolean(res.ok && data && data.success);
+          } catch (err) {
+            sentLive = false;
+          }
+        }
+
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = prevBtnHtml; }
         e.target.reset();
         renderVaultNotes();
-        showToast(`Order slip saved for ${topic}`);
+
+        if (sentLive) {
+          showToast(`Order slip emailed to Ashish for ${topic}!`);
+        } else {
+          const mailSubject = encodeURIComponent(`[Portfolio] ${topic} — ${name}`);
+          const mailBody = encodeURIComponent(`From: ${name} (${email})\nTopic: ${topic}\n\n${message}`);
+          showToast(`Saved in vault! Opening email draft...`);
+          window.open(`mailto:ashishmhaskar12@gmail.com?subject=${mailSubject}&body=${mailBody}`, "_blank");
+        }
         if (window.confetti) {
           confetti({ particleCount: 24, spread: 50, origin: { y: 0.7 } });
         }
       });
+
+      // Live GitHub Public Stats Badge (graceful offline fallback)
+      const ghStatsEl = document.getElementById("live-gh-stats");
+      if (ghStatsEl && window.fetch) {
+        fetch("https://api.github.com/users/AshNeon0067")
+          .then((r) => r.ok ? r.json() : null)
+          .then((d) => {
+            if (d && typeof d.public_repos === "number") {
+              ghStatsEl.textContent = `${d.public_repos} Repos · ${d.followers || 0} Followers`;
+            }
+          })
+          .catch(() => {});
+      }
 
       // Patisserie Tasting Receipt Modal
       const receiptModal = document.getElementById("receipt-modal");
@@ -3831,6 +3974,72 @@
         buildCookieVariety("chocochip");
         let activeCookieKey = "chocochip";
 
+        // ---- 4th 3D Dessert: Jiggly Caramel Flan / Pudding ----
+        const puddingGroup = new THREE.Group();
+        const puddingBodyMat = new THREE.MeshStandardMaterial({ color: 0xf5d08a, roughness: 0.24, metalness: 0.04 });
+        const puddingTopMat = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: 0.14, metalness: 0.18 });
+        const puddingPlateMat = new THREE.MeshStandardMaterial({ color: 0xfaf6f0, roughness: 0.28, metalness: 0.08 });
+        const puddingBody = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.92, 0.72, 36), puddingBodyMat);
+        puddingBody.position.y = 0.04;
+        puddingGroup.add(puddingBody);
+        const puddingTopCap = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.675, 0.16, 36), puddingTopMat);
+        puddingTopCap.position.y = 0.41;
+        puddingGroup.add(puddingTopCap);
+        const puddingTopDome = new THREE.Mesh(new THREE.SphereGeometry(0.66, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), puddingTopMat);
+        puddingTopDome.scale.set(1, 0.18, 1);
+        puddingTopDome.position.y = 0.48;
+        puddingGroup.add(puddingTopDome);
+        // Glossy caramel drip beads hanging cleanly around the rim
+        const dripGeo = new THREE.SphereGeometry(0.068, 10, 10);
+        for (let i = 0; i < 8; i++) {
+          const ang = (i / 8) * Math.PI * 2;
+          const drip = new THREE.Mesh(dripGeo, puddingTopMat);
+          drip.scale.set(0.95, 1.4 + (i % 3) * 0.45, 0.85);
+          drip.position.set(Math.cos(ang) * 0.665, 0.30 - (i % 3) * 0.04, Math.sin(ang) * 0.665);
+          puddingGroup.add(drip);
+        }
+        // Minimalist porcelain saucer
+        const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 0.88, 0.1, 40), puddingPlateMat);
+        plate.position.y = -0.36;
+        puddingGroup.add(plate);
+        puddingGroup.scale.setScalar(0.92);
+        puddingGroup.rotation.x = 0.24;
+        puddingGroup.visible = false;
+        scene.add(puddingGroup);
+
+        const PUDDING_FLAVORS = {
+          caramel: { label: "Caramel Custard Flan · Click to Jiggle!", body: "#f5d08a", glaze: "#7c2d12" },
+          matcha: { label: "Matcha Custard · Dark Kuromitsu Glaze", body: "#86efac", glaze: "#365314" },
+          choco: { label: "Belgian Choco Pudding · Espresso Ganache", body: "#6b3c1f", glaze: "#2b120a" },
+          berry: { label: "Berry Panna Cotta · Raspberry Coulis", body: "#ffe4e6", glaze: "#be123c" }
+        };
+        let activePuddingKey = "caramel";
+        let jiggleEnergy = 0;
+        const puddingFlavorRow = document.getElementById("pudding-flavor-row");
+
+        function applyPuddingFlavor(key) {
+          activePuddingKey = key;
+          const f = PUDDING_FLAVORS[key] || PUDDING_FLAVORS.caramel;
+          puddingBodyMat.color.set(f.body);
+          puddingTopMat.color.set(f.glaze);
+          jiggleEnergy = 1.0;
+          if (readoutEl && activeModel === "pudding") readoutEl.textContent = f.label;
+        }
+        document.querySelectorAll(".pudding-swatch").forEach((ps) => {
+          ps.addEventListener("click", () => {
+            applyPuddingFlavor(ps.getAttribute("data-pudding"));
+            document.querySelectorAll(".pudding-swatch").forEach((el) => el.classList.remove("ring-1", "ring-white/60"));
+            ps.classList.add("ring-1", "ring-white/60");
+            playDessertSound("jelly", true);
+          });
+        });
+        donutCanvas.addEventListener("click", () => {
+          if (activeModel === "pudding") {
+            jiggleEnergy = 1.25;
+            playDessertSound("jelly", true);
+          }
+        });
+
         const pastryFlavorRow = document.getElementById("pastry-flavor-row");
         const cookieFlavorRow = document.getElementById("cookie-flavor-row");
         const donutGlazeRow = document.getElementById("donut-glaze-row");
@@ -3863,10 +4072,12 @@
         function getActiveGroup() {
           if (activeModel === "pastry") return isRainbowUnlocked ? rainbowGroup : pastryGroup;
           if (activeModel === "cookie") return cookieGroup;
+          if (activeModel === "pudding") return puddingGroup;
           return group;
         }
 
         function getActiveMeshName() {
+          if (activeModel === "pudding") return "FLAN_JIGGLE";
           if (activeModel === "cookie") return "COOKIE_8V";
           if (activeModel === "donut") return "TORUS_28x56";
           return isRainbowUnlocked ? "RAINBOW_5L" : "PASTRY_WEDGE";
@@ -3877,13 +4088,18 @@
           const isPastry = activeModel === "pastry";
           const isDonut = activeModel === "donut";
           const isCookie = activeModel === "cookie";
+          const isPudding = activeModel === "pudding";
           group.visible = isDonut;
           pastryGroup.visible = isPastry && !isRainbowUnlocked;
           rainbowGroup.visible = isPastry && isRainbowUnlocked;
           cookieGroup.visible = isCookie;
+          puddingGroup.visible = isPudding;
+          if (isPudding) jiggleEnergy = 0.85;
           if (readoutEl) {
             readoutEl.classList.toggle("hidden", isDonut);
-            if (isCookie && COOKIE_VARIETIES[activeCookieKey]) {
+            if (isPudding && PUDDING_FLAVORS[activePuddingKey]) {
+              readoutEl.textContent = PUDDING_FLAVORS[activePuddingKey].label;
+            } else if (isCookie && COOKIE_VARIETIES[activeCookieKey]) {
               readoutEl.textContent = COOKIE_VARIETIES[activeCookieKey].label;
             } else if (isPastry) {
               readoutEl.textContent = isRainbowUnlocked
@@ -3895,6 +4111,7 @@
           if (pastryFlavorRow) pastryFlavorRow.classList.toggle("hidden", !isPastry);
           if (donutGlazeRow) donutGlazeRow.classList.toggle("hidden", !isDonut);
           if (cookieFlavorRow) cookieFlavorRow.classList.toggle("hidden", !isCookie);
+          if (puddingFlavorRow) puddingFlavorRow.classList.toggle("hidden", !isPudding);
           const meshName = getActiveMeshName();
           if (coordsEl) coordsEl.textContent = `X: 000 · Y: 000 · MESH: ${meshName}`;
           document.querySelectorAll(".model-switch-btn").forEach((b) => {
@@ -3940,6 +4157,7 @@
         window.addEventListener("pointerup", () => { dragDonut = false; });
         document.getElementById("spin-donut-btn").addEventListener("click", () => {
           spinBoost = 0.18;
+          if (activeModel === "pudding") jiggleEnergy = 1.4;
           playDessertSound("jelly", true);
         });
 
@@ -3948,7 +4166,7 @@
         const wireBtn = document.getElementById("wireframe-donut-btn");
         wireBtn.addEventListener("click", () => {
           isWireframe = !isWireframe;
-          [doughMat, glazeMat, spongeMat, fillingMat, pastryGlazeMat, rosetteMat, berryMat, stemMat, cookieDoughMat, ...toppingMats, ...rainbowMats, ...cookieToppingMats].forEach((m) => {
+          [doughMat, glazeMat, spongeMat, fillingMat, pastryGlazeMat, rosetteMat, berryMat, stemMat, cookieDoughMat, puddingBodyMat, puddingTopMat, puddingPlateMat, ...toppingMats, ...rainbowMats, ...cookieToppingMats].forEach((m) => {
             m.wireframe = isWireframe;
           });
           if (isWireframe) {
@@ -4021,6 +4239,16 @@
             const target = getActiveGroup();
             target.rotation.y += 0.012 + spinBoost;
             spinBoost *= 0.96;
+          }
+          if (puddingGroup.visible) {
+            if (jiggleEnergy > 0.01) {
+              const t = performance.now() * 0.022;
+              const s = Math.sin(t) * jiggleEnergy * 0.11;
+              puddingGroup.scale.set(0.92 + s, 0.92 - s * 1.15, 0.92 + s);
+              jiggleEnergy *= 0.955;
+            } else {
+              puddingGroup.scale.setScalar(0.92);
+            }
           }
           renderer.render(scene, camera);
           requestAnimationFrame(animateDonut);
