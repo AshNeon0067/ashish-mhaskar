@@ -237,38 +237,11 @@
       background-size: 36px 36px;
     }
 
-    .aurora-orb-1 {
-      position: absolute;
-      width: 560px;
-      height: 560px;
-      top: -150px;
-      left: -130px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(var(--accent-rgb), 0.18) 0%, transparent 70%);
-      filter: blur(68px);
-      animation: driftOrb1 16s ease-in-out infinite alternate;
-    }
-
-    .aurora-orb-2 {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      bottom: -180px;
-      right: -140px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(var(--accent2-rgb), 0.18) 0%, transparent 72%);
-      filter: blur(75px);
-      animation: driftOrb2 19s ease-in-out infinite alternate;
-    }
-
-    @keyframes driftOrb1 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(90px, 70px) scale(1.15); }
-    }
-
-    @keyframes driftOrb2 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-80px, -60px) scale(1.12); }
+    #code-rain-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
     }
 
     #sprinkle-bg {
@@ -729,11 +702,9 @@
 
   <div id="scroll-progress"></div>
 
-  <!-- Ambient Glaze Orbs + Interactive Treat & Sprinkle Canvas -->
-  <div class="aurora-layer">
-    <div class="aurora-orb-1"></div>
-    <div class="aurora-orb-2"></div>
-  </div>
+  <!-- Subtle Grid + Bi-Directional Code Stream + Interactive Treat & Sprinkle Canvas -->
+  <div class="aurora-layer"></div>
+  <canvas id="code-rain-bg"></canvas>
   <canvas id="sprinkle-bg"></canvas>
 
   <!-- Floating Patisserie Header -->
@@ -999,7 +970,7 @@
           </div>
         </div>
 
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Rendered by JS -->
         </div>
       </div>
@@ -1030,6 +1001,15 @@
           </div>
         </div>
 
+        <!-- Live Recipe Pairing Readout Bar -->
+        <div id="pantry-pairing-bar" class="mb-5 pastry-card rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech reveal-node">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full glaze-bg shrink-0"></span>
+            <span id="pantry-pairing-text" class="muted-copy truncate">Hover an ingredient to see which Menu courses use it · Tap to filter.</span>
+          </div>
+          <span id="pantry-pairing-count" class="text-[10px] px-2 py-0.5 rounded-full pastry-chip accent-text shrink-0">5 Courses</span>
+        </div>
+
         <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <!-- Rendered by JS -->
         </div>
@@ -1052,35 +1032,65 @@
               <h2 class="text-3xl font-black font-display">Experience &amp; Education</h2>
             </div>
 
-            <div class="relative pl-7 space-y-5 before:content-[''] before:absolute before:left-[9px] before:top-4 before:bottom-4 before:w-0.5 before:border-l-2 before:border-dashed" style="border-color: var(--accent);">
-              <div class="relative pastry-card tilt-card rounded-2xl p-5 flex items-start justify-between gap-4">
-                <span class="absolute -left-[26px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/20 shadow"></span>
-                <div class="space-y-1">
-                  <div class="text-[11px] font-mono-tech accent-text uppercase tracking-wider">Tier 01 · Quantum Learnings</div>
-                  <h3 class="text-lg font-bold font-display">Cybersecurity Intern</h3>
-                  <p class="text-sm muted-copy">Analyzed system vulnerabilities, attack vectors, and prevention strategies; prepared technical security assessment reports.</p>
+            <div class="relative pl-8 space-y-5 before:content-[''] before:absolute before:left-[10px] before:top-4 before:bottom-4 before:w-0.5 before:border-l-2 before:border-dashed" style="border-color: var(--accent);">
+              <div class="relative pastry-card tilt-card rounded-2xl p-5 space-y-3 border-l-4" style="border-left-color: var(--accent);">
+                <span class="absolute -left-[30px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/30 shadow-lg"></span>
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[11px] font-mono-tech accent-text uppercase tracking-wider">Tier 01 · Quantum Learnings</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">INTERNSHIP</span>
+                    </div>
+                    <h3 class="text-lg font-bold font-display">Cybersecurity Intern</h3>
+                  </div>
+                  <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip accent-text">Apr–Jun 24</span>
                 </div>
-                <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip accent-text">Apr–Jun 24</span>
+                <p class="text-sm muted-copy leading-relaxed">Analyzed system vulnerabilities, attack vectors, and prevention strategies; prepared technical security assessment reports.</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Vulnerability Analysis</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Threat Modeling</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Security Reports</span>
+                </div>
               </div>
 
-              <div class="relative pastry-card tilt-card rounded-2xl p-5 flex items-start justify-between gap-4">
-                <span class="absolute -left-[26px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/20 shadow"></span>
-                <div class="space-y-1">
-                  <div class="text-[11px] font-mono-tech accent-2-text uppercase tracking-wider">Tier 02</div>
-                  <h3 class="text-lg font-bold font-display">Master of Computer Applications (MCA)</h3>
-                  <p class="text-sm muted-copy">Pillai HOC College of Engineering &amp; Technology, Rasayani</p>
+              <div class="relative pastry-card tilt-card rounded-2xl p-5 space-y-3 border-l-4" style="border-left-color: #34d399;">
+                <span class="absolute -left-[30px] top-6 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-emerald-400/25 shadow-lg"></span>
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[11px] font-mono-tech accent-2-text uppercase tracking-wider">Tier 02 · Postgraduate</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">● CURRENT</span>
+                    </div>
+                    <h3 class="text-lg font-bold font-display">Master of Computer Applications (MCA)</h3>
+                  </div>
+                  <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip text-emerald-300">2025–2027</span>
                 </div>
-                <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip">2025–2027</span>
+                <p class="text-sm muted-copy">Pillai HOC College of Engineering &amp; Technology, Rasayani</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Full-Stack Web</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Data Science &amp; ML</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Cloud &amp; BI</span>
+                </div>
               </div>
 
-              <div class="relative pastry-card tilt-card rounded-2xl p-5 flex items-start justify-between gap-4">
-                <span class="absolute -left-[26px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/20 shadow"></span>
-                <div class="space-y-1">
-                  <div class="text-[11px] font-mono-tech muted-copy uppercase tracking-wider">Tier 03</div>
-                  <h3 class="text-lg font-bold font-display">Bachelor of Science in Computer Science</h3>
-                  <p class="text-sm muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</p>
+              <div class="relative pastry-card tilt-card rounded-2xl p-5 space-y-3 border-l-4" style="border-left-color: var(--accent-2);">
+                <span class="absolute -left-[30px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/30 shadow"></span>
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[11px] font-mono-tech muted-copy uppercase tracking-wider">Tier 03 · Undergraduate</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold pastry-chip muted-copy">COMPLETED</span>
+                    </div>
+                    <h3 class="text-lg font-bold font-display">Bachelor of Science in Computer Science</h3>
+                  </div>
+                  <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip muted-copy">2022–2025</span>
                 </div>
-                <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip muted-copy">2022–2025</span>
+                <p class="text-sm muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Algorithms &amp; DBMS</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Java &amp; Python</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Software Engineering</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1092,34 +1102,62 @@
             </div>
 
             <div class="space-y-3">
-              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3">
-                <div>
-                  <div class="text-sm font-semibold">Data Warehousing &amp; Data Mining</div>
-                  <div class="text-xs muted-copy">SWAYAM</div>
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent);">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="database" class="w-4 h-4 accent-text"></i></div>
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm font-semibold leading-snug">Data Warehousing &amp; Data Mining</div>
+                    <div class="text-xs muted-copy">SWAYAM</div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">ETL &amp; OLAP</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Data Mining</span>
+                    </div>
+                  </div>
                 </div>
                 <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2026</span>
               </div>
 
-              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3">
-                <div>
-                  <div class="text-sm font-semibold">Machine Learning</div>
-                  <div class="text-xs muted-copy">Udemy</div>
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent-2);">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="cpu" class="w-4 h-4 accent-2-text"></i></div>
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm font-semibold leading-snug">Machine Learning</div>
+                    <div class="text-xs muted-copy">Udemy</div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Supervised ML</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Python</span>
+                    </div>
+                  </div>
                 </div>
                 <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2023</span>
               </div>
 
-              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3">
-                <div>
-                  <div class="text-sm font-semibold">C# Programming</div>
-                  <div class="text-xs muted-copy">Udemy</div>
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent);">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="code" class="w-4 h-4 accent-text"></i></div>
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm font-semibold leading-snug">C# Programming</div>
+                    <div class="text-xs muted-copy">Udemy</div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">OOP</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">.NET Core</span>
+                    </div>
+                  </div>
                 </div>
                 <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2023</span>
               </div>
 
-              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3">
-                <div>
-                  <div class="text-sm font-semibold">App Development (App Inventor)</div>
-                  <div class="text-xs muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</div>
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent-2);">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="smartphone" class="w-4 h-4 accent-2-text"></i></div>
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm font-semibold leading-snug">App Development (App Inventor)</div>
+                    <div class="text-xs muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Android</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">UI Logic</span>
+                    </div>
+                  </div>
                 </div>
                 <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2022</span>
               </div>
@@ -1169,6 +1207,14 @@
               <input id="term-input" type="text" autocomplete="off" placeholder="try 'menu', 'pantry', 'flavor matcha', 'sprinkle'..." class="w-full bg-transparent text-xs font-mono-tech focus:outline-none placeholder-white/30" />
               <button type="submit" class="tactile-btn glaze-bg px-3 py-1 rounded-lg text-xs font-mono-tech font-bold shrink-0">Bake</button>
             </form>
+            <div class="px-4 py-2 border-t flex flex-wrap items-center gap-1.5" style="border-color: var(--border-subtle); background: rgba(0,0,0,0.28);">
+              <span class="text-[9.5px] font-mono-tech muted-copy mr-1">QUICK:</span>
+              <button type="button" data-term-cmd="help" class="term-quick-btn tactile-btn pastry-chip px-2 py-0.5 rounded-md text-[10px] font-mono-tech hover:text-white">help</button>
+              <button type="button" data-term-cmd="menu" class="term-quick-btn tactile-btn pastry-chip px-2 py-0.5 rounded-md text-[10px] font-mono-tech hover:text-white">menu</button>
+              <button type="button" data-term-cmd="pantry" class="term-quick-btn tactile-btn pastry-chip px-2 py-0.5 rounded-md text-[10px] font-mono-tech hover:text-white">pantry</button>
+              <button type="button" data-term-cmd="flavor matcha" class="term-quick-btn tactile-btn pastry-chip px-2 py-0.5 rounded-md text-[10px] font-mono-tech hover:text-white">flavor matcha</button>
+              <button type="button" data-term-cmd="sprinkle" class="term-quick-btn tactile-btn pastry-chip px-2 py-0.5 rounded-md text-[10px] font-mono-tech hover:text-white">sprinkle</button>
+            </div>
           </div>
 
           <!-- 4-Pad Dessert Sound Pad (Cookie Crunch, Jelly Wobble, Berry Bell, Sugar Pop) -->
@@ -1215,10 +1261,10 @@
 
 
         <!-- 3D Spinning Donut, Layered Pastry & Artisan Cookie Studio (Three.js) -->
-        <div class="mt-6 pastry-card tech-brackets rounded-2xl p-5 reveal-node">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-stretch">
+        <div class="mt-6 pastry-card tech-brackets rounded-2xl p-6 lg:p-7 reveal-node">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
             <!-- Left: Balanced 3D Viewport Stage -->
-            <div class="lg:col-span-8 relative h-64 lg:h-72 rounded-xl tech-green-grid overflow-hidden flex items-center justify-center">
+            <div class="lg:col-span-8 relative h-80 sm:h-96 lg:h-[440px] rounded-xl tech-green-grid overflow-hidden flex items-center justify-center">
               <div class="steam-wrap" aria-hidden="true">
                 <span class="steam-wisp s1"></span>
                 <span class="steam-wisp s2"></span>
@@ -1226,7 +1272,29 @@
               </div>
               <span class="absolute top-2.5 left-3 text-[10px] font-mono-tech text-emerald-400/80 pointer-events-none select-none">3D TECH FIELD · WIREFRAME GRID</span>
               <span id="donut-coords" class="absolute top-2.5 right-3 text-[10px] font-mono-tech text-emerald-400/80 pointer-events-none select-none">X: 000 · Y: 000 · MESH: PASTRY_WEDGE</span>
+              <!-- Minimal Side HUD Specs (hidden on tiny phones) -->
+              <div class="hidden sm:flex flex-col gap-1.5 absolute top-1/2 -translate-y-1/2 left-3 pointer-events-none select-none font-mono-tech text-[9.5px] tracking-wider text-emerald-300/85">
+                <div class="bg-black/55 border border-emerald-500/25 rounded-md px-2 py-1 leading-snug">
+                  <span class="block text-[8px] text-emerald-400/55">STAGE</span>
+                  <span class="font-bold">TURNTABLE</span>
+                </div>
+                <div class="bg-black/55 border border-emerald-500/25 rounded-md px-2 py-1 leading-snug">
+                  <span class="block text-[8px] text-emerald-400/55">MODE</span>
+                  <span id="studio-hud-mode" class="font-bold">PASTRY</span>
+                </div>
+              </div>
+              <div class="hidden sm:flex flex-col gap-1.5 absolute top-1/2 -translate-y-1/2 right-3 text-right pointer-events-none select-none font-mono-tech text-[9.5px] tracking-wider text-emerald-300/85">
+                <div class="bg-black/55 border border-emerald-500/25 rounded-md px-2 py-1 leading-snug">
+                  <span class="block text-[8px] text-emerald-400/55">ANGLE</span>
+                  <span id="studio-hud-angle" class="font-bold">000°</span>
+                </div>
+                <div class="bg-black/55 border border-emerald-500/25 rounded-md px-2 py-1 leading-snug">
+                  <span class="block text-[8px] text-emerald-400/55">INPUT</span>
+                  <span class="font-bold">DRAG / CLICK</span>
+                </div>
+              </div>
               <span id="pastry-layer-readout" class="absolute bottom-2.5 left-3 text-[10px] font-mono-tech text-emerald-300/90 bg-black/50 px-2 py-0.5 rounded pointer-events-none select-none">Chocolate Sponge · Dark Ganache · Gold &amp; Cocoa Pearls</span>
+              <span class="hidden sm:inline-block absolute bottom-2.5 right-3 text-[9.5px] font-mono-tech text-emerald-400/80 bg-black/50 border border-emerald-500/25 px-2 py-0.5 rounded pointer-events-none select-none">3D WEBGL · THREE.JS</span>
               <canvas id="donut-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing touch-none" style="touch-action:none;"></canvas>
             </div>
 
@@ -1426,6 +1494,16 @@
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
+
+              <div class="pastry-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <i data-lucide="instagram" class="w-4 h-4 accent-text shrink-0"></i>
+                  <a href="https://www.instagram.com/nothings_____new/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium hover:underline truncate">@nothings_____new</a>
+                </div>
+                <button type="button" data-copy="https://www.instagram.com/nothings_____new/" class="copy-btn tactile-btn pastry-chip p-2 rounded-lg muted-copy hover:text-white" title="Copy Instagram">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1486,12 +1564,28 @@
   </main>
 
   <footer class="content-layer border-t py-8 backdrop-blur-md" style="border-color: var(--border-subtle); background: var(--tint-bg);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-tech muted-copy">
-      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>SYS: ONLINE · PANVEL_NODE · 2026</span></div>
-      <div class="flex items-center gap-4">
-        <a href="https://ashneon0067.github.io/lifevault/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LifeVault PWA</a>
-        <a href="https://www.linkedin.com/in/ashish-mhaskar-365221265/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
-        <a href="https://github.com/AshNeon0067" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-dashed" style="border-color: var(--border-subtle);">
+        <nav class="flex flex-wrap items-center gap-2 text-[11px] font-mono-tech" aria-label="Footer navigation">
+          <a href="#about" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Bakery</a>
+          <a href="#projects" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Menu</a>
+          <a href="#skills" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Pantry</a>
+          <a href="#education" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Ledger</a>
+          <a href="#playground" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Kitchen</a>
+          <a href="#contact" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Order</a>
+        </nav>
+        <div class="inline-flex items-center gap-2 text-[10px] font-mono-tech px-3 py-1 rounded-full pastry-chip">
+          <span class="accent-text">Built with</span>
+          <span class="muted-copy">HTML · Tailwind · Three.js</span>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-4 text-xs font-mono-tech muted-copy">
+        <div class="flex items-center gap-4">
+          <a href="https://ashneon0067.github.io/lifevault/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LifeVault PWA</a>
+          <a href="https://www.linkedin.com/in/ashish-mhaskar-365221265/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+          <a href="https://github.com/AshNeon0067" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+          <a href="https://www.instagram.com/nothings_____new/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -1944,6 +2038,46 @@
       });
     }
 
+    const PROJECT_PREVIEWS = {
+      realeats: `<div class="p-3.5 bg-black/35 flex items-center justify-between gap-3">
+        <div class="space-y-0.5 min-w-0"><div class="text-[9.5px] font-mono-tech uppercase accent-2-text">Full-Stack Food &amp; Reels</div><div class="text-xs font-bold truncate">Video Feed → Instant Checkout</div><div class="text-[10px] muted-copy truncate">Next.js · Cloudinary CDN · MongoDB</div></div>
+        <div class="flex gap-1 shrink-0"><span class="w-6 h-10 rounded-md glaze-bg opacity-90"></span><span class="w-6 h-10 rounded-md pastry-chip border border-white/15"></span><span class="w-6 h-10 rounded-md pastry-chip border border-white/15"></span></div>
+      </div>`,
+      mealmate: `<div class="p-3.5 bg-black/35 flex items-center justify-between gap-3">
+        <div class="space-y-0.5 min-w-0"><div class="text-[9.5px] font-mono-tech uppercase accent-2-text">Recipe CRUD &amp; Engine</div><div class="text-xs font-bold truncate">Smart Meal Suggestions</div><div class="text-[10px] muted-copy truncate">Java · JSP · MySQL Relational</div></div>
+        <div class="grid grid-cols-2 gap-1 text-[9px] font-mono-tech shrink-0"><span class="px-1.5 py-0.5 rounded pastry-chip">Create</span><span class="px-1.5 py-0.5 rounded pastry-chip">Filter</span><span class="px-1.5 py-0.5 rounded glaze-bg font-bold">Match</span><span class="px-1.5 py-0.5 rounded pastry-chip">Save</span></div>
+      </div>`,
+      "companies-ml": `<div class="p-3.5 bg-black/35 space-y-1.5">
+        <div class="flex items-center justify-between text-[9.5px] font-mono-tech"><span class="uppercase accent-2-text">Power BI &amp; Regression</span><span class="accent-text font-bold">R² = 0.78</span></div>
+        <div class="flex items-end gap-1.5 h-10 pt-0.5">
+          <div class="flex-1 rounded-t" style="height:42%;background:rgba(var(--accent-rgb),0.45)"></div>
+          <div class="flex-1 rounded-t" style="height:68%;background:rgba(var(--accent-rgb),0.65)"></div>
+          <div class="flex-1 rounded-t" style="height:56%;background:rgba(var(--accent2-rgb),0.6)"></div>
+          <div class="flex-1 rounded-t" style="height:88%;background:var(--accent)"></div>
+          <div class="flex-1 rounded-t" style="height:74%;background:var(--accent-2)"></div>
+          <div class="flex-1 rounded-t" style="height:96%;background:var(--accent)"></div>
+        </div>
+        <div class="flex justify-between text-[9.5px] muted-copy font-mono-tech"><span>2,001 Companies</span><span>Python · DAX</span></div>
+      </div>`,
+      "chroma-analyst": `<div class="p-3.5 bg-black/35 space-y-2">
+        <div class="flex items-center justify-between text-[9.5px] font-mono-tech"><span class="uppercase accent-2-text">OKLCH Spectrum</span><span class="accent-text">WCAG 2.1</span></div>
+        <div class="h-6 rounded-md overflow-hidden flex shadow-inner">
+          <div class="flex-1" style="background:#381d0d"></div>
+          <div class="flex-1" style="background:#8c5230"></div>
+          <div class="flex-1" style="background:#d48a5c"></div>
+          <div class="flex-1" style="background:#f59e0b"></div>
+          <div class="flex-1" style="background:#fde68a"></div>
+          <div class="flex-1" style="background:#9ee493"></div>
+          <div class="flex-1" style="background:#fb7185"></div>
+        </div>
+        <div class="text-[9.5px] muted-copy font-mono-tech truncate">K-Means++ Palette · CVD Split-View</div>
+      </div>`,
+      lifevault: `<div class="p-3.5 bg-black/35 flex items-center justify-between gap-3">
+        <div class="space-y-0.5 min-w-0"><div class="text-[9.5px] font-mono-tech uppercase accent-2-text">Single-File Offline OS</div><div class="text-xs font-bold truncate">415 KB · Zero Backend · PWA</div><div class="text-[10px] muted-copy truncate">30 Dark Themes · Service Worker</div></div>
+        <div class="px-2 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono-tech text-[9.5px] font-bold shrink-0">● OFFLINE OK</div>
+      </div>`
+    };
+
     function renderProjects() {
       const grid = document.getElementById("projects-grid");
       const q = searchQuery.toLowerCase();
@@ -1960,14 +2094,23 @@
       }
 
       grid.innerHTML = filtered.map((project) => {
+        const statusPill = project.liveUrl
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>LIVE</span>`
+          : (project.id === "companies-ml"
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold pastry-chip accent-text shrink-0">ML · BI</span>`
+              : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold pastry-chip accent-2-text shrink-0">FULL-STACK</span>`);
+        const previewBanner = PROJECT_PREVIEWS[project.id] || "";
         return `
-        <article class="pastry-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between h-full">
+        <article class="pastry-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between h-full transition-colors">
           <div>
             <div class="h-1.5 w-full glaze-bg"></div>
-            <div class="wafer-edge border-b" style="border-color: var(--border-subtle); background: var(--tint-bg);"></div>
+            <div class="border-b" style="border-color: var(--border-subtle);">
+              ${previewBanner}
+            </div>
             <div class="p-6 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-mono-tech accent-text uppercase tracking-widest">${project.course} · ${project.categoryLabel}</span>
+                <span class="text-[11px] font-mono-tech accent-text uppercase tracking-widest truncate">${project.course} · ${project.categoryLabel}</span>
+                ${statusPill}
               </div>
               <h3 class="text-xl font-bold font-display">${project.title}</h3>
               <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full pastry-chip text-[10px] font-mono-tech accent-2-text">
@@ -2018,41 +2161,121 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function getMatchingProjects(matchTerm) {
+      if (!matchTerm) return [];
+      const q = matchTerm.toLowerCase();
+      return PROJECTS.filter((p) =>
+        p.title.toLowerCase().includes(q) ||
+        p.summary.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    }
+
+    function getSkillStrength(category, matchCount) {
+      if (matchCount >= 2) return { pct: 90, label: "Core" };
+      if (matchCount === 1) return { pct: 76, label: "Strong" };
+      return { pct: category === "languages" ? 80 : 68, label: "Ready" };
+    }
+
+    function renderSkillStamp(skill, idx) {
+      const matches = getMatchingProjects(skill.matchTerm);
+      const strength = getSkillStrength(skill.category, matches.length);
+      const countBadge = matches.length > 0
+        ? `<span class="text-[9.5px] font-mono-tech px-1.5 py-0.5 rounded-md pastry-chip accent-text shrink-0">${matches.length} ${matches.length === 1 ? "course" : "courses"}</span>`
+        : `<span class="text-[9.5px] font-mono-tech px-1.5 py-0.5 rounded-md pastry-chip muted-copy shrink-0">${strength.label}</span>`;
+      const encodedName = skill.name.replace(/"/g, "&quot;");
+      const encodedMatch = (skill.matchTerm || "").replace(/"/g, "&quot;");
+      return `
+        <button type="button" data-skill-name="${encodedName}" data-skill-term="${encodedMatch}" class="skill-stamp pastry-card tactile-btn rounded-xl p-3.5 text-left w-full space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg pastry-chip flex items-center justify-center shrink-0">
+              <i data-lucide="${skill.icon}" class="w-4 h-4 ${idx % 2 === 0 ? "accent-text" : "accent-2-text"}"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-sm font-semibold truncate">${skill.name}</div>
+                ${countBadge}
+              </div>
+              <div class="text-[11px] muted-copy truncate">${skill.level}</div>
+            </div>
+          </div>
+          <div class="h-1 w-full rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full rounded-full glaze-bg transition-all duration-500" style="width:${strength.pct}%;"></div>
+          </div>
+        </button>`;
+    }
+
     function renderSkills() {
       const grid = document.getElementById("skills-grid");
-      const filtered = activeSkillCat === "all"
-        ? SKILLS
-        : SKILLS.filter((s) => s.category === activeSkillCat);
+      const pairText = document.getElementById("pantry-pairing-text");
+      const pairCount = document.getElementById("pantry-pairing-count");
 
-      grid.innerHTML = filtered.map((skill, idx) => `
-        <button type="button" class="skill-stamp pastry-card tactile-btn rounded-xl p-4 flex items-center gap-3.5 text-left w-full">
-          <div class="w-10 h-10 rounded-xl pastry-chip flex items-center justify-center shrink-0">
-            <i data-lucide="${skill.icon}" class="w-4 h-4 ${idx % 2 === 0 ? "accent-text" : "accent-2-text"}"></i>
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="text-sm font-semibold truncate">${skill.name}</div>
-            <div class="text-xs muted-copy truncate">${skill.level}</div>
-          </div>
-        </button>
-      `).join("");
+      const SHELVES = [
+        { id: "languages", label: "Languages", icon: "terminal" },
+        { id: "web", label: "Web & Databases", icon: "globe" },
+        { id: "data", label: "Data, ML & BI", icon: "bar-chart-2" },
+        { id: "tools", label: "Tools & Workflow", icon: "wrench" },
+      ];
 
-      grid.querySelectorAll(".skill-stamp").forEach((stamp, idx) => {
+      if (activeSkillCat === "all") {
+        grid.className = "grid grid-cols-1 lg:grid-cols-2 gap-5";
+        grid.innerHTML = SHELVES.map((shelf) => {
+          const items = SKILLS.filter((s) => s.category === shelf.id);
+          if (items.length === 0) return "";
+          return `
+            <div class="pastry-card rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border-subtle);">
+                <div class="flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest accent-text">
+                  <i data-lucide="${shelf.icon}" class="w-3.5 h-3.5"></i>
+                  <span>${shelf.label}</span>
+                </div>
+                <span class="text-[10px] font-mono-tech muted-copy">${items.length} items</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${items.map((sk, idx) => renderSkillStamp(sk, idx)).join("")}
+              </div>
+            </div>`;
+        }).join("");
+      } else {
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
+        const filtered = SKILLS.filter((s) => s.category === activeSkillCat);
+        grid.innerHTML = filtered.map((sk, idx) => renderSkillStamp(sk, idx)).join("");
+      }
+
+      grid.querySelectorAll(".skill-stamp").forEach((stamp) => {
+        const name = stamp.getAttribute("data-skill-name");
+        const term = stamp.getAttribute("data-skill-term");
+        const showPairing = () => {
+          const matches = getMatchingProjects(term);
+          if (pairText) {
+            if (matches.length > 0) {
+              pairText.innerHTML = `<span class="accent-text font-bold">${name}</span> → ${matches.map((m) => m.title).join(", ")}`;
+            } else {
+              pairText.innerHTML = `<span class="accent-text font-bold">${name}</span> → Core pantry tool used across builds`;
+            }
+          }
+          if (pairCount) {
+            pairCount.textContent = matches.length > 0 ? `${matches.length} ${matches.length === 1 ? "Match" : "Matches"}` : "Tooling";
+          }
+        };
+        stamp.addEventListener("mouseenter", showPairing);
+        stamp.addEventListener("focus", showPairing);
         stamp.addEventListener("click", () => {
           playDessertSound("cookie");
-          const skill = filtered[idx];
-          if (skill && skill.matchTerm) {
-            searchQuery = skill.matchTerm;
+          if (term) {
+            searchQuery = term;
             activeFilter = "all";
-            document.getElementById("project-search").value = skill.matchTerm;
+            const searchEl = document.getElementById("project-search");
+            if (searchEl) searchEl.value = term;
             document.querySelectorAll(".filter-btn").forEach((b) => {
-              const active = b.getAttribute("data-filter") === "all";
-              b.className = active
+              const isAll = b.getAttribute("data-filter") === "all";
+              b.className = isAll
                 ? "filter-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold"
                 : "filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white";
             });
             renderProjects();
-            document.getElementById("projects").scrollIntoView({ behavior: "smooth", block: "start" });
-            showToast(`Filtered Dessert Menu for ${skill.name}`);
+            const projSec = document.getElementById("projects");
+            if (projSec) projSec.scrollIntoView({ behavior: "smooth" });
           }
         });
       });
@@ -2066,49 +2289,10 @@
 
       document.getElementById("modal-category").textContent = `${project.course} · ${project.categoryLabel}`;
       document.getElementById("modal-title").textContent = project.title;
-      const previewMap = {
-        realeats: `<div class="p-4 bg-black/30 flex items-center justify-between gap-4">
-          <div class="space-y-1"><div class="text-[10px] font-mono-tech uppercase accent-2-text">Full-Stack Food &amp; Reels</div><div class="text-sm font-bold">Video Feed → Instant Checkout</div><div class="text-[11px] muted-copy">Next.js · Cloudinary CDN · MongoDB</div></div>
-          <div class="flex gap-1.5"><span class="w-8 h-12 rounded-lg glaze-bg opacity-90"></span><span class="w-8 h-12 rounded-lg pastry-chip border border-white/15"></span><span class="w-8 h-12 rounded-lg pastry-chip border border-white/15"></span></div>
-        </div>`,
-        mealmate: `<div class="p-4 bg-black/30 flex items-center justify-between gap-4">
-          <div class="space-y-1"><div class="text-[10px] font-mono-tech uppercase accent-2-text">Recipe CRUD &amp; Engine</div><div class="text-sm font-bold">Smart Meal Suggestions</div><div class="text-[11px] muted-copy">Java · JSP · MySQL Relational Schema</div></div>
-          <div class="grid grid-cols-2 gap-1.5 text-[10px] font-mono-tech"><span class="px-2 py-1 rounded pastry-chip">Create</span><span class="px-2 py-1 rounded pastry-chip">Filter</span><span class="px-2 py-1 rounded glaze-bg font-bold">Match</span><span class="px-2 py-1 rounded pastry-chip">Save</span></div>
-        </div>`,
-        "companies-ml": `<div class="p-4 bg-black/30 space-y-2.5">
-          <div class="flex items-center justify-between text-[10px] font-mono-tech"><span class="uppercase accent-2-text">Power BI &amp; Regression Snapshot</span><span class="accent-text font-bold">R² = 0.78 · 2,001 Enterprises</span></div>
-          <div class="flex items-end gap-2 h-14 pt-1">
-            <div class="flex-1 rounded-t" style="height:42%;background:rgba(var(--accent-rgb),0.45)"></div>
-            <div class="flex-1 rounded-t" style="height:68%;background:rgba(var(--accent-rgb),0.65)"></div>
-            <div class="flex-1 rounded-t" style="height:56%;background:rgba(var(--accent2-rgb),0.6)"></div>
-            <div class="flex-1 rounded-t" style="height:88%;background:var(--accent)"></div>
-            <div class="flex-1 rounded-t" style="height:74%;background:var(--accent-2)"></div>
-            <div class="flex-1 rounded-t" style="height:96%;background:var(--accent)"></div>
-          </div>
-          <div class="flex justify-between text-[10px] muted-copy font-mono-tech"><span>Python · Scikit-Learn</span><span>DAX · Custom Light BI Theme</span></div>
-        </div>`,
-        "chroma-analyst": `<div class="p-4 bg-black/30 space-y-2.5">
-          <div class="flex items-center justify-between text-[10px] font-mono-tech"><span class="uppercase accent-2-text">OKLCH Perceptual Spectrum</span><span class="accent-text">CIELAB · WCAG 2.1</span></div>
-          <div class="h-7 rounded-lg overflow-hidden flex shadow-inner">
-            <div class="flex-1" style="background:#381d0d"></div>
-            <div class="flex-1" style="background:#8c5230"></div>
-            <div class="flex-1" style="background:#d48a5c"></div>
-            <div class="flex-1" style="background:#f59e0b"></div>
-            <div class="flex-1" style="background:#fde68a"></div>
-            <div class="flex-1" style="background:#9ee493"></div>
-            <div class="flex-1" style="background:#fb7185"></div>
-          </div>
-          <div class="text-[11px] muted-copy font-mono-tech">K-Means++ Palette Extraction · CVD Split-View · Wardrobe Matcher</div>
-        </div>`,
-        lifevault: `<div class="p-4 bg-black/30 flex items-center justify-between gap-4">
-          <div class="space-y-1"><div class="text-[10px] font-mono-tech uppercase accent-2-text">Single-File Offline OS</div><div class="text-sm font-bold">415 KB · Zero Backend · Android PWA</div><div class="text-[11px] muted-copy">30 Dark Themes · Service Worker · localStorage</div></div>
-          <div class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono-tech text-[10px] font-bold shrink-0">● OFFLINE OK</div>
-        </div>`
-      };
       const prevEl = document.getElementById("modal-preview");
       if (prevEl) {
-        prevEl.innerHTML = previewMap[project.id] || "";
-        prevEl.classList.toggle("hidden", !previewMap[project.id]);
+        prevEl.innerHTML = PROJECT_PREVIEWS[project.id] || "";
+        prevEl.classList.toggle("hidden", !PROJECT_PREVIEWS[project.id]);
       }
       document.getElementById("modal-desc").textContent = project.description;
       document.getElementById("modal-highlights").innerHTML = project.highlights
@@ -3048,7 +3232,8 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(40, 1.5, 0.1, 100);
-        camera.position.z = 3.95;
+        camera.position.set(0, 0.12, 3.72);
+        camera.lookAt(0, -0.18, 0);
 
         const ambient = new THREE.AmbientLight(0xffffff, 0.9);
         const dirLight = new THREE.DirectionalLight(0xfff5e6, 1.25);
@@ -3062,6 +3247,68 @@
         gridHelper.material.opacity = 0.55;
         gridHelper.material.transparent = true;
         scene.add(gridHelper);
+
+        // ── Option 1: Orbiting Scanner Rings & Glowing Nodes ──
+        const ringsGroup = new THREE.Group();
+        const scanRing1 = new THREE.Mesh(
+          new THREE.TorusGeometry(1.75, 0.008, 8, 96),
+          new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.34 })
+        );
+        scanRing1.rotation.x = Math.PI * 0.42;
+        scanRing1.rotation.y = 0.22;
+        const scanRing2 = new THREE.Mesh(
+          new THREE.TorusGeometry(2.05, 0.006, 8, 96, Math.PI * 1.35),
+          new THREE.MeshBasicMaterial({ color: 0x6ee7b7, transparent: true, opacity: 0.2 })
+        );
+        scanRing2.rotation.x = -Math.PI * 0.35;
+        scanRing2.rotation.z = 0.35;
+        const orbNodeGeo = new THREE.SphereGeometry(0.032, 10, 10);
+        const orbNodeMat = new THREE.MeshBasicMaterial({ color: 0x6ee7b7 });
+        [0, 2.09, 4.18].forEach((ang) => {
+          const n = new THREE.Mesh(orbNodeGeo, orbNodeMat);
+          n.position.set(Math.cos(ang) * 1.75, Math.sin(ang) * 1.75, 0);
+          scanRing1.add(n);
+        });
+        ringsGroup.add(scanRing1, scanRing2);
+        scene.add(ringsGroup);
+
+        // ── Option 2: Glowing Turntable Pedestal ──
+        const pedGroup = new THREE.Group();
+        pedGroup.position.y = -1.16;
+        const pedDisc = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.32, 1.44, 0.09, 48),
+          new THREE.MeshStandardMaterial({ color: 0x052818, roughness: 0.38, metalness: 0.42, transparent: true, opacity: 0.88 })
+        );
+        const pedRim = new THREE.Mesh(
+          new THREE.TorusGeometry(1.42, 0.015, 10, 72),
+          new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.68 })
+        );
+        pedRim.rotation.x = Math.PI / 2;
+        pedRim.position.y = 0.045;
+        const pedOuterTick = new THREE.Mesh(
+          new THREE.TorusGeometry(1.62, 0.006, 6, 48),
+          new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.34, wireframe: true })
+        );
+        pedOuterTick.rotation.x = Math.PI / 2;
+        pedOuterTick.position.y = -0.02;
+        pedGroup.add(pedDisc, pedRim, pedOuterTick);
+        scene.add(pedGroup);
+
+        // ── Option 3: Floating 3D Ambient Particles ──
+        const studioPCount = 90;
+        const studioPPos = new Float32Array(studioPCount * 3);
+        for (let i = 0; i < studioPCount; i++) {
+          studioPPos[i * 3] = (Math.random() - 0.5) * 7.2;
+          studioPPos[i * 3 + 1] = Math.random() * 3.4 - 1.5;
+          studioPPos[i * 3 + 2] = (Math.random() - 0.5) * 4.5;
+        }
+        const studioPGeo = new THREE.BufferGeometry();
+        studioPGeo.setAttribute("position", new THREE.BufferAttribute(studioPPos, 3));
+        const studioParticles = new THREE.Points(
+          studioPGeo,
+          new THREE.PointsMaterial({ color: 0x6ee7b7, size: 0.036, transparent: true, opacity: 0.62 })
+        );
+        scene.add(studioParticles);
 
         const group = new THREE.Group();
         const doughMat = new THREE.MeshStandardMaterial({ color: 0xd99b52, roughness: 0.68 });
@@ -3251,16 +3498,18 @@
             bevelEnabled: true,
             bevelThickness: bevel,
             bevelSize: bevel,
-            bevelSegments: 2
+            bevelSegments: 4,
+            curveSegments: 48
           });
           geo.rotateX(-Math.PI / 2);
           geo.translate(0, yOffset, 0);
+          geo.computeVertexNormals();
           return new THREE.Mesh(geo, mat);
         }
 
         const spongeMat = new THREE.MeshStandardMaterial({ color: 0x6b3e26, roughness: 0.78 });
         const fillingMat = new THREE.MeshStandardMaterial({ color: 0x2b120a, roughness: 0.42 });
-        const pastryGlazeMat = new THREE.MeshStandardMaterial({ color: 0x4a251d, roughness: 0.18, metalness: 0.08 });
+        const pastryGlazeMat = new THREE.MeshStandardMaterial({ color: 0x4a251d, roughness: 0.25, metalness: 0.06 });
         const rosetteMat = new THREE.MeshStandardMaterial({ color: 0xd6a374, roughness: 0.48 });
         const berryMat = new THREE.MeshStandardMaterial({ color: 0x9f1239, roughness: 0.2, metalness: 0.08 });
         const stemMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.55 });
@@ -3277,7 +3526,7 @@
           new THREE.Vector2(0, 1.32),
           new THREE.Vector2(0.885, 0.94)
         );
-        const backOuter = backCurve.getPoints(28);
+        const backOuter = backCurve.getPoints(72);
         const backWallShape = new THREE.Shape();
         backWallShape.moveTo(backOuter[0].x, backOuter[0].y);
         for (let i = 1; i < backOuter.length; i++) {
@@ -3293,10 +3542,12 @@
           bevelEnabled: true,
           bevelThickness: 0.02,
           bevelSize: 0.02,
-          bevelSegments: 2
+          bevelSegments: 4,
+          curveSegments: 64
         });
         backWallGeo.rotateX(-Math.PI / 2);
         backWallGeo.translate(0, -0.58, 0);
+        backWallGeo.computeVertexNormals();
         const frostingWall = new THREE.Mesh(backWallGeo, pastryGlazeMat);
         pastryGroup.add(frostingWall);
 
@@ -3942,17 +4193,25 @@
         const puddingBodyMat = new THREE.MeshStandardMaterial({ color: 0xf5d08a, roughness: 0.24, metalness: 0.04 });
         const puddingTopMat = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: 0.12, metalness: 0.20 });
         const puddingPlateMat = new THREE.MeshStandardMaterial({ color: 0xfaf6f0, roughness: 0.28, metalness: 0.08 });
+        // Pivot at pudding base (y = -0.32) so only custard & toppings jiggle while plate stays still
+        const puddingJiggleGroup = new THREE.Group();
+        puddingJiggleGroup.position.y = -0.32;
+        const puddingJiggleOffset = new THREE.Group();
+        puddingJiggleOffset.position.y = 0.32;
+        puddingJiggleGroup.add(puddingJiggleOffset);
+        puddingGroup.add(puddingJiggleGroup);
+
         // Custard body: top r = 0.66 at y = 0.40, bottom r = 0.92 at y = -0.32
         const puddingBody = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.92, 0.72, 40), puddingBodyMat);
         puddingBody.position.y = 0.04;
-        puddingGroup.add(puddingBody);
+        puddingJiggleOffset.add(puddingBody);
         const puddingTopCap = new THREE.Mesh(new THREE.CylinderGeometry(0.668, 0.68, 0.11, 40), puddingTopMat);
         puddingTopCap.position.y = 0.405;
-        puddingGroup.add(puddingTopCap);
+        puddingJiggleOffset.add(puddingTopCap);
         const puddingTopDome = new THREE.Mesh(new THREE.SphereGeometry(0.668, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), puddingTopMat);
         puddingTopDome.scale.set(1, 0.16, 1);
         puddingTopDome.position.y = 0.455;
-        puddingGroup.add(puddingTopDome);
+        puddingJiggleOffset.add(puddingTopDome);
 
         // Helper for exact radius along the sloped custard wall at height y
         function puddingRadiusAt(y) {
@@ -3972,7 +4231,7 @@
 
         // Per-flavor topping group (Matcha powder, Choco chips, 3D Raspberries)
         const puddingToppingGroup = new THREE.Group();
-        puddingGroup.add(puddingToppingGroup);
+        puddingJiggleOffset.add(puddingToppingGroup);
         let puddingToppingMats = [];
         function trackPuddingMat(m) {
           m.wireframe = isWireframe;
@@ -4307,15 +4566,35 @@
             spinBoost *= 0.96;
           }
           if (puddingGroup.visible) {
+            puddingGroup.scale.setScalar(0.92);
             if (jiggleEnergy > 0.01) {
               const t = performance.now() * 0.022;
               const s = Math.sin(t) * jiggleEnergy * 0.11;
-              puddingGroup.scale.set(0.92 + s, 0.92 - s * 1.15, 0.92 + s);
+              puddingJiggleGroup.scale.set(1 + s, 1 - s * 1.15, 1 + s);
               jiggleEnergy *= 0.955;
             } else {
-              puddingGroup.scale.setScalar(0.92);
+              puddingJiggleGroup.scale.set(1, 1, 1);
             }
           }
+          // Animate orbiting scanner rings, turntable tick ring & floating 3D particles
+          scanRing1.rotation.z += 0.0038;
+          scanRing2.rotation.y -= 0.003;
+          pedOuterTick.rotation.z -= 0.004;
+          const pArr = studioPGeo.attributes.position.array;
+          for (let i = 1; i < pArr.length; i += 3) {
+            pArr[i] += 0.0032;
+            if (pArr[i] > 1.95) pArr[i] = -1.5;
+          }
+          studioPGeo.attributes.position.needsUpdate = true;
+
+          const hudModeEl = document.getElementById("studio-hud-mode");
+          if (hudModeEl) hudModeEl.textContent = activeModel.toUpperCase();
+          const hudAngleEl = document.getElementById("studio-hud-angle");
+          if (hudAngleEl) {
+            const deg = ((Math.round((getActiveGroup().rotation.y * 180) / Math.PI) % 360) + 360) % 360;
+            hudAngleEl.textContent = String(deg).padStart(3, "0") + "°";
+          }
+
           renderer.render(scene, camera);
           requestAnimationFrame(animateDonut);
         }
@@ -4324,6 +4603,145 @@
 
       if (window.lucide) lucide.createIcons();
     });
+  
+    // ── Bi-Directional Background Code & Number Rain (Richer, Theme-Synced) ──
+    (function initCodeRainBg() {
+      const canvas = document.getElementById("code-rain-bg");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const GLYPHS = "01010123456789ABCDEF{}[]()<>/=+-*;$#λ%";
+      const FONT_SIZE = 13;
+      const COL_STEP = 22;
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let width = 0;
+      let height = 0;
+      let columns = [];
+      let accentRgb = "214, 158, 108";
+      let accent2Rgb = "168, 108, 72";
+      let frameCount = 0;
+
+      function readThemeColors() {
+        const cs = getComputedStyle(document.documentElement);
+        const a1 = cs.getPropertyValue("--accent-rgb").trim();
+        const a2 = cs.getPropertyValue("--accent2-rgb").trim();
+        if (a1) accentRgb = a1;
+        if (a2) accent2Rgb = a2;
+      }
+
+      function buildColumns() {
+        const count = Math.max(10, Math.ceil(width / COL_STEP) + 1);
+        columns = [];
+        for (let i = 0; i < count; i++) {
+          const dir = i % 2 === 0 ? 1 : -1;
+          const length = 9 + Math.floor(Math.random() * 10);
+          const chars = [];
+          for (let k = 0; k < length; k++) {
+            chars.push(GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
+          }
+          columns.push({
+            x: i * COL_STEP + COL_STEP * 0.5,
+            y: Math.random() * (height + 400) - 200,
+            dir,
+            speed: 0.65 + Math.random() * 0.95,
+            length,
+            chars,
+            useAlt: i % 3 === 0,
+            alphaScale: 0.78 + Math.random() * 0.35,
+          });
+        }
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.font = `500 ${FONT_SIZE}px "JetBrains Mono", ui-monospace, monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        readThemeColors();
+        buildColumns();
+      }
+
+      function drawFrame(step) {
+        if (frameCount % 30 === 0) readThemeColors();
+        frameCount++;
+
+        ctx.clearRect(0, 0, width, height);
+        const lineH = FONT_SIZE + 5;
+
+        for (let i = 0; i < columns.length; i++) {
+          const col = columns[i];
+          if (step) {
+            col.y += col.dir * col.speed;
+            const span = col.length * lineH + 40;
+            if (col.dir === 1 && col.y - span > height) {
+              col.y = -20;
+            } else if (col.dir === -1 && col.y + span < 0) {
+              col.y = height + 20;
+            }
+            if (Math.random() < 0.03) {
+              const rIdx = Math.floor(Math.random() * col.chars.length);
+              col.chars[rIdx] = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            }
+          }
+
+          const rgb = col.useAlt ? accent2Rgb : accentRgb;
+          for (let k = 0; k < col.chars.length; k++) {
+            const cy = col.y - col.dir * k * lineH;
+            if (cy < -20 || cy > height + 20) continue;
+            const fade = 1 - k / col.chars.length;
+            const isHead = k === 0;
+            const alpha = (isHead ? 0.44 : 0.05 + fade * 0.19) * col.alphaScale;
+
+            if (isHead) {
+              ctx.shadowColor = `rgba(${accentRgb}, 0.5)`;
+              ctx.shadowBlur = 6;
+            } else {
+              ctx.shadowBlur = 0;
+            }
+
+            ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+            ctx.fillText(col.chars[k], col.x, cy);
+          }
+        }
+        ctx.shadowBlur = 0;
+      }
+
+      resize();
+      drawFrame(false);
+      window.addEventListener("resize", resize);
+
+      if (!prefersReduced) {
+        function tick() {
+          drawFrame(true);
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    })();
+  
+    // ── Live IST Clock in Contact + bakery.sh Quick-Command Chips ──
+    (function initFinalPolishes() {
+      document.querySelectorAll(".term-quick-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cmd = btn.getAttribute("data-term-cmd");
+          const input = document.getElementById("term-input");
+          const form = document.getElementById("term-form");
+          if (input && form && cmd) {
+            input.value = cmd;
+            form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
