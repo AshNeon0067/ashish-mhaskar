@@ -8,11 +8,12 @@
   <meta property="og:title" content="Ashish Mhaskar — Dessert + Tech Portfolio" />
   <meta property="og:description" content="Explore LifeVault, RealEats, MealMate, and Largest Companies Analysis, ML &amp; BI in an interactive patisserie studio." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="og-preview.png" />
+  <meta property="og:url" content="https://ashneon0067.github.io/ashish-mhaskar/" />
+  <meta property="og:image" content="https://ashneon0067.github.io/ashish-mhaskar/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ashish Mhaskar — Dessert + Tech Portfolio" />
   <meta name="twitter:description" content="Explore LifeVault, RealEats, MealMate, and Largest Companies Analysis, ML &amp; BI in an interactive patisserie studio." />
-  <meta name="twitter:image" content="og-preview.png" />
+  <meta name="twitter:image" content="https://ashneon0067.github.io/ashish-mhaskar/og-preview.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140a0e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%F0%9F%8D%B0%3C/text%3E%3C/svg%3E" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -1734,8 +1735,8 @@
     }
 
     // Patisserie-themed Web Audio synth
-    function playDessertSound(kind = "bell", force = false) {
-      if (!soundEnabled && !force) return;
+    function playDessertSound(kind = "bell") {
+      if (!soundEnabled) return;
       try {
         const ctx = getAudioCtx();
         if (!ctx) return;
@@ -1844,17 +1845,11 @@
       };
     }
 
-    const LIGHT_THEMES = new Set([]);
     const DARK_THEMES = new Set(["tiramisu", "ganache", "matcha", "caramel", "berry", "tech", "velvet"]);
 
     function applyTheme(theme) {
       if (!DARK_THEMES.has(theme)) theme = "tiramisu";
       document.documentElement.setAttribute("data-theme", theme);
-      if (LIGHT_THEMES.has(theme)) {
-        document.documentElement.setAttribute("data-mode", "light");
-      } else {
-        document.documentElement.removeAttribute("data-mode");
-      }
 
       document.querySelectorAll(".theme-pill").forEach((btn) => {
         const isSelected = btn.getAttribute("data-theme-btn") === theme;
@@ -1949,30 +1944,8 @@
       });
     }
 
-    function getSweetVotes() {
-      try {
-        return JSON.parse(localStorage.getItem("ashish_dessert_votes") || "{}");
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function voteProject(id) {
-      const votes = getSweetVotes();
-      votes[id] = (votes[id] || 0) + 1;
-      try {
-        localStorage.setItem("ashish_dessert_votes", JSON.stringify(votes));
-      } catch (e) {}
-      playDessertSound("candy", true);
-      if (window.confetti) {
-        confetti({ particleCount: 16, spread: 45, origin: { y: 0.6 } });
-      }
-      renderProjects();
-    }
-
     function renderProjects() {
       const grid = document.getElementById("projects-grid");
-      const votes = getSweetVotes();
       const q = searchQuery.toLowerCase();
 
       const filtered = PROJECTS.filter((p) => {
@@ -1987,7 +1960,6 @@
       }
 
       grid.innerHTML = filtered.map((project) => {
-        const voteCount = votes[project.id] || 0;
         return `
         <article class="pastry-card tilt-card rounded-2xl overflow-hidden flex flex-col justify-between h-full">
           <div>
@@ -1996,10 +1968,6 @@
             <div class="p-6 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-mono-tech accent-text uppercase tracking-widest">${project.course} · ${project.categoryLabel}</span>
-                <button type="button" data-vote-project="${project.id}" class="tactile-btn pastry-chip px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech inline-flex items-center gap-1 hover:border-white/40" title="Give a sweet heart">
-                  <span class="accent-text">♥</span>
-                  <span>${voteCount}</span>
-                </button>
               </div>
               <h3 class="text-xl font-bold font-display">${project.title}</h3>
               <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full pastry-chip text-[10px] font-mono-tech accent-2-text">
@@ -2046,10 +2014,6 @@
         });
       });
 
-      grid.querySelectorAll("[data-vote-project]").forEach((btn) => {
-        btn.addEventListener("click", () => voteProject(btn.getAttribute("data-vote-project")));
-      });
-
       attachTiltListeners();
       if (window.lucide) lucide.createIcons();
     }
@@ -2074,7 +2038,7 @@
 
       grid.querySelectorAll(".skill-stamp").forEach((stamp, idx) => {
         stamp.addEventListener("click", () => {
-          playDessertSound("cookie", true);
+          playDessertSound("cookie");
           const skill = filtered[idx];
           if (skill && skill.matchTerm) {
             searchQuery = skill.matchTerm;
@@ -2326,7 +2290,7 @@
           poppedCount += 1;
           if (poppedEl) poppedEl.textContent = poppedCount;
           try { localStorage.setItem("ashish_treats_popped", String(poppedCount)); } catch (err) {}
-          playDessertSound("cookie", true);
+          playDessertSound("cookie");
         } else {
           playDessertSound("candy");
         }
@@ -2334,7 +2298,7 @@
       });
 
       document.getElementById("burst-sprinkles-btn").addEventListener("click", () => {
-        playDessertSound("berry", true);
+        playDessertSound("berry");
         sprinkleBurstFn();
         showToast("Cookies, candies, jelly & berries tossed!");
       });
@@ -2345,7 +2309,7 @@
           gravityMode = !gravityMode;
           gravBtn.classList.toggle("glaze-bg", gravityMode);
           document.getElementById("gravity-label").textContent = gravityMode ? "Rain: ON" : "Sugar Rain";
-          playDessertSound(gravityMode ? "jelly" : "candy", true);
+          playDessertSound(gravityMode ? "jelly" : "candy");
           showToast(gravityMode ? "Gravity Sugar Rain enabled!" : "Weightless patisserie mode restored");
         });
       }
@@ -2355,8 +2319,7 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
-        const isLight = document.documentElement.getAttribute("data-mode") === "light";
-        ctx.globalAlpha = (isLight ? 0.56 : 0.74) + pulseBoost * 0.22;
+        ctx.globalAlpha = 0.74 + pulseBoost * 0.22;
 
         if (p.kind === "sprinkle") {
           ctx.fillStyle = `rgb(${rgb})`;
@@ -2668,7 +2631,7 @@
           window.dispatchEvent(new CustomEvent("patisserie:rainbow"));
           if (sprinkleBurstFn) sprinkleBurstFn();
           if (window.confetti) confetti({ particleCount: 70, spread: 90, origin: { y: 0.6 } });
-          playDessertSound("berry", true);
+          playDessertSound("berry");
           appendLine(raw, "Secret unlocked! 5-Layer Rainbow Cake revealed in the 3D Dessert Studio!");
         } else if (cmd.startsWith("flavor ")) {
           const f = cmd.split(" ")[1];
@@ -2839,7 +2802,7 @@
         const icon = document.getElementById("sound-icon");
         icon.setAttribute("data-lucide", soundEnabled ? "volume-2" : "volume-x");
         if (window.lucide) lucide.createIcons();
-        if (soundEnabled) playDessertSound("berry", true);
+        if (soundEnabled) playDessertSound("berry");
       });
 
       document.querySelectorAll(".synth-pad").forEach((pad) => {
@@ -2847,7 +2810,7 @@
           const mode = pad.getAttribute("data-synth");
           const status = document.getElementById("synth-status");
           animateEq();
-          playDessertSound(mode, true);
+          playDessertSound(mode);
           if (mode === "cookie") status.textContent = "COOKIE CRUNCH";
           else if (mode === "jelly") status.textContent = "JELLY BOING";
           else if (mode === "berry") status.textContent = "BERRY BELL";
@@ -2972,7 +2935,7 @@
 
       document.getElementById("contact-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        playDessertSound("berry", true);
+        playDessertSound("berry");
         const name = document.getElementById("sender-name").value.trim();
         const email = document.getElementById("sender-email").value.trim();
         const topic = document.getElementById("sender-topic").value;
@@ -3045,7 +3008,7 @@
       // Patisserie Tasting Receipt Modal
       const receiptModal = document.getElementById("receipt-modal");
       document.getElementById("open-receipt-btn").addEventListener("click", () => {
-        playDessertSound("berry", true);
+        playDessertSound("berry");
         receiptModal.classList.remove("hidden");
       });
       document.getElementById("close-receipt-btn").addEventListener("click", () => receiptModal.classList.add("hidden"));
@@ -3974,44 +3937,146 @@
         buildCookieVariety("chocochip");
         let activeCookieKey = "chocochip";
 
-        // ---- 4th 3D Dessert: Jiggly Caramel Flan / Pudding ----
+        // ---- 4th 3D Dessert: Jiggly Caramel Flan / Pudding with Natural Syrup Drizzle & Flavor Toppings ----
         const puddingGroup = new THREE.Group();
         const puddingBodyMat = new THREE.MeshStandardMaterial({ color: 0xf5d08a, roughness: 0.24, metalness: 0.04 });
-        const puddingTopMat = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: 0.14, metalness: 0.18 });
+        const puddingTopMat = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: 0.12, metalness: 0.20 });
         const puddingPlateMat = new THREE.MeshStandardMaterial({ color: 0xfaf6f0, roughness: 0.28, metalness: 0.08 });
-        const puddingBody = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.92, 0.72, 36), puddingBodyMat);
+        // Custard body: top r = 0.66 at y = 0.40, bottom r = 0.92 at y = -0.32
+        const puddingBody = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.92, 0.72, 40), puddingBodyMat);
         puddingBody.position.y = 0.04;
         puddingGroup.add(puddingBody);
-        const puddingTopCap = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.675, 0.16, 36), puddingTopMat);
-        puddingTopCap.position.y = 0.41;
+        const puddingTopCap = new THREE.Mesh(new THREE.CylinderGeometry(0.668, 0.68, 0.11, 40), puddingTopMat);
+        puddingTopCap.position.y = 0.405;
         puddingGroup.add(puddingTopCap);
-        const puddingTopDome = new THREE.Mesh(new THREE.SphereGeometry(0.66, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), puddingTopMat);
-        puddingTopDome.scale.set(1, 0.18, 1);
-        puddingTopDome.position.y = 0.48;
+        const puddingTopDome = new THREE.Mesh(new THREE.SphereGeometry(0.668, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), puddingTopMat);
+        puddingTopDome.scale.set(1, 0.16, 1);
+        puddingTopDome.position.y = 0.455;
         puddingGroup.add(puddingTopDome);
-        // Glossy caramel drip beads hanging cleanly around the rim
-        const dripGeo = new THREE.SphereGeometry(0.068, 10, 10);
-        for (let i = 0; i < 8; i++) {
-          const ang = (i / 8) * Math.PI * 2;
-          const drip = new THREE.Mesh(dripGeo, puddingTopMat);
-          drip.scale.set(0.95, 1.4 + (i % 3) * 0.45, 0.85);
-          drip.position.set(Math.cos(ang) * 0.665, 0.30 - (i % 3) * 0.04, Math.sin(ang) * 0.665);
-          puddingGroup.add(drip);
+
+        // Helper for exact radius along the sloped custard wall at height y
+        function puddingRadiusAt(y) {
+          const t = Math.max(0, Math.min(1, (0.40 - y) / 0.72));
+          return 0.66 + t * (0.92 - 0.66);
         }
+
+        // Subtle pooled syrup ring around the base on the porcelain plate
+        const puddle = new THREE.Mesh(new THREE.CylinderGeometry(1.01, 1.02, 0.022, 40), puddingTopMat);
+        puddle.position.y = -0.305;
+        puddingGroup.add(puddle);
+
         // Minimalist porcelain saucer
         const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 0.88, 0.1, 40), puddingPlateMat);
         plate.position.y = -0.36;
         puddingGroup.add(plate);
+
+        // Per-flavor topping group (Matcha powder, Choco chips, 3D Raspberries)
+        const puddingToppingGroup = new THREE.Group();
+        puddingGroup.add(puddingToppingGroup);
+        let puddingToppingMats = [];
+        function trackPuddingMat(m) {
+          m.wireframe = isWireframe;
+          puddingToppingMats.push(m);
+          return m;
+        }
+        function clearPuddingToppings() {
+          while (puddingToppingGroup.children.length > 0) {
+            const c = puddingToppingGroup.children.pop();
+            if (c.geometry) c.geometry.dispose();
+          }
+          puddingToppingMats.forEach((m) => m.dispose());
+          puddingToppingMats = [];
+        }
+        function puddingTopY(r) {
+          const norm = Math.min(1, r / 0.668);
+          return 0.455 + Math.sqrt(Math.max(0, 1 - norm * norm)) * 0.668 * 0.16;
+        }
+        function makeRaspberry() {
+          const rb = new THREE.Group();
+          const rMat = trackPuddingMat(new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.28, metalness: 0.06 }));
+          const drupeGeo = new THREE.SphereGeometry(0.044, 8, 8);
+          // Ring of lower drupelets + mid ring + tip drupelet for real raspberry silhouette
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2;
+            const d = new THREE.Mesh(drupeGeo, rMat);
+            d.position.set(Math.cos(a) * 0.052, 0.042, Math.sin(a) * 0.052);
+            rb.add(d);
+          }
+          for (let i = 0; i < 5; i++) {
+            const a = (i / 5) * Math.PI * 2 + 0.3;
+            const d = new THREE.Mesh(drupeGeo, rMat);
+            d.position.set(Math.cos(a) * 0.036, 0.095, Math.sin(a) * 0.036);
+            rb.add(d);
+          }
+          const topD = new THREE.Mesh(drupeGeo, rMat);
+          topD.position.set(0, 0.135, 0);
+          rb.add(topD);
+          return rb;
+        }
+        function buildPuddingToppings(key) {
+          clearPuddingToppings();
+          if (key === "matcha") {
+            // Fine velvety matcha tea powder dusting scattered across the top
+            const dustMat = trackPuddingMat(new THREE.MeshStandardMaterial({ color: 0x3f6212, roughness: 0.96 }));
+            const dustLightMat = trackPuddingMat(new THREE.MeshStandardMaterial({ color: 0x65a30d, roughness: 0.94 }));
+            const g = new THREE.SphereGeometry(0.022, 6, 6);
+            for (let i = 0; i < 38; i++) {
+              const r = Math.sqrt((i + 0.4) / 38) * 0.56;
+              const ang = i * 2.39996;
+              const x = Math.cos(ang) * r, z = Math.sin(ang) * r;
+              const speck = new THREE.Mesh(g, i % 3 === 0 ? dustLightMat : dustMat);
+              speck.scale.set(1.25, 0.35, 1.15);
+              speck.position.set(x, puddingTopY(r) + 0.008, z);
+              puddingToppingGroup.add(speck);
+            }
+          } else if (key === "choco") {
+            // Glossy dark & milk mini chocolate chips scattered on top
+            const darkMat = trackPuddingMat(new THREE.MeshStandardMaterial({ color: 0x1c0d07, roughness: 0.28, metalness: 0.12 }));
+            const milkMat = trackPuddingMat(new THREE.MeshStandardMaterial({ color: 0x7c4a2d, roughness: 0.32, metalness: 0.08 }));
+            const chipGeo = new THREE.SphereGeometry(0.058, 10, 8);
+            const spots = [
+              [0, 0], [-0.22, -0.14], [0.24, -0.10], [-0.12, 0.22], [0.16, 0.24],
+              [-0.38, 0.08], [0.36, 0.14], [0.04, -0.34], [-0.28, -0.32], [0.30, -0.28], [0.02, 0.42]
+            ];
+            spots.forEach(([x, z], i) => {
+              const r = Math.hypot(x, z);
+              const chip = new THREE.Mesh(chipGeo, i % 3 === 0 ? milkMat : darkMat);
+              chip.scale.set(1.1, 0.72, 0.95);
+              chip.position.set(x, puddingTopY(r) + 0.015, z);
+              chip.rotation.y = i * 0.9;
+              puddingToppingGroup.add(chip);
+            });
+          } else if (key === "berry") {
+            // 3 plump clustered 3D raspberries + small green mint leaves
+            [[-0.10, -0.05, 0.18], [0.12, -0.04, -0.22], [0.01, 0.12, 0.08]].forEach(([x, z, tilt]) => {
+              const rb = makeRaspberry();
+              const r = Math.hypot(x, z);
+              rb.position.set(x, puddingTopY(r) - 0.01, z);
+              rb.rotation.set(tilt, x * 4, -tilt * 0.6);
+              puddingToppingGroup.add(rb);
+            });
+            const leafMat = trackPuddingMat(new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.42, side: THREE.DoubleSide }));
+            const leafGeo = new THREE.SphereGeometry(0.095, 10, 8);
+            [[-0.22, 0.10, 0.6], [0.22, 0.08, -0.7]].forEach(([x, z, ry]) => {
+              const lf = new THREE.Mesh(leafGeo, leafMat);
+              lf.scale.set(1.4, 0.18, 0.72);
+              lf.position.set(x, puddingTopY(Math.hypot(x, z)) + 0.02, z);
+              lf.rotation.set(0.2, ry, 0.18);
+              puddingToppingGroup.add(lf);
+            });
+          }
+        }
+
         puddingGroup.scale.setScalar(0.92);
-        puddingGroup.rotation.x = 0.24;
+        puddingGroup.rotation.x = 0.26;
         puddingGroup.visible = false;
         scene.add(puddingGroup);
 
         const PUDDING_FLAVORS = {
           caramel: { label: "Caramel Custard Flan · Click to Jiggle!", body: "#f5d08a", glaze: "#7c2d12" },
-          matcha: { label: "Matcha Custard · Dark Kuromitsu Glaze", body: "#86efac", glaze: "#365314" },
-          choco: { label: "Belgian Choco Pudding · Espresso Ganache", body: "#6b3c1f", glaze: "#2b120a" },
-          berry: { label: "Berry Panna Cotta · Raspberry Coulis", body: "#ffe4e6", glaze: "#be123c" }
+          matcha: { label: "Matcha Custard · Kuromitsu Glaze & Matcha Powder", body: "#86efac", glaze: "#365314" },
+          choco: { label: "Belgian Choco Pudding · Ganache & Choco Chips", body: "#6b3c1f", glaze: "#2b120a" },
+          berry: { label: "Berry Panna Cotta · Coulis & Fresh Raspberries", body: "#ffe4e6", glaze: "#be123c" }
         };
         let activePuddingKey = "caramel";
         let jiggleEnergy = 0;
@@ -4022,6 +4087,7 @@
           const f = PUDDING_FLAVORS[key] || PUDDING_FLAVORS.caramel;
           puddingBodyMat.color.set(f.body);
           puddingTopMat.color.set(f.glaze);
+          buildPuddingToppings(key);
           jiggleEnergy = 1.0;
           if (readoutEl && activeModel === "pudding") readoutEl.textContent = f.label;
         }
@@ -4030,13 +4096,13 @@
             applyPuddingFlavor(ps.getAttribute("data-pudding"));
             document.querySelectorAll(".pudding-swatch").forEach((el) => el.classList.remove("ring-1", "ring-white/60"));
             ps.classList.add("ring-1", "ring-white/60");
-            playDessertSound("jelly", true);
+            playDessertSound("jelly");
           });
         });
         donutCanvas.addEventListener("click", () => {
           if (activeModel === "pudding") {
             jiggleEnergy = 1.25;
-            playDessertSound("jelly", true);
+            playDessertSound("jelly");
           }
         });
 
@@ -4052,7 +4118,7 @@
             glazeMat.color.set(isWireframe ? "#22c55e" : hex);
             document.querySelectorAll(".donut-glaze-swatch").forEach((el) => el.classList.remove("ring-1", "ring-white/60"));
             dg.classList.add("ring-1", "ring-white/60");
-            playDessertSound("berry", true);
+            playDessertSound("berry");
           });
         });
 
@@ -4062,7 +4128,7 @@
             buildCookieVariety(activeCookieKey);
             document.querySelectorAll(".cookie-swatch").forEach((el) => el.classList.remove("ring-1", "ring-white/60"));
             cw.classList.add("ring-1", "ring-white/60");
-            playDessertSound("cookie", true);
+            playDessertSound("cookie");
           });
         });
 
@@ -4125,7 +4191,7 @@
         document.querySelectorAll(".model-switch-btn").forEach((mb) => {
           mb.addEventListener("click", () => {
             setModelView(mb.getAttribute("data-model"));
-            playDessertSound("jelly", true);
+            playDessertSound("jelly");
           });
         });
 
@@ -4158,7 +4224,7 @@
         document.getElementById("spin-donut-btn").addEventListener("click", () => {
           spinBoost = 0.18;
           if (activeModel === "pudding") jiggleEnergy = 1.4;
-          playDessertSound("jelly", true);
+          playDessertSound("jelly");
         });
 
         let savedGlazeHex = "#4a251d";
@@ -4166,7 +4232,7 @@
         const wireBtn = document.getElementById("wireframe-donut-btn");
         wireBtn.addEventListener("click", () => {
           isWireframe = !isWireframe;
-          [doughMat, glazeMat, spongeMat, fillingMat, pastryGlazeMat, rosetteMat, berryMat, stemMat, cookieDoughMat, puddingBodyMat, puddingTopMat, puddingPlateMat, ...toppingMats, ...rainbowMats, ...cookieToppingMats].forEach((m) => {
+          [doughMat, glazeMat, spongeMat, fillingMat, pastryGlazeMat, rosetteMat, berryMat, stemMat, cookieDoughMat, puddingBodyMat, puddingTopMat, puddingPlateMat, ...puddingToppingMats, ...toppingMats, ...rainbowMats, ...cookieToppingMats].forEach((m) => {
             m.wireframe = isWireframe;
           });
           if (isWireframe) {
@@ -4180,7 +4246,7 @@
             pastryGlazeMat.color.set(savedPastryGlazeHex);
             wireBtn.classList.remove("glaze-bg", "font-bold");
           }
-          playDessertSound("cookie", true);
+          playDessertSound("cookie");
         });
 
         let customGlaze = true;
@@ -4201,7 +4267,7 @@
             }
             document.querySelectorAll(".glaze-swatch").forEach((s) => s.classList.remove("ring-1", "ring-white/60"));
             sw.classList.add("ring-1", "ring-white/60");
-            playDessertSound("candy", true);
+            playDessertSound("candy");
           });
         });
 
@@ -4215,7 +4281,7 @@
                 ? "topping-btn tactile-btn glaze-bg px-2.5 py-1 rounded-lg text-[11px] font-mono-tech font-bold"
                 : "topping-btn tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white";
             });
-            playDessertSound("cookie", true);
+            playDessertSound("cookie");
           });
         });
 
