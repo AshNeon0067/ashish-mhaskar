@@ -707,38 +707,37 @@
   <canvas id="code-rain-bg"></canvas>
   <canvas id="sprinkle-bg"></canvas>
 
-  <!-- Floating Patisserie Header -->
+  <!-- Patisserie Sticky Header -->
   <header class="content-layer sticky top-0 z-40 border-b backdrop-blur-xl" style="border-color: var(--border-subtle); background: var(--header-bg);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <a href="#top" class="flex items-center gap-3 shrink-0 group">
-        <div class="w-9 h-9 rounded-xl glaze-bg flex items-center justify-center font-mono-tech text-sm font-black tracking-tight shadow-lg">
-          🍰
-        </div>
+        <span class="text-2xl leading-none transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110 select-none" style="filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.48));">🍰</span>
         <div class="hidden sm:block leading-tight">
-          <div class="text-sm font-bold tracking-tight">Ashish.patisserie</div>
-          <div class="text-[11px] font-semibold tracking-wide muted-copy">Patisserie &amp; Sweet Code</div>
+          <div class="text-sm font-bold tracking-tight">Ashish<span class="accent-text font-display italic font-black">.patisserie</span></div>
+          <div class="text-[10.5px] font-semibold tracking-wide muted-copy">Patisserie &amp; Sweet Code</div>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold tracking-wide muted-copy">
-        <a href="#about" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Bakery</a>
-        <a href="#projects" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Menu</a>
-        <a href="#skills" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Pantry</a>
-        <a href="#education" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors whitespace-nowrap">Recipe Log</a>
-        <a href="#playground" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Kitchen</a>
-        <a href="#contact" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-colors">Order</a>
+      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold tracking-wide muted-copy backdrop-blur-md">
+        <a href="#about" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">Bakery</a>
+        <a href="#playground" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">Kitchen</a>
+        <a href="#projects" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">Menu</a>
+        <a href="#skills" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">Pantry</a>
+        <a href="#education" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap">Recipe Log</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 transition-colors">Order</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
         <!-- Dessert Sound Synth Toggle -->
-        <button type="button" id="sound-toggle-btn" class="tactile-btn pastry-chip px-2.5 py-1.5 rounded-lg text-xs font-mono-tech muted-copy hover:text-white inline-flex items-center gap-1.5" title="Toggle patisserie music-box chimes">
+        <button type="button" id="sound-toggle-btn" class="tactile-btn pastry-chip px-2.5 py-1.5 rounded-full text-xs font-mono-tech muted-copy hover:text-white inline-flex items-center gap-1.5 transition-all" title="Toggle patisserie music-box chimes">
+          <span id="sound-status-dot" class="w-1.5 h-1.5 rounded-full bg-white/30 transition-all"></span>
           <i data-lucide="volume-x" id="sound-icon" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline" id="sound-label">SFX Off</span>
         </button>
 
         <!-- Dessert Flavor Palette Tray (7 Dark Themes) -->
         <div class="relative">
-          <button type="button" id="flavor-menu-btn" class="tactile-btn pastry-chip px-2.5 py-1.5 rounded-xl text-xs font-mono-tech inline-flex items-center gap-2 hover:border-white/40" aria-expanded="false" aria-haspopup="true">
+          <button type="button" id="flavor-menu-btn" class="tactile-btn pastry-chip px-3 py-1.5 rounded-full text-xs font-mono-tech inline-flex items-center gap-2 hover:border-white/40 hover:ring-1 hover:ring-white/20 transition-all" aria-expanded="false" aria-haspopup="true">
             <span id="active-flavor-dot" class="w-3 h-3 rounded-full inline-block border border-white/20" style="background: linear-gradient(135deg, #e6ccb2 50%, #d48a5c 50%);"></span>
             <span id="active-flavor-name" class="hidden sm:inline">Tiramisu</span>
             <i data-lucide="chevron-down" class="w-3.5 h-3.5 muted-copy"></i>
@@ -787,15 +786,16 @@
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
+
     </div>
 
     <!-- Mobile Nav Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden border-t px-4 py-3 space-y-1" style="border-color: var(--border-subtle); background: var(--bg-primary);">
       <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Bakery</a>
+      <a href="#playground" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Interactive Kitchen</a>
       <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Dessert Menu (Projects)</a>
       <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Pantry (Skills)</a>
       <a href="#education" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Recipe Log</a>
-      <a href="#playground" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Interactive Kitchen</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-md text-sm hover:bg-white/5">Order Note</a>
     </div>
   </header>
@@ -841,14 +841,6 @@
               </a>
             </div>
 
-            <!-- Draggable Dessert Stickers -->
-            <div class="pt-2 flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-mono-tech muted-copy mr-1">Drag Stickers:</span>
-              <div class="sticker-drag select-none cursor-grab active:cursor-grabbing pastry-chip px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 shadow-md" title="Drag me anywhere!">🥐 <span>Croissant</span></div>
-              <div class="sticker-drag select-none cursor-grab active:cursor-grabbing pastry-chip px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 shadow-md" title="Drag me anywhere!">🍩 <span>Donut</span></div>
-              <div class="sticker-drag select-none cursor-grab active:cursor-grabbing pastry-chip px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 shadow-md" title="Drag me anywhere!">🧁 <span>Cupcake</span></div>
-              <div class="sticker-drag select-none cursor-grab active:cursor-grabbing pastry-chip px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1 shadow-md" title="Drag me anywhere!">🍓 <span>Berry</span></div>
-            </div>
           </div>
 
           <!-- Interactive Patisserie Artifacts -->
@@ -947,232 +939,6 @@
     </div>
 
     <!-- Projects as Signature Dessert Menu -->
-    <section id="projects" class="py-16 sm:py-24 scallop-divider" style="border-color: var(--border-subtle);">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-node">
-          <div>
-            <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-2-text mb-2">Signature Tasting Box</div>
-            <h2 class="text-3xl sm:text-4xl font-black font-display">Dessert Menu (Projects)</h2>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="relative">
-              <i data-lucide="search" class="w-3.5 h-3.5 muted-copy absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="project-search" type="text" placeholder="Search menu (/)" class="pastry-chip pl-8 pr-3 py-1.5 rounded-xl text-xs font-mono-tech w-44 focus:outline-none focus:border-white/40 placeholder-white/40" />
-            </div>
-
-            <div class="flex flex-wrap gap-1.5" id="project-filters" role="group" aria-label="Filter projects">
-              <button type="button" data-filter="all" class="filter-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold">All</button>
-              <button type="button" data-filter="web" class="filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Full-Stack Web</button>
-              <button type="button" data-filter="pwa" class="filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Offline PWAs</button>
-              <button type="button" data-filter="data" class="filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">AI/ML &amp; Data</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Rendered by JS -->
-        </div>
-      </div>
-    </section>
-
-    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
-      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
-        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
-      </svg>
-    </div>
-
-    <!-- Skills as Ingredient Pantry -->
-    <section id="skills" class="py-16 sm:py-24 scallop-divider" style="border-color: var(--border-subtle);">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-node">
-          <div>
-            <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-text mb-2">Kitchen Pantry</div>
-            <h2 class="text-3xl sm:text-4xl font-black font-display">Ingredients &amp; Tools</h2>
-            <p class="text-xs muted-copy mt-1">Tap any ingredient stamp to chime &amp; filter matching desserts in the Menu.</p>
-          </div>
-
-          <div class="flex flex-wrap gap-2" id="skill-tabs" role="group" aria-label="Filter skills">
-            <button type="button" data-skill-cat="all" class="skill-tab-btn tactile-btn px-3.5 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold">All</button>
-            <button type="button" data-skill-cat="languages" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Languages</button>
-            <button type="button" data-skill-cat="web" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Web &amp; DB</button>
-            <button type="button" data-skill-cat="data" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Data &amp; ML</button>
-            <button type="button" data-skill-cat="tools" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Tools</button>
-          </div>
-        </div>
-
-        <!-- Live Recipe Pairing Readout Bar -->
-        <div id="pantry-pairing-bar" class="mb-5 pastry-card rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech reveal-node">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2 h-2 rounded-full glaze-bg shrink-0"></span>
-            <span id="pantry-pairing-text" class="muted-copy truncate">Hover an ingredient to see which Menu courses use it · Tap to filter.</span>
-          </div>
-          <span id="pantry-pairing-count" class="text-[10px] px-2 py-0.5 rounded-full pastry-chip accent-text shrink-0">5 Courses</span>
-        </div>
-
-        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Rendered by JS -->
-        </div>
-      </div>
-    </section>
-
-    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
-      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
-        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
-      </svg>
-    </div>
-
-    <!-- Experience, Education & Certifications -->
-    <section id="education" class="py-16 sm:py-24 scallop-divider" style="border-color: var(--border-subtle);">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-7 space-y-6 reveal-node">
-            <div>
-              <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-2-text mb-2">Bakery Ledger</div>
-              <h2 class="text-3xl font-black font-display">Experience &amp; Education</h2>
-            </div>
-
-            <div class="relative pl-8 space-y-5 before:content-[''] before:absolute before:left-[10px] before:top-4 before:bottom-4 before:w-0.5 before:border-l-2 before:border-dashed" style="border-color: var(--accent);">
-              <div class="relative pastry-card tilt-card rounded-2xl p-5 space-y-3 border-l-4" style="border-left-color: var(--accent);">
-                <span class="absolute -left-[30px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/30 shadow-lg"></span>
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div class="space-y-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-[11px] font-mono-tech accent-text uppercase tracking-wider">Tier 01 · Quantum Learnings</span>
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">INTERNSHIP</span>
-                    </div>
-                    <h3 class="text-lg font-bold font-display">Cybersecurity Intern</h3>
-                  </div>
-                  <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip accent-text">Apr–Jun 24</span>
-                </div>
-                <p class="text-sm muted-copy leading-relaxed">Analyzed system vulnerabilities, attack vectors, and prevention strategies; prepared technical security assessment reports.</p>
-                <div class="flex flex-wrap gap-1.5 pt-0.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Vulnerability Analysis</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Threat Modeling</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Security Reports</span>
-                </div>
-              </div>
-
-              <div class="relative pastry-card tilt-card rounded-2xl p-5 space-y-3 border-l-4" style="border-left-color: #34d399;">
-                <span class="absolute -left-[30px] top-6 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-emerald-400/25 shadow-lg"></span>
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div class="space-y-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-[11px] font-mono-tech accent-2-text uppercase tracking-wider">Tier 02 · Postgraduate</span>
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">● CURRENT</span>
-                    </div>
-                    <h3 class="text-lg font-bold font-display">Master of Computer Applications (MCA)</h3>
-                  </div>
-                  <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip text-emerald-300">2025–2027</span>
-                </div>
-                <p class="text-sm muted-copy">Pillai HOC College of Engineering &amp; Technology, Rasayani</p>
-                <div class="flex flex-wrap gap-1.5 pt-0.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Full-Stack Web</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Data Science &amp; ML</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Cloud &amp; BI</span>
-                </div>
-              </div>
-
-              <div class="relative pastry-card tilt-card rounded-2xl p-5 space-y-3 border-l-4" style="border-left-color: var(--accent-2);">
-                <span class="absolute -left-[30px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/30 shadow"></span>
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div class="space-y-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-[11px] font-mono-tech muted-copy uppercase tracking-wider">Tier 03 · Undergraduate</span>
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold pastry-chip muted-copy">COMPLETED</span>
-                    </div>
-                    <h3 class="text-lg font-bold font-display">Bachelor of Science in Computer Science</h3>
-                  </div>
-                  <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip muted-copy">2022–2025</span>
-                </div>
-                <p class="text-sm muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</p>
-                <div class="flex flex-wrap gap-1.5 pt-0.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Algorithms &amp; DBMS</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Java &amp; Python</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Software Engineering</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="certifications" class="lg:col-span-5 space-y-6 reveal-node">
-            <div>
-              <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-text mb-2">Pastry Ribbons</div>
-              <h2 class="text-3xl font-black font-display">Certifications</h2>
-            </div>
-
-            <div class="space-y-3">
-              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent);">
-                <div class="flex items-start gap-3 min-w-0">
-                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="database" class="w-4 h-4 accent-text"></i></div>
-                  <div class="min-w-0 space-y-1">
-                    <div class="text-sm font-semibold leading-snug">Data Warehousing &amp; Data Mining</div>
-                    <div class="text-xs muted-copy">SWAYAM</div>
-                    <div class="flex flex-wrap gap-1 pt-0.5">
-                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">ETL &amp; OLAP</span>
-                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Data Mining</span>
-                    </div>
-                  </div>
-                </div>
-                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2026</span>
-              </div>
-
-              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent-2);">
-                <div class="flex items-start gap-3 min-w-0">
-                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="cpu" class="w-4 h-4 accent-2-text"></i></div>
-                  <div class="min-w-0 space-y-1">
-                    <div class="text-sm font-semibold leading-snug">Machine Learning</div>
-                    <div class="text-xs muted-copy">Udemy</div>
-                    <div class="flex flex-wrap gap-1 pt-0.5">
-                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Supervised ML</span>
-                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Python</span>
-                    </div>
-                  </div>
-                </div>
-                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2023</span>
-              </div>
-
-              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent);">
-                <div class="flex items-start gap-3 min-w-0">
-                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="code" class="w-4 h-4 accent-text"></i></div>
-                  <div class="min-w-0 space-y-1">
-                    <div class="text-sm font-semibold leading-snug">C# Programming</div>
-                    <div class="text-xs muted-copy">Udemy</div>
-                    <div class="flex flex-wrap gap-1 pt-0.5">
-                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">OOP</span>
-                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">.NET Core</span>
-                    </div>
-                  </div>
-                </div>
-                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2023</span>
-              </div>
-
-              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent-2);">
-                <div class="flex items-start gap-3 min-w-0">
-                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="smartphone" class="w-4 h-4 accent-2-text"></i></div>
-                  <div class="min-w-0 space-y-1">
-                    <div class="text-sm font-semibold leading-snug">App Development (App Inventor)</div>
-                    <div class="text-xs muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</div>
-                    <div class="flex flex-wrap gap-1 pt-0.5">
-                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Android</span>
-                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">UI Logic</span>
-                    </div>
-                  </div>
-                </div>
-                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2022</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
-      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
-        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
-      </svg>
-    </div>
-
     <!-- Interactive Kitchen Lab (Terminal + Dessert Chime Pad) -->
     <section id="playground" class="py-16 sm:py-20 scallop-divider kitchen-tech-grid" style="border-color: var(--border-subtle);">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -1423,6 +1189,23 @@
                 </div>
               </div>
 
+              <!-- Lighting Moods (#1) -->
+              <div class="space-y-1.5 pt-2 border-t border-white/10">
+                <div class="text-[10px] font-mono-tech uppercase tracking-wider muted-copy">Lighting Mood</div>
+                <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="3D Lighting Mood">
+                  <button type="button" data-studio-light="studio" class="studio-light-btn tactile-btn glaze-bg px-2 py-1 rounded-lg text-[11px] font-mono-tech font-bold text-center">Studio</button>
+                  <button type="button" data-studio-light="cafe" class="studio-light-btn tactile-btn pastry-chip px-2 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white text-center">Warm Café</button>
+                  <button type="button" data-studio-light="neon" class="studio-light-btn tactile-btn pastry-chip px-2 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white text-center">Neon</button>
+                </div>
+              </div>
+
+              <!-- Quick Controls (#4) -->
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" id="studio-pause-btn" class="tactile-btn pastry-chip px-2 py-1.5 rounded-lg text-[11px] font-mono-tech hover:text-white text-center">Pause</button>
+                <button type="button" id="studio-reset-btn" class="tactile-btn pastry-chip px-2 py-1.5 rounded-lg text-[11px] font-mono-tech hover:text-white text-center">Reset</button>
+                <button type="button" id="studio-random-btn" class="tactile-btn pastry-chip px-2 py-1.5 rounded-lg text-[11px] font-mono-tech hover:text-white text-center">🎲 Random</button>
+              </div>
+
               <!-- Studio Action Buttons -->
               <div class="flex items-center gap-2 pt-2 border-t border-white/10">
                 <button type="button" id="wireframe-donut-btn" class="flex-1 tactile-btn pastry-chip px-3 py-1.5 rounded-lg text-xs font-mono-tech hover:text-white">Wireframe</button>
@@ -1441,11 +1224,237 @@
       </svg>
     </div>
 
+    <section id="projects" class="py-16 sm:py-24 scallop-divider" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-node">
+          <div>
+            <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-2-text mb-2">Signature Tasting Box</div>
+            <h2 class="text-3xl sm:text-4xl font-black font-display">Dessert Menu (Projects)</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 muted-copy absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="project-search" type="text" placeholder="Search menu (/)" class="pastry-chip pl-8 pr-3 py-1.5 rounded-xl text-xs font-mono-tech w-44 focus:outline-none focus:border-white/40 placeholder-white/40" />
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" id="project-filters" role="group" aria-label="Filter projects">
+              <button type="button" data-filter="all" class="filter-btn tactile-btn px-3 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold">All</button>
+              <button type="button" data-filter="web" class="filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Full-Stack Web</button>
+              <button type="button" data-filter="pwa" class="filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Offline PWAs</button>
+              <button type="button" data-filter="data" class="filter-btn tactile-btn pastry-chip px-3 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">AI/ML &amp; Data</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
+      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Skills as Ingredient Pantry -->
+    <section id="skills" class="py-16 sm:py-24 scallop-divider" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-node">
+          <div>
+            <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-text mb-2">Kitchen Pantry</div>
+            <h2 class="text-3xl sm:text-4xl font-black font-display">Ingredients &amp; Tools</h2>
+            <p class="text-xs muted-copy mt-1">Tap any ingredient stamp to chime &amp; filter matching desserts in the Menu.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="skill-tabs" role="group" aria-label="Filter skills">
+            <button type="button" data-skill-cat="all" class="skill-tab-btn tactile-btn px-3.5 py-1.5 rounded-xl text-xs font-mono-tech glaze-bg font-bold">All</button>
+            <button type="button" data-skill-cat="languages" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Languages</button>
+            <button type="button" data-skill-cat="web" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Web &amp; DB</button>
+            <button type="button" data-skill-cat="data" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Data &amp; ML</button>
+            <button type="button" data-skill-cat="tools" class="skill-tab-btn tactile-btn pastry-chip px-3.5 py-1.5 rounded-xl text-xs font-mono-tech muted-copy hover:text-white">Tools</button>
+          </div>
+        </div>
+
+        <!-- Live Recipe Pairing Readout Bar -->
+        <div id="pantry-pairing-bar" class="mb-5 pastry-card rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech reveal-node">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full glaze-bg shrink-0"></span>
+            <span id="pantry-pairing-text" class="muted-copy truncate">Hover an ingredient to see which Menu courses use it · Tap to filter.</span>
+          </div>
+          <span id="pantry-pairing-count" class="text-[10px] px-2 py-0.5 rounded-full pastry-chip accent-text shrink-0">5 Courses</span>
+        </div>
+
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
+      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Experience, Education & Certifications -->
+    <section id="education" class="py-16 sm:py-24 scallop-divider" style="border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-7 space-y-6 reveal-node">
+            <div>
+              <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-2-text mb-2">Bakery Ledger</div>
+              <h2 class="text-3xl font-black font-display">Experience &amp; Education</h2>
+            </div>
+
+            <div class="relative pl-8 space-y-5 before:content-[''] before:absolute before:left-[10px] before:top-4 before:bottom-4 before:w-0.5 before:border-l-2 before:border-dashed" style="border-color: var(--accent);">
+              <div class="relative pastry-card tilt-card rounded-2xl p-5 space-y-3 border-l-4" style="border-left-color: var(--accent);">
+                <span class="absolute -left-[30px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/30 shadow-lg"></span>
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[11px] font-mono-tech accent-text uppercase tracking-wider">Tier 01 · Quantum Learnings</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">INTERNSHIP</span>
+                    </div>
+                    <h3 class="text-lg font-bold font-display">Cybersecurity Intern</h3>
+                  </div>
+                  <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip accent-text">Apr–Jun 24</span>
+                </div>
+                <p class="text-sm muted-copy leading-relaxed">Analyzed system vulnerabilities, attack vectors, and prevention strategies; prepared technical security assessment reports.</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Vulnerability Analysis</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Threat Modeling</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Security Reports</span>
+                </div>
+              </div>
+
+              <div class="relative pastry-card tilt-card rounded-2xl p-5 space-y-3 border-l-4" style="border-left-color: #34d399;">
+                <span class="absolute -left-[30px] top-6 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-emerald-400/25 shadow-lg"></span>
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[11px] font-mono-tech accent-2-text uppercase tracking-wider">Tier 02 · Postgraduate</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">● CURRENT</span>
+                    </div>
+                    <h3 class="text-lg font-bold font-display">Master of Computer Applications (MCA)</h3>
+                  </div>
+                  <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip text-emerald-300">2025–2027</span>
+                </div>
+                <p class="text-sm muted-copy">Pillai HOC College of Engineering &amp; Technology, Rasayani</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Full-Stack Web</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Data Science &amp; ML</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Cloud &amp; BI</span>
+                </div>
+              </div>
+
+              <div class="relative pastry-card tilt-card rounded-2xl p-5 space-y-3 border-l-4" style="border-left-color: var(--accent-2);">
+                <span class="absolute -left-[30px] top-6 w-4 h-4 rounded-full glaze-bg ring-4 ring-black/30 shadow"></span>
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[11px] font-mono-tech muted-copy uppercase tracking-wider">Tier 03 · Undergraduate</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech font-bold pastry-chip muted-copy">COMPLETED</span>
+                    </div>
+                    <h3 class="text-lg font-bold font-display">Bachelor of Science in Computer Science</h3>
+                  </div>
+                  <span class="shrink-0 text-xs font-mono-tech px-2.5 py-1 rounded-full pastry-chip muted-copy">2022–2025</span>
+                </div>
+                <p class="text-sm muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Algorithms &amp; DBMS</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Java &amp; Python</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tech pastry-chip">Software Engineering</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="certifications" class="lg:col-span-5 space-y-6 reveal-node">
+            <div>
+              <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-text mb-2">Pastry Ribbons</div>
+              <h2 class="text-3xl font-black font-display">Certifications</h2>
+            </div>
+
+            <div class="space-y-3">
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent);">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="database" class="w-4 h-4 accent-text"></i></div>
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm font-semibold leading-snug">Data Warehousing &amp; Data Mining</div>
+                    <div class="text-xs muted-copy">SWAYAM</div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">ETL &amp; OLAP</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Data Mining</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2026</span>
+              </div>
+
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent-2);">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="cpu" class="w-4 h-4 accent-2-text"></i></div>
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm font-semibold leading-snug">Machine Learning</div>
+                    <div class="text-xs muted-copy">Udemy</div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Supervised ML</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Python</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2023</span>
+              </div>
+
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent);">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="code" class="w-4 h-4 accent-text"></i></div>
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm font-semibold leading-snug">C# Programming</div>
+                    <div class="text-xs muted-copy">Udemy</div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">OOP</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">.NET Core</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2023</span>
+              </div>
+
+              <div class="pastry-card tilt-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent-2);">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl pastry-chip flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="smartphone" class="w-4 h-4 accent-2-text"></i></div>
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm font-semibold leading-snug">App Development (App Inventor)</div>
+                    <div class="text-xs muted-copy">Pillai College of Arts, Commerce &amp; Science, Panvel</div>
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">Android</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono-tech pastry-chip">UI Logic</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="w-11 h-11 rounded-full glaze-bg font-mono-tech text-[11px] font-black flex items-center justify-center shrink-0 shadow-md border-2 border-dashed border-white/40">2022</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full overflow-hidden leading-none pointer-events-none select-none">
+      <svg class="glaze-wave-divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,0 L1200,0 L1200,14 C1120,38 1040,4 960,22 C880,40 800,6 720,24 C640,40 560,8 480,22 C400,38 320,6 240,24 C160,40 80,10 0,20 Z"></path>
+      </svg>
+    </div>
+
     <!-- Bakery Order / Contact Section -->
     <section id="contact" class="py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 reveal-node">
-          <div class="lg:col-span-5 space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch reveal-node">
+          <div class="lg:col-span-5 flex flex-col justify-between gap-5">
             <div>
               <div class="text-xs font-mono-tech uppercase tracking-[0.22em] accent-2-text mb-2">Bakery Counter</div>
               <h2 class="text-3xl font-black font-display mb-3">Place a Custom Order.</h2>
@@ -1507,8 +1516,8 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7 space-y-4">
-            <form id="contact-form" class="pastry-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="lg:col-span-7 flex flex-col gap-4 h-full">
+            <form id="contact-form" class="pastry-card rounded-2xl p-6 sm:p-8 flex-1 flex flex-col justify-between gap-5">
               <div class="flex items-center justify-between">
                 <h3 class="text-lg font-bold">Leave a Bakery Slip</h3>
                 <button type="button" id="toggle-vault-notes-btn" class="tactile-btn pastry-chip px-2.5 py-1 rounded-lg text-xs font-mono-tech accent-text hover:border-white/40">
@@ -1537,9 +1546,9 @@
                 </select>
               </div>
 
-              <div>
+              <div class="flex-1 flex flex-col">
                 <label for="sender-message" class="block text-xs font-mono-tech muted-copy mb-1.5">ORDER NOTE</label>
-                <textarea id="sender-message" rows="3" required placeholder="Tell me what we should bake next..." class="w-full px-3.5 py-2.5 rounded-xl pastry-chip text-sm placeholder-white/30 focus:outline-none focus:border-white/50 resize-none"></textarea>
+                <textarea id="sender-message" rows="5" required placeholder="Tell me what we should bake next..." class="w-full px-3.5 py-2.5 rounded-xl pastry-chip text-sm placeholder-white/30 focus:outline-none focus:border-white/50 resize-none"></textarea>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -1568,10 +1577,10 @@
       <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-dashed" style="border-color: var(--border-subtle);">
         <nav class="flex flex-wrap items-center gap-2 text-[11px] font-mono-tech" aria-label="Footer navigation">
           <a href="#about" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Bakery</a>
+          <a href="#playground" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Kitchen</a>
           <a href="#projects" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Menu</a>
           <a href="#skills" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Pantry</a>
           <a href="#education" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Ledger</a>
-          <a href="#playground" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Kitchen</a>
           <a href="#contact" class="px-2.5 py-1 rounded-lg pastry-chip muted-copy hover:text-white transition-colors">Order</a>
         </nav>
         <div class="inline-flex items-center gap-2 text-[10px] font-mono-tech px-3 py-1 rounded-full pastry-chip">
@@ -2039,42 +2048,51 @@
     }
 
     const PROJECT_PREVIEWS = {
-      realeats: `<div class="p-3.5 bg-black/35 flex items-center justify-between gap-3">
-        <div class="space-y-0.5 min-w-0"><div class="text-[9.5px] font-mono-tech uppercase accent-2-text">Full-Stack Food &amp; Reels</div><div class="text-xs font-bold truncate">Video Feed → Instant Checkout</div><div class="text-[10px] muted-copy truncate">Next.js · Cloudinary CDN · MongoDB</div></div>
-        <div class="flex gap-1 shrink-0"><span class="w-6 h-10 rounded-md glaze-bg opacity-90"></span><span class="w-6 h-10 rounded-md pastry-chip border border-white/15"></span><span class="w-6 h-10 rounded-md pastry-chip border border-white/15"></span></div>
-      </div>`,
-      mealmate: `<div class="p-3.5 bg-black/35 flex items-center justify-between gap-3">
-        <div class="space-y-0.5 min-w-0"><div class="text-[9.5px] font-mono-tech uppercase accent-2-text">Recipe CRUD &amp; Engine</div><div class="text-xs font-bold truncate">Smart Meal Suggestions</div><div class="text-[10px] muted-copy truncate">Java · JSP · MySQL Relational</div></div>
-        <div class="grid grid-cols-2 gap-1 text-[9px] font-mono-tech shrink-0"><span class="px-1.5 py-0.5 rounded pastry-chip">Create</span><span class="px-1.5 py-0.5 rounded pastry-chip">Filter</span><span class="px-1.5 py-0.5 rounded glaze-bg font-bold">Match</span><span class="px-1.5 py-0.5 rounded pastry-chip">Save</span></div>
-      </div>`,
-      "companies-ml": `<div class="p-3.5 bg-black/35 space-y-1.5">
-        <div class="flex items-center justify-between text-[9.5px] font-mono-tech"><span class="uppercase accent-2-text">Power BI &amp; Regression</span><span class="accent-text font-bold">R² = 0.78</span></div>
-        <div class="flex items-end gap-1.5 h-10 pt-0.5">
-          <div class="flex-1 rounded-t" style="height:42%;background:rgba(var(--accent-rgb),0.45)"></div>
-          <div class="flex-1 rounded-t" style="height:68%;background:rgba(var(--accent-rgb),0.65)"></div>
-          <div class="flex-1 rounded-t" style="height:56%;background:rgba(var(--accent2-rgb),0.6)"></div>
-          <div class="flex-1 rounded-t" style="height:88%;background:var(--accent)"></div>
-          <div class="flex-1 rounded-t" style="height:74%;background:var(--accent-2)"></div>
-          <div class="flex-1 rounded-t" style="height:96%;background:var(--accent)"></div>
+      realeats: `<div class="preview-interactive p-3.5 bg-black/35 flex items-center justify-between gap-3">
+        <div class="space-y-0.5 min-w-0"><div class="text-[9.5px] font-mono-tech uppercase accent-2-text">Full-Stack Food &amp; Reels</div><div class="preview-title text-xs font-bold truncate">Video Feed → Instant Checkout</div><div class="preview-sub text-[10px] muted-copy truncate">Next.js · Cloudinary CDN · MongoDB</div></div>
+        <div class="flex gap-1.5 shrink-0" role="group" aria-label="RealEats Preview">
+          <button type="button" data-prev-title="Video Feed → Instant Checkout" data-prev-sub="Next.js · Cloudinary CDN · MongoDB" class="prev-btn w-6 h-10 rounded-md glaze-bg opacity-95 cursor-pointer transition-transform hover:scale-105" title="Reel 1: Feed"></button>
+          <button type="button" data-prev-title="Trending Dishes · Creator Reels" data-prev-sub="Adaptive Stream · Likes &amp; Discovery" class="prev-btn w-6 h-10 rounded-md pastry-chip border border-white/15 cursor-pointer transition-transform hover:scale-105" title="Reel 2: Trending"></button>
+          <button type="button" data-prev-title="1-Tap Cart · Order Tracking" data-prev-sub="JWT Auth · Real-Time Status" class="prev-btn w-6 h-10 rounded-md pastry-chip border border-white/15 cursor-pointer transition-transform hover:scale-105" title="Reel 3: Checkout"></button>
         </div>
-        <div class="flex justify-between text-[9.5px] muted-copy font-mono-tech"><span>2,001 Companies</span><span>Python · DAX</span></div>
       </div>`,
-      "chroma-analyst": `<div class="p-3.5 bg-black/35 space-y-2">
-        <div class="flex items-center justify-between text-[9.5px] font-mono-tech"><span class="uppercase accent-2-text">OKLCH Spectrum</span><span class="accent-text">WCAG 2.1</span></div>
-        <div class="h-6 rounded-md overflow-hidden flex shadow-inner">
-          <div class="flex-1" style="background:#381d0d"></div>
-          <div class="flex-1" style="background:#8c5230"></div>
-          <div class="flex-1" style="background:#d48a5c"></div>
-          <div class="flex-1" style="background:#f59e0b"></div>
-          <div class="flex-1" style="background:#fde68a"></div>
-          <div class="flex-1" style="background:#9ee493"></div>
-          <div class="flex-1" style="background:#fb7185"></div>
+      mealmate: `<div class="preview-interactive p-3.5 bg-black/35 flex items-center justify-between gap-3">
+        <div class="space-y-0.5 min-w-0"><div class="text-[9.5px] font-mono-tech uppercase accent-2-text">Recipe CRUD &amp; Engine</div><div class="preview-title text-xs font-bold truncate">Smart Meal Suggestions</div><div class="preview-sub text-[10px] muted-copy truncate">Java · JSP · MySQL Relational</div></div>
+        <div class="grid grid-cols-2 gap-1 text-[9px] font-mono-tech shrink-0" role="group" aria-label="MealMate Actions">
+          <button type="button" data-prev-title="Add Custom Recipes" data-prev-sub="Ingredients · Steps · Prep Time" class="prev-btn px-1.5 py-0.5 rounded pastry-chip cursor-pointer transition-colors hover:text-white">Create</button>
+          <button type="button" data-prev-title="Filter by Pantry &amp; Diet" data-prev-sub="SQL Queries · Category &amp; Time" class="prev-btn px-1.5 py-0.5 rounded pastry-chip cursor-pointer transition-colors hover:text-white">Filter</button>
+          <button type="button" data-prev-title="Smart Meal Suggestions" data-prev-sub="Java · JSP · MySQL Relational" class="prev-btn px-1.5 py-0.5 rounded glaze-bg font-bold cursor-pointer">Match</button>
+          <button type="button" data-prev-title="Bookmark Weekly Favorites" data-prev-sub="Saved Recipes · Quick Reuse" class="prev-btn px-1.5 py-0.5 rounded pastry-chip cursor-pointer transition-colors hover:text-white">Save</button>
         </div>
-        <div class="text-[9.5px] muted-copy font-mono-tech truncate">K-Means++ Palette · CVD Split-View</div>
       </div>`,
-      lifevault: `<div class="p-3.5 bg-black/35 flex items-center justify-between gap-3">
-        <div class="space-y-0.5 min-w-0"><div class="text-[9.5px] font-mono-tech uppercase accent-2-text">Single-File Offline OS</div><div class="text-xs font-bold truncate">415 KB · Zero Backend · PWA</div><div class="text-[10px] muted-copy truncate">30 Dark Themes · Service Worker</div></div>
-        <div class="px-2 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono-tech text-[9.5px] font-bold shrink-0">● OFFLINE OK</div>
+      "companies-ml": `<div class="preview-interactive p-3.5 bg-black/35 space-y-1.5">
+        <div class="flex items-center justify-between text-[9.5px] font-mono-tech"><span class="preview-title uppercase accent-2-text truncate">Power BI &amp; Regression</span><span class="accent-text font-bold shrink-0">R² = 0.78</span></div>
+        <div class="flex items-end gap-1.5 h-10 pt-0.5" role="group" aria-label="Power BI metrics">
+          <button type="button" data-bar-title="Data Cleaning · Pandas" data-bar-sub="2,001 Enterprises · Zero Nulls" class="prev-bar-btn flex-1 rounded-t cursor-pointer transition-all hover:opacity-100" style="height:42%;background:rgba(var(--accent-rgb),0.45)" title="Data Cleaning"></button>
+          <button type="button" data-bar-title="Exploratory Analysis" data-bar-sub="Seaborn · Outlier Distribution" class="prev-bar-btn flex-1 rounded-t cursor-pointer transition-all hover:opacity-100" style="height:68%;background:rgba(var(--accent-rgb),0.65)" title="EDA"></button>
+          <button type="button" data-bar-title="Feature Engineering" data-bar-sub="Revenue · Profit · Assets" class="prev-bar-btn flex-1 rounded-t cursor-pointer transition-all hover:opacity-100" style="height:56%;background:rgba(var(--accent2-rgb),0.6)" title="Features"></button>
+          <button type="button" data-bar-title="Random Forest Model" data-bar-sub="R² = 0.78 · Cross-Validated" class="prev-bar-btn flex-1 rounded-t cursor-pointer transition-all hover:opacity-100" style="height:88%;background:var(--accent)" title="Random Forest"></button>
+          <button type="button" data-bar-title="DAX Measures" data-bar-sub="KPIs · Dynamic Filtering" class="prev-bar-btn flex-1 rounded-t cursor-pointer transition-all hover:opacity-100" style="height:74%;background:var(--accent-2)" title="DAX"></button>
+          <button type="button" data-bar-title="Power BI Dashboard" data-bar-sub="Executive Interactive Visuals" class="prev-bar-btn flex-1 rounded-t cursor-pointer transition-all hover:opacity-100" style="height:96%;background:var(--accent)" title="Power BI"></button>
+        </div>
+        <div class="flex justify-between text-[9.5px] muted-copy font-mono-tech"><span class="preview-sub truncate">2,001 Companies · Tap bars</span><span class="shrink-0">Python · DAX</span></div>
+      </div>`,
+      "chroma-analyst": `<div class="preview-interactive p-3.5 bg-black/35 space-y-2">
+        <div class="flex items-center justify-between text-[9.5px] font-mono-tech"><span class="preview-title uppercase accent-2-text">OKLCH Spectrum</span><span class="accent-text">WCAG 2.1</span></div>
+        <div class="h-6 rounded-md overflow-hidden flex shadow-inner" role="group" aria-label="Color swatches">
+          <button type="button" data-swatch="#381d0d" data-swatch-name="Espresso · #381D0D · Dark Base" class="prev-swatch-btn flex-1 cursor-pointer transition-transform hover:scale-y-125" style="background:#381d0d" title="#381D0D"></button>
+          <button type="button" data-swatch="#8c5230" data-swatch-name="Cocoa · #8C5230 · Warm Mid" class="prev-swatch-btn flex-1 cursor-pointer transition-transform hover:scale-y-125" style="background:#8c5230" title="#8C5230"></button>
+          <button type="button" data-swatch="#d48a5c" data-swatch-name="Caramel · #D48A5C · Accent" class="prev-swatch-btn flex-1 cursor-pointer transition-transform hover:scale-y-125" style="background:#d48a5c" title="#D48A5C"></button>
+          <button type="button" data-swatch="#f59e0b" data-swatch-name="Amber · #F59E0B · Highlight" class="prev-swatch-btn flex-1 cursor-pointer transition-transform hover:scale-y-125" style="background:#f59e0b" title="#F59E0B"></button>
+          <button type="button" data-swatch="#fde68a" data-swatch-name="Vanilla · #FDE68A · Soft Glow" class="prev-swatch-btn flex-1 cursor-pointer transition-transform hover:scale-y-125" style="background:#fde68a" title="#FDE68A"></button>
+          <button type="button" data-swatch="#9ee493" data-swatch-name="Matcha · #9EE493 · Fresh Contrast" class="prev-swatch-btn flex-1 cursor-pointer transition-transform hover:scale-y-125" style="background:#9ee493" title="#9EE493"></button>
+          <button type="button" data-swatch="#fb7185" data-swatch-name="Berry · #FB7185 · Vibrant Pop" class="prev-swatch-btn flex-1 cursor-pointer transition-transform hover:scale-y-125" style="background:#fb7185" title="#FB7185"></button>
+        </div>
+        <div class="preview-sub text-[9.5px] muted-copy font-mono-tech truncate">K-Means++ Palette · Tap any swatch</div>
+      </div>`,
+      lifevault: `<div class="preview-interactive p-3.5 bg-black/35 flex items-center justify-between gap-3">
+        <div class="space-y-0.5 min-w-0"><div class="text-[9.5px] font-mono-tech uppercase accent-2-text">Single-File Offline OS</div><div class="preview-title text-xs font-bold truncate">415 KB · Zero Backend · PWA</div><div class="preview-sub text-[10px] muted-copy truncate">30 Dark Themes · Service Worker</div></div>
+        <button type="button" data-lv-idx="0" class="prev-lv-btn cursor-pointer px-2 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono-tech text-[9.5px] font-bold shrink-0 hover:bg-emerald-500/25 transition-colors" title="Tap to cycle stats">● OFFLINE OK</button>
       </div>`
     };
 
@@ -2983,6 +3001,12 @@
       document.getElementById("sound-toggle-btn").addEventListener("click", () => {
         soundEnabled = !soundEnabled;
         document.getElementById("sound-label").textContent = soundEnabled ? "SFX On" : "SFX Off";
+        const sDot = document.getElementById("sound-status-dot");
+        if (sDot) {
+          sDot.className = soundEnabled
+            ? "w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)] transition-all"
+            : "w-1.5 h-1.5 rounded-full bg-white/30 transition-all";
+        }
         const icon = document.getElementById("sound-icon");
         icon.setAttribute("data-lucide", soundEnabled ? "volume-2" : "volume-x");
         if (window.lucide) lucide.createIcons();
@@ -3040,7 +3064,6 @@
           document.getElementById("mobile-menu").classList.add("hidden");
         });
       });
-
 
 
       document.getElementById("flip-card-btn").addEventListener("click", () => {
@@ -3200,29 +3223,6 @@
       document.getElementById("print-receipt-btn").addEventListener("click", () => window.print());
       document.getElementById("copy-receipt-btn").addEventListener("click", () => {
         copyText("ASHISH MHASKAR | MCA @ Pillai HOC | B.Sc. CS @ Pillai College of Arts, Commerce & Science, Panvel | Cybersecurity Intern @ Quantum Learnings | RealEats, MealMate, Companies ML (R2=0.78), Chroma Analyst, LifeVault | ashishmhaskar12@gmail.com");
-      });
-
-      // Draggable Dessert Stickers
-      document.querySelectorAll(".sticker-drag").forEach((el) => {
-        let dragging = false, startX = 0, startY = 0, curX = 0, curY = 0;
-        el.addEventListener("pointerdown", (e) => {
-          dragging = true;
-          startX = e.clientX - curX;
-          startY = e.clientY - curY;
-          el.setPointerCapture(e.pointerId);
-          el.style.zIndex = "30";
-          playDessertSound("candy");
-        });
-        el.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          curX = e.clientX - startX;
-          curY = e.clientY - startY;
-          el.style.transform = `translate(${curX}px, ${curY}px) rotate(${(curX * 0.04).toFixed(1)}deg)`;
-        });
-        el.addEventListener("pointerup", () => {
-          dragging = false;
-          el.style.zIndex = "";
-        });
       });
 
       // 3D Spinning Glazed Donut (Three.js)
@@ -3518,7 +3518,7 @@
         pastryGroup.add(makePastryLayer(0.36, -0.56, spongeMat, 0.02));     // Bottom sponge
         pastryGroup.add(makePastryLayer(0.20, -0.17, fillingMat, 0.015));   // Center cream filling
         pastryGroup.add(makePastryLayer(0.36, 0.06, spongeMat, 0.02));      // Top sponge
-        pastryGroup.add(makePastryLayer(0.14, 0.45, pastryGlazeMat, 0.03)); // Outer icing top cap
+        pastryGroup.add(makePastryLayer(0.14, 0.445, pastryGlazeMat, 0.012)); // Outer icing top cap (seamless flush bevel)
 
         // Exact curved back-edge icing wall covering 100% of the outer crust edge
         const backCurve = new THREE.QuadraticBezierCurve(
@@ -4552,6 +4552,83 @@
         document.querySelectorAll(".theme-pill").forEach((b) => b.addEventListener("click", () => { customGlaze = false; setTimeout(syncDonutGlaze, 30); }));
         syncDonutGlaze();
 
+        // ── Lighting Moods (#1) + Pause / Reset / Random (#4) ──
+        let studioPaused = false;
+        const STUDIO_LIGHTS = {
+          studio: { amb: 0.9, keyColor: 0xfff5e6, keyInt: 1.25, rimColor: 0xffd6e0, rimInt: 0.45 },
+          cafe: { amb: 0.72, keyColor: 0xffb36b, keyInt: 1.75, rimColor: 0xd97706, rimInt: 0.78 },
+          neon: { amb: 0.54, keyColor: 0x34d399, keyInt: 1.45, rimColor: 0xf472b6, rimInt: 1.22 },
+        };
+        document.querySelectorAll(".studio-light-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-studio-light");
+            const preset = STUDIO_LIGHTS[key];
+            if (!preset) return;
+            playDessertSound("jelly");
+            ambient.intensity = preset.amb;
+            dirLight.color.setHex(preset.keyColor);
+            dirLight.intensity = preset.keyInt;
+            rimLight.color.setHex(preset.rimColor);
+            rimLight.intensity = preset.rimInt;
+            document.querySelectorAll(".studio-light-btn").forEach((b) => {
+              const isAct = b === btn;
+              b.className = isAct
+                ? "studio-light-btn tactile-btn glaze-bg px-2 py-1 rounded-lg text-[11px] font-mono-tech font-bold text-center"
+                : "studio-light-btn tactile-btn pastry-chip px-2 py-1 rounded-lg text-[11px] font-mono-tech muted-copy hover:text-white text-center";
+            });
+          });
+        });
+
+        const pauseBtn = document.getElementById("studio-pause-btn");
+        if (pauseBtn) {
+          pauseBtn.addEventListener("click", () => {
+            studioPaused = !studioPaused;
+            playDessertSound("cookie");
+            pauseBtn.textContent = studioPaused ? "Resume" : "Pause";
+            pauseBtn.classList.toggle("glaze-bg", studioPaused);
+            pauseBtn.classList.toggle("font-bold", studioPaused);
+            pauseBtn.classList.toggle("pastry-chip", !studioPaused);
+          });
+        }
+
+        const resetBtn = document.getElementById("studio-reset-btn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            playDessertSound("candy");
+            studioPaused = false;
+            if (pauseBtn) {
+              pauseBtn.textContent = "Pause";
+              pauseBtn.classList.remove("glaze-bg", "font-bold");
+              pauseBtn.classList.add("pastry-chip");
+            }
+            const t = getActiveGroup();
+            t.rotation.y = 0;
+            spinBoost = 0;
+            camera.position.set(0, 0.12, 3.72);
+            camera.lookAt(0, -0.18, 0);
+          });
+        }
+
+        const randomBtn = document.getElementById("studio-random-btn");
+        if (randomBtn) {
+          randomBtn.addEventListener("click", () => {
+            playDessertSound("berry");
+            const modelBtns = Array.from(document.querySelectorAll(".model-switch-btn"));
+            if (modelBtns.length) {
+              const pickModel = modelBtns[Math.floor(Math.random() * modelBtns.length)];
+              pickModel.click();
+            }
+            setTimeout(() => {
+              const visFlavorBtns = Array.from(document.querySelectorAll(".donut-flavor-btn, .pastry-flavor-btn, .cookie-flavor-btn, .pudding-flavor-btn"))
+                .filter((b) => b.offsetParent !== null);
+              if (visFlavorBtns.length) {
+                visFlavorBtns[Math.floor(Math.random() * visFlavorBtns.length)].click();
+              }
+              spinBoost = 0.24;
+            }, 40);
+          });
+        }
+
         function animateDonut() {
           const w = donutCanvas.clientWidth || 280;
           const h = donutCanvas.clientHeight || 176;
@@ -4560,7 +4637,7 @@
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
           }
-          if (!dragDonut) {
+          if (!dragDonut && !studioPaused) {
             const target = getActiveGroup();
             target.rotation.y += 0.012 + spinBoost;
             spinBoost *= 0.96;
@@ -4603,7 +4680,7 @@
 
       if (window.lucide) lucide.createIcons();
     });
-  
+
     // ── Bi-Directional Background Code & Number Rain (Richer, Theme-Synced) ──
     (function initCodeRainBg() {
       const canvas = document.getElementById("code-rain-bg");
@@ -4727,7 +4804,7 @@
         requestAnimationFrame(tick);
       }
     })();
-  
+
     // ── Live IST Clock in Contact + bakery.sh Quick-Command Chips ──
     (function initFinalPolishes() {
       document.querySelectorAll(".term-quick-btn").forEach((btn) => {
@@ -4742,6 +4819,106 @@
         });
       });
     })();
+
+    // ── Interactive Mini Preview Widgets (RealEats reels + MealMate CRUD pills) ──
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".prev-btn");
+      if (!btn) return;
+      const box = btn.closest(".preview-interactive");
+      if (!box) return;
+      playDessertSound("cookie");
+      const titleEl = box.querySelector(".preview-title");
+      const subEl = box.querySelector(".preview-sub");
+      if (titleEl && btn.dataset.prevTitle) titleEl.textContent = btn.dataset.prevTitle;
+      if (subEl && btn.dataset.prevSub) subEl.textContent = btn.dataset.prevSub;
+      box.querySelectorAll(".prev-btn").forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle("glaze-bg", isActive);
+        b.classList.toggle("font-bold", isActive);
+        b.classList.toggle("opacity-95", isActive);
+        b.classList.toggle("pastry-chip", !isActive);
+      });
+    });
+
+    // ── Interactive Previews: Power BI Bars, Chroma Swatches & LifeVault Cycle ──
+    const LV_MODES = [
+      { badge: "● OFFLINE OK", title: "415 KB · Zero Backend · PWA", sub: "30 Dark Themes · Service Worker" },
+      { badge: "30 THEMES", title: "Dark Theme Studio Built-In", sub: "Instant CSS Vars · Zero Reload" },
+      { badge: "LOCAL DB", title: "100% Browser Storage", sub: "No Cloud · Export/Import Ready" }
+    ];
+    document.addEventListener("click", (e) => {
+      const bar = e.target.closest(".prev-bar-btn");
+      if (bar) {
+        const box = bar.closest(".preview-interactive");
+        if (!box) return;
+        playDessertSound("cookie");
+        const t = box.querySelector(".preview-title");
+        const s = box.querySelector(".preview-sub");
+        const wasActive = bar.dataset.active === "true";
+        if (wasActive) {
+          if (t) t.textContent = "Power BI & Regression";
+          if (s) s.textContent = "2,001 Companies · Tap bars";
+          box.querySelectorAll(".prev-bar-btn").forEach((b) => {
+            b.dataset.active = "false";
+            b.style.outline = "none";
+            b.style.opacity = "1";
+          });
+        } else {
+          if (t) t.textContent = bar.dataset.barTitle;
+          if (s) s.textContent = bar.dataset.barSub;
+          box.querySelectorAll(".prev-bar-btn").forEach((b) => {
+            const isSel = b === bar;
+            b.dataset.active = isSel ? "true" : "false";
+            b.style.outline = isSel ? "1.5px solid rgba(255,255,255,0.7)" : "none";
+            b.style.opacity = isSel ? "1" : "0.55";
+          });
+        }
+        return;
+      }
+      const sw = e.target.closest(".prev-swatch-btn");
+      if (sw) {
+        const box = sw.closest(".preview-interactive");
+        if (!box) return;
+        playDessertSound("berry");
+        const t = box.querySelector(".preview-title");
+        const s = box.querySelector(".preview-sub");
+        const wasActive = sw.dataset.active === "true";
+        if (wasActive) {
+          if (t) t.textContent = "OKLCH Spectrum";
+          if (s) s.textContent = "K-Means++ Palette · Tap any swatch";
+          box.querySelectorAll(".prev-swatch-btn").forEach((b) => {
+            b.dataset.active = "false";
+            b.style.outline = "none";
+            b.style.zIndex = "";
+          });
+        } else {
+          if (t) t.textContent = sw.dataset.swatch.toUpperCase();
+          if (s) s.textContent = sw.dataset.swatchName;
+          box.querySelectorAll(".prev-swatch-btn").forEach((b) => {
+            const isSel = b === sw;
+            b.dataset.active = isSel ? "true" : "false";
+            b.style.outline = isSel ? "2px solid rgba(255,255,255,0.85)" : "none";
+            b.style.zIndex = isSel ? "2" : "";
+          });
+          if (navigator.clipboard) navigator.clipboard.writeText(sw.dataset.swatch).catch(() => {});
+        }
+        return;
+      }
+      const lv = e.target.closest(".prev-lv-btn");
+      if (lv) {
+        const box = lv.closest(".preview-interactive");
+        if (!box) return;
+        playDessertSound("jelly");
+        const nextIdx = (Number(lv.dataset.lvIdx || 0) + 1) % LV_MODES.length;
+        const m = LV_MODES[nextIdx];
+        lv.dataset.lvIdx = String(nextIdx);
+        lv.textContent = m.badge;
+        const t = box.querySelector(".preview-title");
+        const s = box.querySelector(".preview-sub");
+        if (t) t.textContent = m.title;
+        if (s) s.textContent = m.sub;
+      }
+    });
   </script>
 </body>
 </html>
